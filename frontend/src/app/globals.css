@@ -11193,3 +11193,1061 @@ p:not(.dm-project-detail-index) {
 /* =========================================================
    END — INTERACTIVE INTELLIGENCE LABORATORY
    ========================================================= */
+
+   /* =========================================================
+   32 — ADVANCED INTELLIGENCE LABORATORY
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Version: 2.0
+   ========================================================= */
+
+
+/* 32.1 — Laboratory summary */
+
+.dm-lab-universe-summary {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2.5rem;
+}
+
+.dm-lab-universe-summary > div {
+
+    min-width: 0;
+
+    padding: clamp(1rem, 3vw, 1.75rem);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--surface);
+}
+
+.dm-lab-universe-summary strong {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2rem, 5vw, 3.75rem);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+}
+
+.dm-lab-universe-summary span {
+
+    display: block;
+
+    margin-top: 0.6rem;
+
+    color: var(--muted);
+
+    font-size: 0.8rem;
+
+    line-height: 1.5;
+}
+
+
+/* 32.2 — Active experiment directory */
+
+.dm-lab-launch {
+
+    width: 100%;
+
+    cursor: pointer;
+
+    text-align: left;
+}
+
+.dm-lab-experiment-card[data-active="true"] {
+
+    border-color: var(--experiment-color);
+
+    box-shadow: var(--shadow-soft);
+}
+
+.dm-lab-experiment-card[data-active="true"]
+.dm-lab-launch {
+
+    background: var(--background);
+
+    color: var(--foreground);
+
+    border-color: var(--experiment-color);
+}
+
+
+/* 32.3 — Workspace selection */
+
+.dm-lab-awaiting-selection {
+
+    margin-top: 3rem;
+
+    padding: clamp(2rem, 6vw, 4rem);
+
+    border: 1px dashed var(--border);
+
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.dm-lab-awaiting-symbol {
+
+    color: var(--accent);
+
+    font-size: 3rem;
+}
+
+.dm-lab-awaiting-selection h3 {
+
+    margin-top: 1rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.8rem, 4vw, 3rem);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+}
+
+.dm-lab-awaiting-selection p {
+
+    max-width: 620px;
+
+    margin: 1rem auto 0;
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+
+    line-height: 1.8;
+}
+
+.dm-lab-experiment-workspace {
+
+    min-width: 0;
+
+    margin-top: 3rem;
+
+    scroll-margin-top:
+        calc(var(--navigation-height, 100px) + 24px);
+}
+
+.dm-lab-experiment-workspace[hidden] {
+
+    display: none !important;
+}
+
+.dm-lab-experiment-workspace:focus {
+
+    outline: none;
+}
+
+.dm-lab-experiment-workspace:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 6px;
+}
+
+.dm-lab-experiment-workspace
+.dm-lab-playground {
+
+    margin-top: 1rem;
+}
+
+.dm-lab-workspace-navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    margin-block: 1rem;
+}
+
+.dm-lab-workspace-navigation button {
+
+    width: auto;
+
+    max-width: 100%;
+
+    min-height: 44px;
+}
+
+
+/* 32.4 — Shared advanced experiment foundation */
+
+.dm-advanced-body {
+
+    min-width: 0;
+
+    margin-top: 2rem;
+}
+
+.dm-advanced-experiment {
+
+    min-width: 0;
+}
+
+.dm-advanced-panel {
+
+    min-width: 0;
+
+    margin-top: 1.25rem;
+
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--background);
+}
+
+.dm-advanced-panel h4,
+
+.dm-advanced-chart-heading {
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-advanced-chart-heading {
+
+    margin-block: 1rem;
+}
+
+.dm-advanced-chart-heading:first-child {
+
+    margin-top: 0;
+}
+
+.dm-advanced-note {
+
+    margin-block: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.78rem;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-advanced-results-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    min-width: 0;
+}
+
+.dm-advanced-chart {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 540px;
+
+    margin-top: 1rem;
+
+    font-family: var(--font-technical);
+}
+
+.dm-advanced-reset {
+
+    margin-top: 1rem;
+}
+
+.dm-advanced-experiment
+.dm-lab-controls
+.dm-lab-primary-button {
+
+    margin-top: 1.25rem;
+}
+
+.dm-advanced-experiment
+.dm-lab-statistic dd {
+
+    font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+
+/* 32.5 — Choice controls */
+
+.dm-advanced-choice {
+
+    margin-top: 1.5rem;
+}
+
+.dm-advanced-choice > label {
+
+    display: block;
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+}
+
+.dm-advanced-choice-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    margin-top: 0.65rem;
+}
+
+.dm-advanced-choice-buttons button {
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 32.6 — Text controls */
+
+.dm-advanced-text-field {
+
+    min-width: 0;
+
+    margin-top: 1rem;
+}
+
+.dm-advanced-text-field label {
+
+    display: block;
+
+    margin-bottom: 0.65rem;
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+}
+
+.dm-advanced-text-field textarea {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 140px;
+
+    max-height: 500px;
+
+    padding: 0.9rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--surface);
+
+    color: var(--foreground);
+
+    font-family: var(--font-interface);
+
+    font-size: 1rem;
+
+    line-height: 1.7;
+
+    resize: vertical;
+}
+
+.dm-advanced-text-field small {
+
+    display: block;
+
+    margin-top: 0.5rem;
+
+    color: var(--muted);
+
+    font-size: 0.7rem;
+
+    text-align: right;
+}
+
+.dm-advanced-toggle {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.75rem;
+
+    min-height: 44px;
+
+    margin-top: 1rem;
+
+    padding-block: 0.5rem;
+
+    color: var(--foreground);
+
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+.dm-advanced-toggle input {
+
+    flex-shrink: 0;
+
+    width: 20px;
+
+    height: 20px;
+
+    accent-color: var(--accent);
+
+    cursor: pointer;
+}
+
+
+/* 32.7 — Machine learning visualization */
+
+.dm-ml-region-positive {
+
+    fill: var(--dm-jade);
+
+    opacity: 0.18;
+}
+
+.dm-ml-region-negative {
+
+    fill: var(--dm-data-blue);
+
+    opacity: 0.18;
+}
+
+.dm-ml-point-positive {
+
+    fill: var(--dm-jade);
+
+    stroke: var(--background);
+
+    stroke-width: 0.8;
+}
+
+.dm-ml-point-negative {
+
+    fill: var(--dm-data-blue);
+
+    stroke: var(--background);
+
+    stroke-width: 0.8;
+}
+
+
+/* 32.8 — Accessible experimental tables */
+
+.dm-advanced-table {
+
+    width: 100%;
+
+    margin-top: 1rem;
+
+    border-collapse: collapse;
+
+    font-size: 0.8rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.dm-advanced-table caption {
+
+    padding-bottom: 0.75rem;
+
+    color: var(--foreground);
+
+    font-size: 0.9rem;
+
+    text-align: left;
+
+    font-weight: 500;
+}
+
+.dm-advanced-table th,
+
+.dm-advanced-table td {
+
+    padding: 0.85rem 0.5rem;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-advanced-table th:first-child {
+
+    text-align: left;
+}
+
+.dm-advanced-table thead th {
+
+    color: var(--muted);
+
+    font-size: 0.72rem;
+
+    font-weight: 500;
+}
+
+.dm-advanced-table tbody th {
+
+    font-weight: 500;
+}
+
+
+/* 32.9 — Natural language processing */
+
+.dm-advanced-bars {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.9rem;
+
+    margin-top: 1.5rem;
+}
+
+.dm-advanced-bar-row {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.8fr)
+        30px;
+
+    align-items: center;
+
+    gap: 0.75rem;
+
+    font-size: 0.78rem;
+}
+
+.dm-advanced-bar-row > span {
+
+    overflow-wrap: anywhere;
+}
+
+.dm-advanced-bar-row strong {
+
+    text-align: right;
+
+    font-family: var(--font-technical);
+
+    font-weight: 500;
+}
+
+.dm-advanced-bar-track {
+
+    height: 10px;
+
+    border-radius: var(--radius-full);
+
+    background: var(--surface-raised);
+
+    overflow: hidden;
+}
+
+.dm-advanced-bar-fill {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--dm-jade);
+
+    transition: width 250ms ease;
+}
+
+.dm-advanced-sentiment {
+
+    margin-top: 2rem;
+
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--border);
+}
+
+.dm-advanced-sentiment h4 {
+
+    margin-top: 0.65rem;
+
+    color: var(--accent);
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.8rem;
+
+    font-weight: 400;
+}
+
+.dm-advanced-token-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    margin-top: 1rem;
+}
+
+.dm-advanced-token-list > span {
+
+    max-width: 100%;
+
+    padding: 0.4rem 0.6rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--surface);
+
+    color: var(--foreground);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.72rem;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 32.10 — Neural network visualization */
+
+.dm-neural-connection {
+
+    stroke: var(--dm-data-blue);
+
+    opacity: 0.5;
+
+    stroke-dasharray: 4 5;
+}
+
+.dm-neural-node {
+
+    fill: var(--surface);
+
+    stroke: var(--accent);
+
+    stroke-width: 1.5;
+}
+
+.dm-neural-activation {
+
+    fill: var(--dm-jade);
+
+    opacity: 0.18;
+}
+
+.dm-neural-value {
+
+    fill: var(--foreground);
+
+    font-family: var(--font-technical);
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+.dm-activation-chart {
+
+    max-width: 680px;
+
+    margin-inline: auto;
+}
+
+
+/* 32.11 — Forecast visualization */
+
+.dm-forecast-observed,
+
+.dm-forecast-test,
+
+.dm-forecast-predicted,
+
+.dm-forecast-future {
+
+    fill: none;
+
+    stroke-width: 2;
+
+    stroke-linejoin: round;
+
+    stroke-linecap: round;
+}
+
+.dm-forecast-observed {
+
+    stroke: var(--dm-data-blue);
+}
+
+.dm-forecast-test {
+
+    stroke: var(--dm-jade);
+}
+
+.dm-forecast-predicted {
+
+    stroke: var(--accent);
+
+    stroke-dasharray: 6 4;
+}
+
+.dm-forecast-future {
+
+    stroke: var(--dm-data-coral);
+
+    stroke-dasharray: 2 4;
+}
+
+.dm-forecast-legend {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem 1rem;
+
+    margin-top: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.72rem;
+}
+
+
+/* 32.12 — A/B experimentation */
+
+.dm-ab-bars {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1.5rem;
+
+    margin-top: 2rem;
+}
+
+.dm-ab-group {
+
+    min-width: 0;
+}
+
+.dm-ab-group p {
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+}
+
+.dm-ab-group strong {
+
+    display: block;
+
+    margin-top: 0.4rem;
+
+    font-family: var(--font-editorial);
+
+    color: var(--accent);
+
+    font-size: 2.5rem;
+
+    font-weight: 400;
+}
+
+.dm-ab-track {
+
+    height: 18px;
+
+    margin-top: 0.6rem;
+
+    background: var(--surface-raised);
+
+    border-radius: var(--radius-full);
+
+    overflow: hidden;
+}
+
+.dm-ab-fill-a,
+
+.dm-ab-fill-b {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    transition: width 250ms ease;
+}
+
+.dm-ab-fill-a {
+
+    background: var(--dm-data-blue);
+}
+
+.dm-ab-fill-b {
+
+    background: var(--dm-jade);
+}
+
+.dm-ab-group small {
+
+    display: block;
+
+    margin-top: 0.65rem;
+
+    color: var(--muted);
+
+    font-size: 0.75rem;
+}
+
+
+/* 32.13 — Responsive experiment layout */
+
+@media (max-width: 1000px) {
+
+    .dm-advanced-experiment
+    .dm-lab-workspace {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-advanced-experiment
+    .dm-lab-controls {
+
+        order: 0;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .dm-advanced-results-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-lab-universe-summary {
+
+        gap: 0.5rem;
+    }
+
+    .dm-lab-universe-summary > div {
+
+        padding: 0.8rem;
+    }
+
+    .dm-lab-universe-summary span {
+
+        font-size: 0.7rem;
+    }
+
+    .dm-advanced-panel {
+
+        padding: 1rem;
+    }
+
+    .dm-lab-workspace-navigation {
+
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .dm-lab-workspace-navigation button {
+
+        width: 100%;
+    }
+
+    .dm-advanced-table {
+
+        font-size: 0.72rem;
+    }
+
+    .dm-advanced-table th,
+
+    .dm-advanced-table td {
+
+        padding-inline: 0.35rem;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .dm-lab-universe-summary {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-advanced-panel {
+
+        padding: 0.75rem;
+    }
+
+    .dm-advanced-bar-row {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            24px;
+
+        gap: 0.4rem;
+    }
+
+    .dm-advanced-choice-buttons {
+
+        flex-direction: column;
+    }
+
+    .dm-advanced-choice-buttons button {
+
+        width: 100%;
+    }
+
+}
+
+
+/* 32.14 — Accessibility */
+
+.dm-advanced-experiment
+:is(button, textarea, input, [tabindex="0"])
+:focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 3px;
+}
+
+.dm-advanced-text-field textarea:focus-visible,
+
+.dm-advanced-toggle input:focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 3px;
+}
+
+
+/* 32.15 — Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-advanced-bar-fill,
+
+    .dm-ab-fill-a,
+
+    .dm-ab-fill-b {
+
+        transition: none !important;
+    }
+
+}
+
+
+/* 32.16 — Forced colors */
+
+@media (forced-colors: active) {
+
+    .dm-advanced-panel,
+
+    .dm-lab-universe-summary > div,
+
+    .dm-advanced-text-field textarea {
+
+        border-color: CanvasText;
+    }
+
+    .dm-neural-node {
+
+        fill: Canvas;
+
+        stroke: CanvasText;
+    }
+
+    .dm-neural-value {
+
+        fill: CanvasText;
+    }
+
+    .dm-ml-point-positive {
+
+        fill: Highlight;
+
+        stroke: CanvasText;
+    }
+
+    .dm-ml-point-negative {
+
+        fill: Canvas;
+
+        stroke: CanvasText;
+    }
+
+    .dm-advanced-bar-fill,
+
+    .dm-ab-fill-a,
+
+    .dm-ab-fill-b {
+
+        background: Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — ADVANCED INTELLIGENCE LABORATORY V2.0
+   ========================================================= */
