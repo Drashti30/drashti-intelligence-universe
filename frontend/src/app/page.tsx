@@ -1,48 +1,36 @@
-import HeroSection
-  from "@/components/home/hero-section";
+import HeroSection from "@/components/home/hero-section";
+import ExpertiseUniverse from "@/components/expertise/expertise-universe";
+import ExperienceArchive from "@/components/work/experience-archive";
+import ProjectArchive from "@/components/work/project-archive";
+import ResearchObservatory from "@/components/research/research-observatory";
+import IndustryExplorer from "@/components/industries/industry-explorer";
+import IntelligenceLaboratory from "@/components/lab/intelligence-laboratory";
+import PerspectivesSection from "@/components/perspectives/perspectives-section";
+import AboutSection from "@/components/about/about-section";
+import ResumeSection from "@/components/documents/resume-section";
+import ConnectSection from "@/components/connect/connect-section";
 
-import ExpertiseUniverse
-  from "@/components/expertise/expertise-universe";
-
-import ExperienceArchive
-  from "@/components/work/experience-archive";
-
-import ProjectArchive
-  from "@/components/work/project-archive";
-
-import ResearchObservatory
-  from "@/components/research/research-observatory";
-
-import IndustryExplorer
-  from "@/components/industries/industry-explorer";
-
-import IntelligenceLaboratory
-  from "@/components/lab/intelligence-laboratory";
-
-import AboutSection
-  from "@/components/about/about-section";
-
-import ResumeSection
-  from "@/components/documents/resume-section";
-
-import ConnectSection
-  from "@/components/connect/connect-section";
-
-import {
-  navigationItems,
-} from "@/config/navigation";
 
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
-   Homepage Architecture
-   Version: 2.9
-   ========================================================= */
+   Complete Homepage Architecture
+   Version: 3.0
 
-const perspectives = navigationItems.find(
-  (item) => item.id === "perspectives"
-);
+   Architecture:
+   01 — Universe
+   02 — Expertise
+   03 — Work
+   04 — Research
+   05 — Industries
+   06 — Lab
+   07 — Perspectives
+   08 — About
+   09 — Connect
+
+   Understand. Analyze. Activate.
+   ========================================================= */
 
 
 /* =========================================================
@@ -59,107 +47,119 @@ export default function Home() {
       className="dm-container"
     >
 
-      {/* 01 — Professional Homepage */}
+      {/* =================================================
+          01 — PROFESSIONAL UNIVERSE
+          Cinematic homepage and professional introduction
+          ================================================= */}
 
       <HeroSection />
 
 
-      {/* 02 — Expertise Universe */}
+      {/* =================================================
+          02 — EXPERTISE UNIVERSE
+          Interactive multidisciplinary intelligence
+          ================================================= */}
 
       <ExpertiseUniverse />
 
 
-      {/* 03.1 — Professional Experience */}
+      {/* =================================================
+          03.1 — PROFESSIONAL EXPERIENCE
+          Career journey and measurable achievements
+          ================================================= */}
 
       <ExperienceArchive />
 
 
-      {/* 03.2 — Selected Projects */}
+      {/* =================================================
+          03.2 — SELECTED PROJECTS
+          Animated project artwork and detailed case studies
+          ================================================= */}
 
       <ProjectArchive />
 
 
-      {/* 04 — Scientific Research */}
+      {/* =================================================
+          04 — RESEARCH OBSERVATORY
+          Scientific investigations and research evidence
+          ================================================= */}
 
       <ResearchObservatory />
 
 
-      {/* 05 — Industry Intelligence */}
+      {/* =================================================
+          05 — INDUSTRY INTELLIGENCE
+          Cross-industry expertise and applications
+          ================================================= */}
 
       <IndustryExplorer />
 
 
-      {/* 06 — Interactive Intelligence Laboratory */}
+      {/* =================================================
+          06 — INTELLIGENCE LABORATORY
+
+          Eight interactive computational experiments:
+
+          01 — Statistical Intelligence
+          02 — Machine Learning
+          03 — Natural Language Processing
+          04 — Neural Intelligence
+          05 — Forecasting & Time Series
+          06 — Experimentation
+          07 — Data Engineering & Quality
+          08 — LLM Evaluation
+          ================================================= */}
 
       <IntelligenceLaboratory />
 
 
-      {/* 07 — Perspectives & Insights */}
+      {/* =================================================
+          07 — PERSPECTIVES & INSIGHTS
 
-      {perspectives && (
+          Editorial publication experience:
+          - Featured essays
+          - Generative editorial artwork
+          - Category filtering
+          - Article search
+          - Interactive article reader
+          - Reading progress
+          - Shareable article URLs
+          ================================================= */}
 
-        <section
-          id="perspectives"
-          className="dm-section-preview"
-          aria-labelledby="perspectives-heading"
-        >
-
-          <p className="dm-eyebrow">
-
-            {perspectives.index}
-            {" / The Intelligence Universe"}
-
-          </p>
-
-          <h2 id="perspectives-heading">
-
-            {perspectives.label}
-
-          </h2>
-
-          <p className="dm-lead">
-
-            {perspectives.description}
-
-          </p>
-
-          <div className="dm-panel mt-8">
-
-            <p className="dm-eyebrow">
-
-              Development in progress
-
-            </p>
-
-            <div className="mt-4">
-
-              <p>
-
-                This section is reserved for
-                the upcoming portfolio experience.
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </section>
-
-      )}
+      <PerspectivesSection />
 
 
-      {/* 08 — About & Academic Journey */}
+      {/* =================================================
+          08 — ABOUT & PROFESSIONAL IDENTITY
+
+          Academic journey
+          Professional philosophy
+          Certifications and credentials
+          ================================================= */}
 
       <AboutSection />
 
 
-      {/* Professional Résumé */}
+      {/* =================================================
+          PROFESSIONAL RESUME
+
+          Standalone resume download section.
+          Positioned immediately before Connect.
+          ================================================= */}
 
       <ResumeSection />
 
 
-      {/* 09 — Professional Connection Experience */}
+      {/* =================================================
+          09 — PROFESSIONAL COLLABORATION & CONNECT
+
+          Professional opportunities
+          Strategic and analytical consulting
+          Scientific collaboration
+          Innovation and entrepreneurship
+          Meeting scheduling
+          Communication channels
+          ================================================= */}
 
       <ConnectSection />
 
@@ -171,5 +171,14 @@ export default function Home() {
 
 
 /* =========================================================
-   END — HOMEPAGE ARCHITECTURE V2.9
+   END — COMPLETE HOMEPAGE ARCHITECTURE V3.0
+
+   All nine core portfolio sections integrated.
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Understand. Analyze. Activate.
+
+   Intelligence without boundaries.
    ========================================================= */

@@ -12251,3 +12251,1637 @@ p:not(.dm-project-detail-index) {
 /* =========================================================
    END — ADVANCED INTELLIGENCE LABORATORY V2.0
    ========================================================= */
+   /* =========================================================
+   33 — PERSPECTIVES & INSIGHTS
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Editorial Design System
+   Version: 1.0
+   ========================================================= */
+
+
+/* =========================================================
+   33.1 — SECTION FOUNDATION
+   ========================================================= */
+
+.dm-perspectives {
+
+    min-width: 0;
+
+    padding-block: clamp(4rem, 9vw, 8rem);
+
+    border-top: 1px solid var(--border);
+}
+
+.dm-perspectives-introduction {
+
+    max-width: 950px;
+}
+
+.dm-perspectives-introduction h2 {
+
+    margin-top: 1.4rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(3.5rem, 8vw, 7rem);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: -0.045em;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-perspectives-introduction h2 span {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-style: italic;
+}
+
+.dm-perspectives-introduction .dm-lead {
+
+    max-width: 750px;
+
+    margin-top: 1.75rem;
+
+    line-height: 1.85;
+}
+
+.dm-perspectives-editorial-line {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.9rem;
+
+    margin-top: 1.75rem;
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+
+    line-height: 1.65;
+}
+
+.dm-perspectives-editorial-line svg {
+
+    flex-shrink: 0;
+
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   33.2 — FILTERS AND SEARCH
+   ========================================================= */
+
+.dm-perspectives-toolbar {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 1.5rem;
+
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+
+    padding-block: 1.5rem;
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dm-perspectives-filters {
+
+    display: flex;
+
+    flex: 1 1 650px;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    min-width: 0;
+}
+
+.dm-perspective-filter {
+
+    min-height: 44px;
+
+    max-width: 100%;
+
+    padding: 0.65rem 0.95rem;
+
+    color: var(--foreground);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+
+    font-family: var(--font-interface);
+
+    font-size: 0.75rem;
+
+    cursor: pointer;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color 250ms ease,
+        border-color 250ms ease,
+        color 250ms ease;
+}
+
+.dm-perspective-filter[aria-pressed="true"] {
+
+    background: var(--foreground);
+
+    color: var(--background);
+
+    border-color: var(--foreground);
+
+    font-weight: 500;
+}
+
+.dm-perspectives-search {
+
+    position: relative;
+
+    display: flex;
+
+    flex: 1 1 230px;
+
+    align-items: center;
+
+    min-width: 0;
+
+    max-width: 340px;
+}
+
+.dm-perspectives-search > svg {
+
+    position: absolute;
+
+    left: 0.85rem;
+
+    color: var(--muted);
+
+    pointer-events: none;
+}
+
+.dm-perspectives-search input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 46px;
+
+    padding:
+        0.75rem
+        1rem
+        0.75rem
+        2.65rem;
+
+    color: var(--foreground);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-interface);
+
+    font-size: 0.85rem;
+}
+
+.dm-perspectives-search input::placeholder {
+
+    color: var(--muted);
+
+    opacity: 1;
+}
+
+.dm-perspective-results {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    min-height: 44px;
+
+    margin-top: 0.75rem;
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.75rem;
+}
+
+.dm-perspective-reset {
+
+    min-height: 44px;
+
+    padding: 0.5rem;
+
+    color: var(--accent);
+
+    background: transparent;
+
+    border: 0;
+
+    font-size: 0.75rem;
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   33.3 — GENERATIVE EDITORIAL ARTWORK
+   ========================================================= */
+
+.dm-editorial-artwork {
+
+    --editorial-art-background:
+        var(--background);
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background:
+        var(--editorial-art-background);
+}
+
+.dm-editorial-artwork-svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+}
+
+.dm-editorial-artwork-depth {
+
+    transform-origin: 320px 180px;
+
+    transition:
+        transform 800ms
+        cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-perspective-card:hover
+    .dm-editorial-artwork-depth,
+
+    .dm-perspective-featured:hover
+    .dm-editorial-artwork-depth {
+
+        transform:
+            scale(1.045)
+            rotate(2deg);
+    }
+}
+
+
+/* =========================================================
+   33.4 — FEATURED EDITORIAL
+   ========================================================= */
+
+.dm-perspective-featured {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 0.9fr);
+
+    align-items: center;
+
+    min-width: 0;
+
+    margin-top: 1rem;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-soft);
+}
+
+.dm-perspective-featured-art {
+
+    display: flex;
+
+    align-items: center;
+
+    align-self: stretch;
+
+    min-width: 0;
+
+    background: var(--background);
+}
+
+.dm-perspective-featured-art
+.dm-editorial-artwork {
+
+    width: 100%;
+
+    height: auto;
+}
+
+.dm-perspective-featured-content {
+
+    min-width: 0;
+
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.dm-perspective-featured-content
+.dm-perspective-metadata {
+
+    margin-top: 1.2rem;
+}
+
+.dm-perspective-featured h3 {
+
+    margin-top: 1.2rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2rem, 4vw, 3.5rem);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.025em;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-perspective-featured-excerpt {
+
+    margin-top: 1.25rem;
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+
+    line-height: 1.85;
+}
+
+.dm-perspective-read-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    max-width: 100%;
+
+    min-height: 52px;
+
+    margin-top: 1.75rem;
+
+    padding: 0.85rem 1.25rem;
+
+    background: var(--foreground);
+
+    color: var(--background);
+
+    border: 1px solid var(--foreground);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+
+    text-align: left;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 250ms ease,
+        background-color 250ms ease;
+}
+
+.dm-perspective-read-button svg {
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   33.5 — ARTICLE METADATA
+   ========================================================= */
+
+.dm-perspective-metadata {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 0.6rem;
+
+    min-width: 0;
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.68rem;
+
+    line-height: 1.5;
+}
+
+.dm-perspective-metadata > span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.35rem;
+}
+
+.dm-perspective-metadata > span:first-child {
+
+    color: var(--accent);
+
+    font-weight: 500;
+}
+
+.dm-perspective-meta-dot {
+
+    width: 3px;
+
+    height: 3px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--muted);
+}
+
+
+/* =========================================================
+   33.6 — EDITORIAL ARCHIVE
+   ========================================================= */
+
+.dm-perspective-archive-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+
+    margin-top: 2rem;
+}
+
+.dm-perspective-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    transition:
+        border-color 250ms ease,
+        transform 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.dm-perspective-card
+.dm-editorial-artwork {
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dm-perspective-card-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.dm-perspective-card h3 {
+
+    margin-top: 1.2rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+
+    font-weight: 400;
+
+    line-height: 1.17;
+
+    letter-spacing: -0.015em;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-perspective-card-excerpt {
+
+    margin-top: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.84rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   33.7 — ARTICLE TOPICS
+   ========================================================= */
+
+.dm-perspective-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.45rem;
+
+    margin-block: 1.5rem;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+.dm-perspective-tags li {
+
+    max-width: 100%;
+
+    padding: 0.35rem 0.6rem;
+
+    color: var(--muted);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.65rem;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-perspective-card-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    margin-top: auto;
+
+    padding: 0.85rem 0;
+
+    color: var(--accent);
+
+    background: transparent;
+
+    border: 0;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   33.8 — EMPTY SEARCH STATE
+   ========================================================= */
+
+.dm-perspective-empty {
+
+    margin-top: 1rem;
+
+    padding: clamp(2rem, 5vw, 4rem);
+
+    border: 1px dashed var(--border);
+
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.dm-perspective-empty > svg {
+
+    margin-inline: auto;
+
+    color: var(--accent);
+}
+
+.dm-perspective-empty h3 {
+
+    margin-top: 1.25rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.75rem, 4vw, 3rem);
+
+    font-weight: 400;
+}
+
+.dm-perspective-empty p {
+
+    margin-top: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   33.9 — NATIVE ARTICLE READER
+   ========================================================= */
+
+.dm-perspective-reader {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(1000px, calc(100% - 48px));
+
+    max-width: none;
+
+    height: min(900px, calc(100dvh - 48px));
+
+    max-height: none;
+
+    margin: auto;
+
+    padding: 0;
+
+    color: var(--foreground);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow:
+        0 24px 100px rgba(0, 0, 0, 0.3);
+}
+
+.dm-perspective-reader[open] {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.dm-perspective-reader::backdrop {
+
+    background: rgba(8, 14, 25, 0.72);
+
+    backdrop-filter: blur(5px);
+}
+
+.dm-perspective-reader-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 1rem;
+
+    min-height: 65px;
+
+    padding: 0.65rem 1.5rem;
+
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dm-perspective-reader-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.7rem;
+
+    color: var(--foreground);
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.4rem;
+}
+
+.dm-perspective-reader-brand > span {
+
+    color: var(--accent);
+}
+
+.dm-perspective-reader-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 0.5rem;
+}
+
+.dm-perspective-reader-control {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+
+    height: 44px;
+
+    color: var(--foreground);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   33.10 — READING PROGRESS
+   ========================================================= */
+
+.dm-perspective-reading-progress {
+
+    width: 100%;
+
+    height: 3px;
+
+    flex-shrink: 0;
+
+    background: var(--border);
+}
+
+.dm-perspective-reading-progress > div {
+
+    height: 100%;
+
+    background: var(--accent);
+
+    transition: width 100ms linear;
+}
+
+.dm-perspective-copy-status {
+
+    flex-shrink: 0;
+
+    padding: 0.65rem 1.5rem;
+
+    color: var(--foreground);
+
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 0.8rem;
+}
+
+.dm-perspective-copy-status[hidden] {
+
+    display: none;
+}
+
+
+/* =========================================================
+   33.11 — EDITORIAL READING AREA
+   ========================================================= */
+
+.dm-perspective-reader-scroll {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scroll-behavior: auto;
+}
+
+.dm-perspective-reader-article {
+
+    width: 100%;
+
+    max-width: 850px;
+
+    margin-inline: auto;
+
+    padding:
+        clamp(1.5rem, 5vw, 4rem);
+}
+
+.dm-perspective-reader-article
+.dm-perspective-metadata {
+
+    margin-top: 1.2rem;
+}
+
+.dm-perspective-reader-article h2 {
+
+    margin-top: 1.3rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.035em;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-perspective-reader-subtitle {
+
+    margin-top: 1.25rem;
+
+    color: var(--muted);
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   33.12 — ARTICLE BYLINE
+   ========================================================= */
+
+.dm-perspective-byline {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.8rem;
+
+    margin-top: 2rem;
+}
+
+.dm-perspective-author-symbol {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+
+    height: 48px;
+
+    border: 1px solid var(--accent);
+
+    border-radius: 50%;
+
+    color: var(--accent);
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.2rem;
+}
+
+.dm-perspective-byline > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.35rem;
+}
+
+.dm-perspective-byline strong {
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+}
+
+.dm-perspective-byline > div > span {
+
+    color: var(--muted);
+
+    font-size: 0.72rem;
+}
+
+.dm-perspective-reader-art {
+
+    margin-top: 2.25rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   33.13 — LONG-FORM EDITORIAL TYPOGRAPHY
+   ========================================================= */
+
+.dm-perspective-prose {
+
+    margin-top: 2.5rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-perspective-prose > p,
+
+.dm-perspective-prose-section > p,
+
+.dm-perspective-conclusion > p {
+
+    margin-block: 1.25rem;
+}
+
+.dm-perspective-opening::first-letter {
+
+    float: left;
+
+    margin:
+        0.12em
+        0.12em
+        0
+        0;
+
+    color: var(--accent);
+
+    font-size: 3.5em;
+
+    line-height: 0.8;
+}
+
+.dm-perspective-prose-section {
+
+    margin-top: 2.5rem;
+}
+
+.dm-perspective-prose-section h3 {
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.015em;
+}
+
+.dm-perspective-conclusion {
+
+    margin-top: 3rem;
+
+    padding:
+        clamp(1rem, 4vw, 2rem);
+
+    border-left: 2px solid var(--accent);
+
+    background: var(--surface);
+}
+
+.dm-perspective-conclusion .dm-eyebrow {
+
+    margin-top: 0;
+
+    font-family: var(--font-technical);
+
+    font-size: 0.7rem;
+
+    line-height: 1.5;
+}
+
+.dm-perspective-conclusion > p:last-child {
+
+    margin-bottom: 0;
+
+    color: var(--accent);
+
+    font-style: italic;
+}
+
+
+/* =========================================================
+   33.14 — ARTICLE CLOSING SIGNATURE
+   ========================================================= */
+
+.dm-perspective-reader-footer {
+
+    margin-top: 3rem;
+
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.dm-perspective-reader-footer > span {
+
+    color: var(--accent);
+
+    font-size: 1.8rem;
+}
+
+.dm-perspective-reader-footer > p {
+
+    margin-top: 0.8rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.5rem;
+}
+
+.dm-perspective-return-button {
+
+    min-height: 48px;
+
+    margin-top: 1.5rem;
+
+    padding: 0.8rem 1.25rem;
+
+    color: var(--foreground);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   33.15 — SECTION CLOSING STATEMENT
+   ========================================================= */
+
+.dm-perspectives-signature {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+
+    padding-top: 2.5rem;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.dm-perspectives-signature > span {
+
+    color: var(--accent);
+
+    font-size: 2.5rem;
+}
+
+.dm-perspectives-signature > p {
+
+    max-width: 750px;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.65rem, 4vw, 2.8rem);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+}
+
+.dm-perspective-signature-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.7rem;
+
+    min-height: 44px;
+
+    margin-top: 0.5rem;
+
+    color: var(--accent);
+
+    font-size: 0.85rem;
+
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   33.16 — HOVER AND KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-perspective-filter:hover {
+
+        border-color: var(--accent);
+    }
+
+    .dm-perspective-card:hover {
+
+        transform: translateY(-3px);
+
+        border-color: var(--accent);
+
+        box-shadow: var(--shadow-soft);
+    }
+
+    .dm-perspective-read-button:hover {
+
+        transform: translateY(-2px);
+    }
+
+    .dm-perspective-reader-control:hover,
+
+    .dm-perspective-return-button:hover {
+
+        border-color: var(--accent);
+    }
+
+    .dm-perspective-signature-link:hover,
+
+    .dm-perspective-card-button:hover {
+
+        text-decoration: underline;
+
+        text-underline-offset: 4px;
+    }
+
+}
+
+.dm-perspectives :is(
+    button,
+    input,
+    a,
+    [tabindex="0"]
+):focus-visible,
+
+.dm-perspective-reader :is(
+    button,
+    a,
+    [tabindex="0"]
+):focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+}
+
+.dm-editorial-sr-only {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* =========================================================
+   33.17 — LARGE SCREEN ADAPTATION
+   ========================================================= */
+
+@media (min-width: 1700px) {
+
+    .dm-perspective-archive-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 2rem;
+    }
+
+}
+
+
+/* =========================================================
+   33.18 — TABLET ADAPTATION
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .dm-perspective-featured {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-perspective-archive-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dm-perspective-featured-art
+    .dm-editorial-artwork {
+
+        max-height: 440px;
+    }
+
+    .dm-perspective-featured-content {
+
+        border-top: 1px solid var(--border);
+    }
+
+    .dm-perspectives-search {
+
+        max-width: none;
+    }
+
+}
+
+
+/* =========================================================
+   33.19 — MOBILE ADAPTATION
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .dm-perspectives {
+
+        padding-block: 3rem;
+    }
+
+    .dm-perspectives-introduction h2 {
+
+        font-size:
+            clamp(2.8rem, 12vw, 4.5rem);
+    }
+
+    .dm-perspectives-toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 1rem;
+    }
+
+    .dm-perspectives-filters,
+
+    .dm-perspectives-search {
+
+        flex: initial;
+
+        width: 100%;
+    }
+
+    .dm-perspective-filter {
+
+        padding-inline: 0.75rem;
+
+        font-size: 0.7rem;
+    }
+
+    .dm-perspective-archive-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-perspective-featured-content {
+
+        padding: 1.35rem;
+    }
+
+    .dm-perspective-featured h3 {
+
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .dm-perspective-read-button {
+
+        display: flex;
+
+        width: 100%;
+    }
+
+    .dm-perspective-reader {
+
+        width: 100%;
+
+        height: 100dvh;
+
+        max-width: 100%;
+
+        max-height: 100dvh;
+
+        border-radius: 0;
+
+        border: 0;
+    }
+
+    .dm-perspective-reader-toolbar {
+
+        padding:
+            max(0.5rem, env(safe-area-inset-top))
+            0.75rem
+            0.5rem;
+    }
+
+    .dm-perspective-reader-brand {
+
+        font-size: 1.15rem;
+    }
+
+    .dm-perspective-reader-article {
+
+        padding: 1.35rem;
+
+        padding-bottom:
+            max(2rem, env(safe-area-inset-bottom));
+    }
+
+    .dm-perspective-reader-article h2 {
+
+        font-size:
+            clamp(2.25rem, 9vw, 3.5rem);
+    }
+
+    .dm-perspective-prose {
+
+        font-size: 1.2rem;
+
+        line-height: 1.8;
+    }
+
+}
+
+
+/* =========================================================
+   33.20 — COMPACT MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .dm-perspective-featured-content,
+
+    .dm-perspective-card-body {
+
+        padding: 1rem;
+    }
+
+    .dm-perspective-reader-article {
+
+        padding: 1.1rem;
+    }
+
+    .dm-perspective-reader-brand {
+
+        gap: 0.35rem;
+    }
+
+    .dm-perspective-reader-actions {
+
+        gap: 0.35rem;
+    }
+
+    .dm-perspective-metadata {
+
+        gap: 0.4rem;
+    }
+
+}
+
+
+/* =========================================================
+   33.21 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-perspectives,
+
+    .dm-perspectives *,
+
+    .dm-perspective-reader,
+
+    .dm-perspective-reader * {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    .dm-perspective-card:hover,
+
+    .dm-perspective-read-button:hover,
+
+    .dm-perspective-card:hover
+    .dm-editorial-artwork-depth,
+
+    .dm-perspective-featured:hover
+    .dm-editorial-artwork-depth {
+
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   33.22 — FORCED COLORS
+   ========================================================= */
+
+@media (forced-colors: active) {
+
+    .dm-perspective-card,
+
+    .dm-perspective-featured,
+
+    .dm-perspective-reader,
+
+    .dm-perspective-reader-control,
+
+    .dm-perspective-filter,
+
+    .dm-perspective-return-button,
+
+    .dm-perspective-read-button {
+
+        border-color: CanvasText;
+    }
+
+    .dm-perspective-filter[aria-pressed="true"] {
+
+        border: 2px solid Highlight;
+    }
+
+    .dm-perspective-reading-progress > div {
+
+        background: Highlight;
+    }
+
+    .dm-perspectives :focus-visible,
+
+    .dm-perspective-reader :focus-visible {
+
+        outline-color: Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — PERSPECTIVES & INSIGHTS
+
+   COMPLETE CORE PORTFOLIO SECTIONS
+   ========================================================= */
