@@ -1,3 +1,5 @@
+import { medevalEvidence } from "@/config/scientific-evidence";
+
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
@@ -55,8 +57,7 @@ export type ResearchStudy = {
    SCIENTIFIC RESEARCH KNOWLEDGE BASE
    ========================================================= */
 
-export const researchStudies:
-  readonly ResearchStudy[] = [
+const baseResearchStudies: readonly ResearchStudy[] = [
 
   /* =======================================================
      01 — CLINICAL AI & MEDEVAL
@@ -654,6 +655,52 @@ export const researchStudies:
 /* =========================================================
    SCIENTIFIC RESEARCH PRINCIPLES
    ========================================================= */
+
+
+/* =========================================================
+   SOURCE-GROUNDED RESEARCH EVIDENCE
+   ========================================================= */
+
+export const researchStudies: readonly ResearchStudy[] =
+  baseResearchStudies.map((study): ResearchStudy => {
+
+    if (study.id !== "clinical-ai") {
+
+      return study;
+
+    }
+
+    return {
+
+      ...study,
+
+      subtitle: medevalEvidence.subtitle,
+
+      question: medevalEvidence.question,
+
+      abstract: medevalEvidence.abstract,
+
+      metrics: medevalEvidence.metrics,
+
+      objectives: medevalEvidence.objectives,
+
+      methodologies: medevalEvidence.methodologies,
+
+      models: medevalEvidence.models,
+
+      workflow: medevalEvidence.workflow,
+
+      contributions: medevalEvidence.contributions,
+
+      findings: medevalEvidence.findings,
+
+      limitations: medevalEvidence.limitations,
+
+      futureDirections: medevalEvidence.futureDirections,
+
+    };
+
+  });
 
 export const researchPrinciples = [
   {

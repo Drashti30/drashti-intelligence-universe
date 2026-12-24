@@ -1,3 +1,5 @@
+import { medevalEvidence, healthAnalyticsEvidence } from "@/config/scientific-evidence";
+
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
@@ -64,7 +66,7 @@ export type Project = {
    PROJECT COLLECTION
    ========================================================= */
 
-export const projects: readonly Project[] = [
+const baseProjects: readonly Project[] = [
 
   /* =======================================================
      01 — MEDEVAL
@@ -863,6 +865,76 @@ export const projects: readonly Project[] = [
 /* =========================================================
    PROJECT FILTER CONFIGURATION
    ========================================================= */
+
+
+/* =========================================================
+   SOURCE-GROUNDED PROJECT EVIDENCE
+   ========================================================= */
+
+export const projects: readonly Project[] =
+  baseProjects.map((project): Project => {
+
+    switch (project.id) {
+
+      case "medeval":
+
+        return {
+
+          ...project,
+
+          subtitle: medevalEvidence.subtitle,
+
+          summary: medevalEvidence.summary,
+
+          problem: medevalEvidence.problem,
+
+          metrics: medevalEvidence.metrics,
+
+          methodology: medevalEvidence.methodology,
+
+          implementation: medevalEvidence.implementation,
+
+          outcomes: medevalEvidence.findings,
+
+          limitations: medevalEvidence.limitations,
+
+          technologies: medevalEvidence.technologies,
+
+        };
+
+      case "health-analytics":
+
+        return {
+
+          ...project,
+
+          subtitle: healthAnalyticsEvidence.subtitle,
+
+          summary: healthAnalyticsEvidence.summary,
+
+          problem: healthAnalyticsEvidence.problem,
+
+          metrics: healthAnalyticsEvidence.metrics,
+
+          methodology: healthAnalyticsEvidence.methodology,
+
+          implementation: healthAnalyticsEvidence.implementation,
+
+          outcomes: healthAnalyticsEvidence.findings,
+
+          limitations: healthAnalyticsEvidence.limitations,
+
+          technologies: healthAnalyticsEvidence.technologies,
+
+        };
+
+      default:
+
+        return project;
+
+    }
+
+  });
 
 export const projectFilters = [
   "All",
