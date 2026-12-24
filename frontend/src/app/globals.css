@@ -6562,3 +6562,2030 @@ p:not(.dm-project-detail-index) {
 /* =========================================================
    END — CERTIFICATIONS & CREDENTIALS
    ========================================================= */
+
+   /* =========================================================
+   28 — PROJECT & RESEARCH EVIDENCE
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Evidence Presentation System
+   Version: 1.0
+   ========================================================= */
+
+
+/* =========================================================
+   28.1 — PROJECT IMAGE PRESENTATION
+   ========================================================= */
+
+.dm-project-evidence {
+    position: relative;
+
+    min-width: 0;
+
+    margin: 0 1.5rem;
+
+    overflow: hidden;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+}
+
+
+/* Project image container */
+
+.dm-project-image-frame {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 400 / 180;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+
+/* Original project image */
+
+.dm-project-evidence-image {
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    transition:
+        transform 500ms
+        var(--ease-standard);
+}
+
+
+/* Project evidence caption */
+
+.dm-project-evidence figcaption {
+    padding: 0.6rem 0.85rem;
+
+    border-top: 1px solid var(--border);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.6rem;
+
+    line-height: 1.65;
+
+    color: var(--muted);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   28.2 — PROJECT METRICS
+   ========================================================= */
+
+.dm-project-metrics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 115px), 1fr)
+        );
+
+    gap: 0.65rem;
+
+    margin-top: 1.5rem;
+}
+
+.dm-project-metric {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 0.55rem;
+
+    padding: 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--background);
+}
+
+.dm-project-metric-value {
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.035em;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--accent);
+}
+
+.dm-project-metric-label {
+    font-family: var(--font-interface);
+
+    font-size: 0.72rem;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: var(--foreground);
+
+    overflow-wrap: anywhere;
+}
+
+.dm-project-metric-context {
+    margin: 0;
+
+    font-size: 0.65rem;
+
+    line-height: 1.65;
+
+    color: var(--muted);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   28.3 — PROJECT RESOURCE LINKS
+   ========================================================= */
+
+.dm-project-resources {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.75rem;
+
+    margin-top: 1.5rem;
+}
+
+.dm-project-resource-link {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.75rem;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 48px;
+
+    padding: 0.8rem 1rem;
+
+    background: var(--background);
+
+    color: var(--foreground);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-interface);
+
+    font-size: 0.78rem;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    transition:
+        background-color var(--motion-fast),
+
+        border-color var(--motion-fast),
+
+        transform var(--motion-normal);
+}
+
+.dm-project-resource-link > svg {
+    flex-shrink: 0;
+
+    color: var(--accent);
+}
+
+.dm-project-resource-link > span:nth-child(2) {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-project-resource-arrow {
+    margin-left: auto;
+
+    flex-shrink: 0;
+
+    color: var(--accent);
+}
+
+.dm-project-resource-link:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   28.4 — CONCEPTUAL TECHNICAL ARCHITECTURE
+   ========================================================= */
+
+.dm-project-architecture {
+    margin: 1.5rem 0 0;
+
+    min-width: 0;
+}
+
+.dm-project-architecture figcaption {
+    font-family: var(--font-technical);
+
+    font-size: 0.62rem;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   28.5 — SCIENTIFIC RESEARCH EVIDENCE
+   ========================================================= */
+
+.dm-research-metrics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 180px), 1fr)
+        );
+
+    gap: 1rem;
+}
+
+.dm-research-metric {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.75rem;
+
+    min-width: 0;
+
+    padding: clamp(1.25rem, 3vw, 2rem);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+}
+
+.dm-research-metric-value {
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: -0.04em;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--accent);
+}
+
+.dm-research-metric-label {
+    font-family: var(--font-interface);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: var(--foreground);
+
+    overflow-wrap: anywhere;
+}
+
+.dm-research-metric-context {
+    margin: 0;
+
+    font-size: 0.78rem;
+
+    line-height: 1.8;
+
+    color: var(--muted);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   28.6 — RESEARCH RESOURCES
+   ========================================================= */
+
+.dm-research-resources {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.75rem;
+}
+
+.dm-research-resources .dm-button {
+    min-height: 48px;
+
+    max-width: 100%;
+
+    white-space: normal;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   28.7 — DESKTOP INTERACTIONS
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-project-evidence:hover
+    .dm-project-evidence-image {
+        transform: scale(1.035);
+    }
+
+    .dm-project-resource-link:hover {
+        background: var(--surface-raised);
+
+        border-color: var(--accent);
+
+        transform: translateY(-2px);
+    }
+
+}
+
+
+/* =========================================================
+   28.8 — TABLET ADAPTATION
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dm-project-metrics {
+        gap: 0.6rem;
+    }
+
+    .dm-project-metric {
+        padding: 0.9rem;
+    }
+
+}
+
+
+/* =========================================================
+   28.9 — MOBILE ADAPTATION
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .dm-project-evidence {
+        margin-inline: 1.25rem;
+    }
+
+    .dm-project-image-frame {
+        aspect-ratio: 16 / 9;
+    }
+
+    .dm-project-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dm-project-metric {
+        padding: 1rem;
+    }
+
+    .dm-project-metric-value {
+        font-size: 2rem;
+    }
+
+    .dm-project-resource-link {
+        min-height: 48px;
+    }
+
+    .dm-project-architecture {
+        margin-inline: 0;
+    }
+
+    .dm-research-metrics {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-research-resources {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .dm-research-resources .dm-button {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   28.10 — COMPACT MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .dm-project-evidence {
+        margin-inline: 1rem;
+    }
+
+    .dm-project-metrics {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-project-metric-value {
+        font-size: 1.85rem;
+    }
+
+    .dm-project-resource-link {
+        padding: 0.75rem;
+    }
+
+    .dm-research-metric {
+        padding: 1.1rem;
+    }
+
+}
+
+
+/* =========================================================
+   28.11 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-project-evidence-image,
+
+    .dm-project-resource-link {
+        transition: none;
+    }
+
+    .dm-project-evidence:hover
+    .dm-project-evidence-image,
+
+    .dm-project-resource-link:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   28.12 — FORCED COLORS SUPPORT
+   ========================================================= */
+
+@media (forced-colors: active) {
+
+    .dm-project-evidence,
+
+    .dm-project-metric,
+
+    .dm-project-resource-link,
+
+    .dm-research-metric {
+        border: 1px solid CanvasText;
+    }
+
+    .dm-project-resource-link:focus-visible {
+        outline: 2px solid Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — PROJECT & RESEARCH EVIDENCE V1.0
+   ========================================================= */
+
+   /* =========================================================
+   29 — CREATIVE PROJECT VISUALIZATION SYSTEM
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Animated Editorial Project Artwork
+   Version: 3.0
+   ========================================================= */
+
+
+/* =========================================================
+   29.1 — ARTWORK FOUNDATION
+   ========================================================= */
+
+.dm-project-artwork {
+
+    --dm-art-background: var(--background);
+
+    --dm-art-surface: var(--surface-raised);
+
+    --art-pointer-x: 0px;
+
+    --art-pointer-y: 0px;
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: var(--dm-art-background);
+
+    border-radius: inherit;
+}
+
+
+.dm-project-artwork-canvas {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+.dm-project-artwork-svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    user-select: none;
+
+    pointer-events: none;
+}
+
+
+.dm-art-depth {
+
+    transform:
+        translate(
+            var(--art-pointer-x),
+            var(--art-pointer-y)
+        );
+
+    transition:
+        transform 500ms
+        cubic-bezier(
+            0.2,
+            0.65,
+            0.3,
+            1
+        );
+}
+
+
+/* =========================================================
+   29.2 — PROJECT COVER FRAME
+   ========================================================= */
+
+.dm-project-cover {
+
+    position: relative;
+
+    min-width: 0;
+
+    margin-inline: 1.5rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: var(--background);
+
+    transition:
+        border-color 350ms ease,
+
+        box-shadow 350ms ease;
+}
+
+
+.dm-project-cover::after {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    border-radius: inherit;
+
+    box-shadow:
+        inset 0 0 45px
+        color-mix(
+            in srgb,
+            var(--background) 25%,
+            transparent
+        );
+
+    pointer-events: none;
+
+    content: "";
+}
+
+
+/* =========================================================
+   29.3 — EDITORIAL PROJECT GRID
+   ========================================================= */
+
+.dm-project-editorial-grid {
+
+    align-items: start;
+}
+
+
+.dm-project-editorial-item {
+
+    min-width: 0;
+
+    animation:
+
+        dm-project-editorial-reveal
+
+        600ms
+
+        cubic-bezier(
+            0.2,
+            0.65,
+            0.3,
+            1
+        )
+
+        var(--project-reveal-delay, 0ms)
+
+        both;
+}
+
+
+.dm-project-card-editorial {
+
+    position: relative;
+
+    min-width: 0;
+
+    transition:
+
+        border-color 350ms ease,
+
+        box-shadow 350ms ease;
+}
+
+
+.dm-project-editorial-intro {
+
+    min-width: 0;
+}
+
+
+.dm-project-card-editorial
+.dm-project-title {
+
+    margin-top: 0.85rem;
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-project-card-editorial
+.dm-project-summary {
+
+    margin-top: 1.3rem;
+
+    line-height: 1.85;
+}
+
+
+.dm-project-card-editorial
+.dm-project-context {
+
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   29.4 — TECHNOLOGY PREVIEW
+   ========================================================= */
+
+.dm-project-preview-tags {
+
+    margin-top: 1.5rem;
+
+    margin-bottom: 0;
+}
+
+
+.dm-project-preview-tags
+.dm-project-extra-tags {
+
+    color: var(--accent);
+
+    border-color:
+
+        color-mix(
+            in srgb,
+            var(--accent) 45%,
+            var(--border)
+        );
+
+    background:
+
+        color-mix(
+            in srgb,
+            var(--accent) 5%,
+            var(--surface)
+        );
+}
+
+
+/* =========================================================
+   29.5 — EDITORIAL CASE STUDY BUTTON
+   ========================================================= */
+
+.dm-project-editorial-expand {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    min-height: 56px;
+
+    margin-top: 1.75rem;
+
+    padding: 0.85rem 1.1rem;
+
+    color: var(--foreground);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-weight: 500;
+
+    transition:
+
+        background-color 300ms ease,
+
+        border-color 300ms ease,
+
+        color 300ms ease;
+}
+
+
+.dm-project-editorial-arrow {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+
+    height: 34px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    color: var(--accent);
+
+    transition:
+
+        transform 300ms ease,
+
+        background-color 300ms ease,
+
+        border-color 300ms ease;
+}
+
+
+.dm-project-editorial-expand
+.dm-project-editorial-arrow svg {
+
+    flex-shrink: 0;
+}
+
+
+.dm-project-editorial-expand[
+    aria-expanded="true"
+] {
+
+    border-color: var(--accent);
+}
+
+
+.dm-project-editorial-expand:focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   29.6 — EXPANDED CASE STUDY REFINEMENTS
+   ========================================================= */
+
+.dm-project-card-editorial
+.dm-project-details {
+
+    min-width: 0;
+
+    margin-top: 2rem;
+}
+
+
+.dm-project-card-editorial
+.dm-project-details[hidden] {
+
+    display: none;
+}
+
+
+.dm-project-card-editorial
+.dm-project-architecture {
+
+    margin: 1.5rem 0 0;
+
+    min-width: 0;
+}
+
+
+.dm-project-detail-block
+.dm-project-metrics {
+
+    margin-top: 1rem;
+}
+
+
+.dm-project-detail-block
+.dm-project-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    padding-left: 0;
+
+    list-style: none;
+}
+
+
+.dm-project-detail-block
+.dm-project-tags li {
+
+    list-style: none;
+}
+
+
+/* =========================================================
+   29.7 — CASE STUDY ENDING
+   ========================================================= */
+
+.dm-project-case-ending {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    padding-top: 2rem;
+
+    margin-top: 2rem;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+
+.dm-project-case-ending-symbol {
+
+    font-size: 1.75rem;
+
+    color: var(--accent);
+}
+
+
+.dm-project-case-ending p {
+
+    margin: 0;
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.1rem;
+
+    line-height: 1.6;
+
+    color: var(--muted);
+}
+
+
+.dm-project-close-bottom {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.8rem;
+
+    min-height: 44px;
+
+    max-width: 100%;
+
+    padding: 0.75rem 1rem;
+
+    background: var(--surface);
+
+    color: var(--foreground);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition:
+        border-color 250ms ease;
+}
+
+
+.dm-project-close-bottom:focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   29.8 — ACCESSIBLE ARTWORK MOTION CONTROL
+   ========================================================= */
+
+.dm-art-motion-control {
+
+    position: absolute;
+
+    z-index: 5;
+
+    right: 0.65rem;
+
+    bottom: 0.65rem;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 44px;
+
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    background:
+
+        color-mix(
+            in srgb,
+            var(--surface) 94%,
+            transparent
+        );
+
+    color: var(--foreground);
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease;
+}
+
+
+.dm-art-motion-control:focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 3px;
+}
+
+
+.dm-art-motion-control svg {
+
+    display: block;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   29.9 — AMBIENT ANIMATION CLASSES
+
+   Every ambient animation begins in a paused state.
+
+   The React motion controller enables playback only
+   when the artwork is visible and motion is allowed.
+   ========================================================= */
+
+
+/* Orbital rotation */
+
+.dm-art-orbit-slow {
+
+    animation:
+        dm-art-orbit
+        30s
+        linear
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Clinical scanning */
+
+.dm-art-document-scan {
+
+    animation:
+        dm-art-document-scan
+        4.5s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Information transmission */
+
+.dm-art-data-flow {
+
+    animation:
+        dm-art-data-flow
+        3.5s
+        linear
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Intelligent particle illumination */
+
+.dm-art-pulse {
+
+    animation:
+        dm-art-pulse
+        3.8s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Evaluation ripple */
+
+.dm-art-ring-pulse {
+
+    animation:
+        dm-art-ring-pulse
+        4s
+        ease-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Floating knowledge fragments */
+
+.dm-art-fragment-float {
+
+    animation:
+        dm-art-fragment-float
+        5s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Cinematic film movement */
+
+.dm-art-film-scroll {
+
+    animation:
+        dm-art-film-scroll
+        7s
+        linear
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Emotional signal movement */
+
+.dm-art-emotion-float {
+
+    animation:
+        dm-art-emotion-float
+        4.8s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Mathematical financial waves */
+
+.dm-art-wave {
+
+    transform-origin: 320px 180px;
+
+    animation:
+        dm-art-wave
+        6s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Floating information architecture */
+
+.dm-art-platform-float {
+
+    animation:
+        dm-art-platform-float
+        5s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Human-centered health illustration */
+
+.dm-art-human-breathe {
+
+    transform-origin: 320px 180px;
+
+    animation:
+        dm-art-human-breathe
+        6s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Industrial gear movement */
+
+.dm-art-gear-spin {
+
+    animation:
+        dm-art-orbit
+        20s
+        linear
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Mechanical arm movement */
+
+.dm-art-robot-arm {
+
+    animation:
+        dm-art-robot-arm
+        5.5s
+        ease-in-out
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* Production conveyor */
+
+.dm-art-conveyor-scroll {
+
+    animation:
+        dm-art-conveyor-scroll
+        5s
+        linear
+        infinite;
+
+    animation-play-state: paused;
+}
+
+
+/* =========================================================
+   29.10 — CONTROLLED PLAYBACK
+   ========================================================= */
+
+.dm-project-artwork[data-motion="playing"]
+
+:is(
+
+    .dm-art-orbit-slow,
+
+    .dm-art-document-scan,
+
+    .dm-art-data-flow,
+
+    .dm-art-pulse,
+
+    .dm-art-ring-pulse,
+
+    .dm-art-fragment-float,
+
+    .dm-art-film-scroll,
+
+    .dm-art-emotion-float,
+
+    .dm-art-wave,
+
+    .dm-art-platform-float,
+
+    .dm-art-human-breathe,
+
+    .dm-art-gear-spin,
+
+    .dm-art-robot-arm,
+
+    .dm-art-conveyor-scroll
+
+) {
+
+    animation-play-state: running;
+}
+
+
+.dm-project-artwork[data-motion="paused"]
+.dm-art-depth {
+
+    transform: none;
+}
+
+
+/* =========================================================
+   29.11 — ANIMATION KEYFRAMES
+   ========================================================= */
+
+
+/* Editorial appearance */
+
+@keyframes dm-project-editorial-reveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Continuous orbital movement */
+
+@keyframes dm-art-orbit {
+
+    from {
+
+        transform: rotate(0deg);
+    }
+
+    to {
+
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* Clinical document scan */
+
+@keyframes dm-art-document-scan {
+
+    0% {
+
+        transform: translateY(4px);
+
+        opacity: 0;
+    }
+
+    15% {
+
+        opacity: 0.85;
+    }
+
+    80% {
+
+        opacity: 0.85;
+    }
+
+    100% {
+
+        transform: translateY(170px);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* Flowing data paths */
+
+@keyframes dm-art-data-flow {
+
+    from {
+
+        stroke-dashoffset: 0;
+    }
+
+    to {
+
+        stroke-dashoffset: -48;
+    }
+
+}
+
+
+/* Gradual particle illumination */
+
+@keyframes dm-art-pulse {
+
+    0%,
+
+    100% {
+
+        opacity: 0.45;
+    }
+
+    50% {
+
+        opacity: 0.95;
+    }
+
+}
+
+
+/* Expanding neural evaluation ring */
+
+@keyframes dm-art-ring-pulse {
+
+    0% {
+
+        transform: scale(0.8);
+
+        opacity: 0.7;
+    }
+
+    85%,
+
+    100% {
+
+        transform: scale(1.4);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* Suspended knowledge fragments */
+
+@keyframes dm-art-fragment-float {
+
+    0%,
+
+    100% {
+
+        transform: translateY(-3px);
+    }
+
+    50% {
+
+        transform: translateY(5px);
+    }
+
+}
+
+
+/* Continuous film strip */
+
+@keyframes dm-art-film-scroll {
+
+    from {
+
+        transform: translateX(0);
+    }
+
+    to {
+
+        transform: translateX(-104px);
+    }
+
+}
+
+
+/* Emotional expression movement */
+
+@keyframes dm-art-emotion-float {
+
+    0%,
+
+    100% {
+
+        transform: translateY(-3px);
+    }
+
+    50% {
+
+        transform: translateY(6px);
+    }
+
+}
+
+
+/* Financial mathematical wave motion */
+
+@keyframes dm-art-wave {
+
+    0%,
+
+    100% {
+
+        transform:
+
+            translateY(-6px)
+
+            scaleY(0.96);
+    }
+
+    50% {
+
+        transform:
+
+            translateY(6px)
+
+            scaleY(1.04);
+    }
+
+}
+
+
+/* Architectural platform movement */
+
+@keyframes dm-art-platform-float {
+
+    0%,
+
+    100% {
+
+        transform: translateY(-4px);
+    }
+
+    50% {
+
+        transform: translateY(5px);
+    }
+
+}
+
+
+/* Subtle human illustration breathing */
+
+@keyframes dm-art-human-breathe {
+
+    0%,
+
+    100% {
+
+        transform: scale(0.985);
+    }
+
+    50% {
+
+        transform: scale(1.025);
+    }
+
+}
+
+
+/* Mechanical arm movement */
+
+@keyframes dm-art-robot-arm {
+
+    0%,
+
+    100% {
+
+        transform: rotate(-12deg);
+    }
+
+    50% {
+
+        transform: rotate(15deg);
+    }
+
+}
+
+
+/* Continuous production movement */
+
+@keyframes dm-art-conveyor-scroll {
+
+    from {
+
+        transform: translateX(0);
+    }
+
+    to {
+
+        transform: translateX(100px);
+    }
+
+}
+
+
+/* =========================================================
+   29.12 — DESKTOP HOVER INTERACTIONS
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-project-card-editorial:hover {
+
+        border-color:
+
+            color-mix(
+                in srgb,
+                var(--project-color) 65%,
+                var(--border)
+            );
+
+        box-shadow: var(--shadow-soft);
+    }
+
+
+    .dm-project-card-editorial:hover
+    .dm-project-cover {
+
+        border-color:
+
+            color-mix(
+                in srgb,
+                var(--project-color) 50%,
+                var(--border)
+            );
+    }
+
+
+    .dm-project-editorial-expand:hover {
+
+        border-color: var(--accent);
+
+        background: var(--surface-raised);
+    }
+
+
+    .dm-project-editorial-expand:hover
+    .dm-project-editorial-arrow {
+
+        transform: translate(2px, -2px);
+
+        border-color: var(--accent);
+    }
+
+
+    .dm-art-motion-control:hover {
+
+        border-color: var(--accent);
+
+        background: var(--surface-raised);
+    }
+
+
+    .dm-project-close-bottom:hover {
+
+        border-color: var(--accent);
+    }
+
+}
+
+
+/* =========================================================
+   29.13 — LIGHT / DARK THEME ADAPTATION
+
+   The artwork uses existing theme tokens rather than
+   hardcoded backgrounds.
+
+   All seven artworks automatically follow the site's
+   light, dark and system theme configurations.
+   ========================================================= */
+
+.dm-project-artwork {
+
+    transition:
+
+        background-color 350ms ease,
+
+        color 350ms ease;
+}
+
+
+/* =========================================================
+   29.14 — LARGE DISPLAY ADAPTATION
+   ========================================================= */
+
+@media (min-width: 1600px) {
+
+    .dm-project-cover {
+
+        margin-inline: 1.5rem;
+    }
+
+    .dm-project-card-editorial
+    .dm-project-title {
+
+        font-size:
+
+            clamp(
+                1.9rem,
+                2.2vw,
+                2.75rem
+            );
+    }
+
+}
+
+
+/* =========================================================
+   29.15 — TABLET ADAPTATION
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dm-project-cover {
+
+        margin-inline: 1.25rem;
+    }
+
+    .dm-project-artwork {
+
+        --art-pointer-x: 0px;
+
+        --art-pointer-y: 0px;
+    }
+
+}
+
+
+/* =========================================================
+   29.16 — MOBILE ADAPTATION
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .dm-project-editorial-grid {
+
+        grid-template-columns:
+
+            minmax(0, 1fr);
+
+        gap: 1.25rem;
+    }
+
+
+    .dm-project-cover {
+
+        margin-inline: 1.25rem;
+    }
+
+
+    .dm-project-artwork {
+
+        width: 100%;
+
+        aspect-ratio: 16 / 9;
+    }
+
+
+    .dm-project-card-editorial
+    .dm-project-title {
+
+        font-size:
+
+            clamp(
+                1.8rem,
+                7vw,
+                2.35rem
+            );
+    }
+
+
+    .dm-project-card-editorial
+    .dm-project-summary {
+
+        line-height: 1.8;
+    }
+
+
+    .dm-project-editorial-expand {
+
+        min-height: 54px;
+    }
+
+
+    .dm-art-motion-control {
+
+        right: 0.5rem;
+
+        bottom: 0.5rem;
+    }
+
+
+    .dm-project-close-bottom {
+
+        width: 100%;
+    }
+
+
+    .dm-art-depth {
+
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   29.17 — COMPACT MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .dm-project-cover {
+
+        margin-inline: 1rem;
+    }
+
+
+    .dm-project-editorial-arrow {
+
+        width: 30px;
+
+        height: 30px;
+    }
+
+
+    .dm-project-editorial-expand {
+
+        padding-inline: 0.8rem;
+    }
+
+
+    .dm-project-preview-tags {
+
+        gap: 0.4rem;
+    }
+
+}
+
+
+/* =========================================================
+   29.18 — REDUCED MOTION ACCESSIBILITY
+
+   All artwork remains meaningful when stationary.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-project-editorial-item,
+
+    .dm-art-orbit-slow,
+
+    .dm-art-document-scan,
+
+    .dm-art-data-flow,
+
+    .dm-art-pulse,
+
+    .dm-art-ring-pulse,
+
+    .dm-art-fragment-float,
+
+    .dm-art-film-scroll,
+
+    .dm-art-emotion-float,
+
+    .dm-art-wave,
+
+    .dm-art-platform-float,
+
+    .dm-art-human-breathe,
+
+    .dm-art-gear-spin,
+
+    .dm-art-robot-arm,
+
+    .dm-art-conveyor-scroll {
+
+        animation: none !important;
+    }
+
+
+    .dm-project-editorial-item {
+
+        opacity: 1;
+
+        transform: none;
+    }
+
+
+    .dm-art-document-scan {
+
+        opacity: 0;
+    }
+
+
+    .dm-art-depth,
+
+    .dm-project-editorial-arrow {
+
+        transform: none !important;
+    }
+
+
+    .dm-art-depth,
+
+    .dm-project-cover,
+
+    .dm-project-card-editorial,
+
+    .dm-project-artwork,
+
+    .dm-project-editorial-expand,
+
+    .dm-project-editorial-arrow,
+
+    .dm-art-motion-control,
+
+    .dm-project-close-bottom {
+
+        transition: none !important;
+    }
+
+
+    .dm-art-motion-control {
+
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   29.19 — FORCED COLORS ACCESSIBILITY
+   ========================================================= */
+
+@media (forced-colors: active) {
+
+    .dm-project-cover,
+
+    .dm-project-editorial-expand,
+
+    .dm-project-editorial-arrow,
+
+    .dm-art-motion-control,
+
+    .dm-project-close-bottom {
+
+        border: 1px solid CanvasText;
+    }
+
+
+    .dm-art-motion-control:focus-visible,
+
+    .dm-project-editorial-expand:focus-visible,
+
+    .dm-project-close-bottom:focus-visible {
+
+        outline: 2px solid Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — CREATIVE PROJECT VISUALIZATION SYSTEM V3.0
+   ========================================================= */
