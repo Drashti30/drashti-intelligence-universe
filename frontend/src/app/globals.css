@@ -8589,3 +8589,1124 @@ p:not(.dm-project-detail-index) {
 /* =========================================================
    END — CREATIVE PROJECT VISUALIZATION SYSTEM V3.0
    ========================================================= */
+
+   /* =========================================================
+   30 — PROFESSIONAL CONNECTION EXPERIENCE
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Version: 1.0
+   ========================================================= */
+
+
+/* 30.1 — Section foundation */
+
+.dm-connect {
+
+    min-width: 0;
+
+    padding-block: clamp(4rem, 9vw, 8rem);
+
+    border-top: 1px solid var(--border);
+}
+
+
+.dm-connect-introduction {
+
+    max-width: 950px;
+}
+
+
+.dm-connect-introduction h2 {
+
+    margin-top: 1.4rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(3rem, 6.5vw, 6rem);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.04em;
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-connect-heading-accent {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-style: italic;
+}
+
+
+.dm-connect-introduction .dm-lead {
+
+    max-width: 720px;
+
+    margin-top: 1.75rem;
+
+    line-height: 1.8;
+}
+
+
+.dm-connect-subheading {
+
+    margin-top: 0.85rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.025em;
+}
+
+
+.dm-connect-subheading span {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-style: italic;
+}
+
+
+/* 30.2 — Connection constellation */
+
+.dm-connect-constellation {
+
+    position: relative;
+
+    max-width: 880px;
+
+    margin: 2rem auto 0;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+
+.dm-connect-constellation-svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    font-family: var(--font-interface);
+}
+
+
+.dm-connect-orbits {
+
+    transform-origin: 320px 160px;
+
+    transition: transform 1200ms ease;
+}
+
+
+.dm-connect-signal {
+
+    transition: stroke-dashoffset 1200ms ease;
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-connect-constellation:hover
+    .dm-connect-orbits {
+
+        transform: rotate(25deg);
+    }
+
+    .dm-connect-constellation:hover
+    .dm-connect-signal {
+
+        stroke-dashoffset: -52;
+    }
+
+}
+
+
+/* 30.3 — Collaboration section */
+
+.dm-connect-collaboration {
+
+    margin-top: clamp(3rem, 6vw, 6rem);
+}
+
+
+.dm-connect-collaboration-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: clamp(1rem, 2.5vw, 2rem);
+
+    margin-top: 2.25rem;
+}
+
+
+.dm-connect-collaboration-card {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-soft);
+
+    transition:
+        border-color 300ms ease,
+        transform 300ms ease;
+}
+
+
+.dm-connect-card-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+}
+
+
+.dm-connect-symbol {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 58px;
+
+    height: 58px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    color: var(--accent);
+
+    background: var(--background);
+}
+
+
+.dm-connect-index {
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.08em;
+}
+
+
+.dm-connect-collaboration-card h4 {
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+}
+
+
+.dm-connect-card-description {
+
+    margin-top: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+
+    line-height: 1.8;
+}
+
+
+.dm-connect-topics {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    margin-top: 1.5rem;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+
+.dm-connect-topics li {
+
+    padding: 0.45rem 0.7rem;
+
+    color: var(--foreground);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.7rem;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 30.4 — Professional methodology */
+
+.dm-connect-approach {
+
+    margin-top: clamp(4rem, 8vw, 8rem);
+}
+
+
+.dm-connect-approach-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2.5rem;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+
+.dm-connect-approach-step {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: 1.5rem 1rem 1rem;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.dm-connect-approach-step::before {
+
+    position: absolute;
+
+    top: -3px;
+
+    left: 1rem;
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    content: "";
+}
+
+
+.dm-connect-step-number {
+
+    font-family: var(--font-technical);
+
+    font-size: 0.75rem;
+
+    color: var(--accent);
+}
+
+
+.dm-connect-approach-step h4 {
+
+    margin-top: 1rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.65rem;
+
+    font-weight: 400;
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-connect-approach-step p {
+
+    margin-top: 0.75rem;
+
+    color: var(--muted);
+
+    font-size: 0.82rem;
+
+    line-height: 1.8;
+}
+
+
+/* 30.5 — Consulting architecture */
+
+.dm-connect-consulting {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+
+    gap: clamp(2rem, 6vw, 6rem);
+
+    align-items: start;
+
+    margin-top: clamp(4rem, 8vw, 8rem);
+
+    padding-top: clamp(2rem, 4vw, 4rem);
+
+    border-top: 1px solid var(--border);
+}
+
+
+.dm-connect-consulting-intro .dm-lead {
+
+    margin-top: 1.5rem;
+
+    line-height: 1.8;
+}
+
+
+.dm-connect-consulting-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.dm-connect-consulting-item {
+
+    display: grid;
+
+    grid-template-columns:
+        32px
+        minmax(0, 1fr);
+
+    gap: 1rem;
+
+    padding: 1.4rem 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.dm-connect-consulting-item:first-child {
+
+    padding-top: 0;
+}
+
+
+.dm-connect-consulting-item h4 {
+
+    font-family: var(--font-editorial);
+
+    font-weight: 400;
+
+    font-size: 1.55rem;
+
+    line-height: 1.25;
+}
+
+
+.dm-connect-consulting-item p {
+
+    margin-top: 0.65rem;
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+
+    line-height: 1.8;
+}
+
+
+/* 30.6 — Meeting scheduler */
+
+.dm-connect-meeting {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 0.8fr);
+
+    align-items: center;
+
+    gap: clamp(2rem, 5vw, 4rem);
+
+    margin-top: clamp(4rem, 8vw, 8rem);
+
+    padding: clamp(1.5rem, 5vw, 4rem);
+
+    background: var(--surface);
+
+    border: 1px solid var(--accent);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+
+.dm-connect-meeting::before {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+
+            color-mix(
+                in srgb,
+                var(--accent) 8%,
+                transparent
+            ),
+
+            transparent 65%
+        );
+
+    pointer-events: none;
+
+    content: "";
+}
+
+
+.dm-connect-meeting-content {
+
+    min-width: 0;
+}
+
+
+.dm-connect-meeting-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 70px;
+
+    height: 70px;
+
+    margin-bottom: 1.75rem;
+
+    color: var(--accent);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--background);
+}
+
+
+.dm-connect-meeting-content h3 {
+
+    margin-top: 0.85rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+
+    font-weight: 400;
+
+    line-height: 1.08;
+
+    letter-spacing: -0.03em;
+}
+
+
+.dm-connect-meeting-content h3 span {
+
+    display: block;
+
+    font-style: italic;
+
+    color: var(--accent);
+}
+
+
+.dm-connect-meeting-description {
+
+    max-width: 580px;
+
+    margin-top: 1.5rem;
+
+    font-size: 0.95rem;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+}
+
+
+.dm-connect-meeting-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    min-height: 56px;
+
+    max-width: 100%;
+
+    margin-top: 2rem;
+
+    padding: 1rem 1.4rem;
+
+    border: 1px solid var(--accent);
+
+    border-radius: var(--radius-md);
+
+    background: var(--accent);
+
+    color: var(--background);
+
+    text-decoration: none;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+
+.dm-connect-meeting-button svg {
+
+    flex-shrink: 0;
+}
+
+
+/* 30.7 — Appointment details */
+
+.dm-connect-appointment {
+
+    min-width: 0;
+
+    padding: clamp(1.25rem, 3vw, 2rem);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--background);
+}
+
+
+.dm-connect-appointment h4 {
+
+    margin-top: 1rem;
+
+    font-family: var(--font-editorial);
+
+    font-weight: 400;
+
+    font-size: clamp(1.5rem, 3vw, 2rem);
+
+    line-height: 1.2;
+}
+
+
+.dm-connect-appointment dl {
+
+    margin-top: 1.75rem;
+}
+
+
+.dm-connect-appointment dl > div {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 0.75rem;
+
+    padding: 1rem 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.dm-connect-appointment dt {
+
+    font-size: 0.75rem;
+
+    color: var(--muted);
+}
+
+
+.dm-connect-appointment dd {
+
+    margin: 0;
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-connect-appointment-note {
+
+    margin-top: 1.25rem;
+
+    color: var(--muted);
+
+    font-size: 0.75rem;
+
+    line-height: 1.75;
+}
+
+
+/* 30.8 — Communication channels */
+
+.dm-connect-channels {
+
+    margin-top: clamp(3.5rem, 7vw, 7rem);
+}
+
+
+.dm-connect-channel-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+}
+
+
+.dm-connect-channel {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    min-height: 190px;
+
+    padding: clamp(1.25rem, 3vw, 2rem);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--surface);
+
+    color: var(--foreground);
+
+    text-decoration: none;
+
+    transition:
+        border-color 300ms ease,
+        background-color 300ms ease,
+        transform 300ms ease;
+}
+
+
+.dm-connect-channel-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    color: var(--accent);
+}
+
+
+.dm-connect-channel h4 {
+
+    margin-top: 1.5rem;
+
+    font-family: var(--font-editorial);
+
+    font-weight: 400;
+
+    font-size: 1.5rem;
+
+    line-height: 1.25;
+}
+
+
+.dm-connect-channel-value {
+
+    margin-top: 0.65rem;
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+
+    color: var(--foreground);
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-connect-channel-description {
+
+    margin-top: 0.75rem;
+
+    font-size: 0.78rem;
+
+    line-height: 1.75;
+
+    color: var(--muted);
+}
+
+
+/* 30.9 — Closing signature */
+
+.dm-connect-signature {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 0.8rem;
+
+    margin-top: clamp(4rem, 8vw, 7rem);
+
+    padding-top: 2.5rem;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+
+.dm-connect-signature-symbol {
+
+    color: var(--accent);
+
+    font-size: 2rem;
+}
+
+
+.dm-connect-signature p {
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+
+    font-weight: 400;
+}
+
+
+.dm-connect-signature > span:last-child {
+
+    color: var(--muted);
+
+    font-size: 0.8rem;
+
+    letter-spacing: 0.04em;
+}
+
+
+/* 30.10 — Hover interactions */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-connect-collaboration-card:hover {
+
+        border-color: var(--accent);
+
+        transform: translateY(-3px);
+    }
+
+
+    .dm-connect-channel:hover {
+
+        border-color: var(--accent);
+
+        background: var(--surface-raised);
+
+        transform: translateY(-3px);
+    }
+
+
+    .dm-connect-meeting-button:hover {
+
+        transform: translateY(-2px);
+
+        box-shadow: var(--shadow-soft);
+    }
+
+}
+
+
+/* 30.11 — Keyboard accessibility */
+
+.dm-connect-meeting-button:focus-visible,
+
+.dm-connect-channel:focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 4px;
+}
+
+
+/* 30.12 — Tablet adaptation */
+
+@media (max-width: 1000px) {
+
+    .dm-connect-approach-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+
+    .dm-connect-consulting {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 2rem;
+    }
+
+
+    .dm-connect-channel-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* 30.13 — Mobile adaptation */
+
+@media (max-width: 700px) {
+
+    .dm-connect {
+
+        padding-block: 3rem;
+    }
+
+
+    .dm-connect-introduction h2 {
+
+        font-size: clamp(2.65rem, 10vw, 4rem);
+    }
+
+
+    .dm-connect-collaboration-grid,
+
+    .dm-connect-meeting,
+
+    .dm-connect-channel-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+
+    .dm-connect-approach-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .dm-connect-meeting-button {
+
+        display: flex;
+
+        width: 100%;
+    }
+
+
+    .dm-connect-constellation {
+
+        margin-top: 1rem;
+    }
+
+}
+
+
+/* 30.14 — Compact mobile adaptation */
+
+@media (max-width: 380px) {
+
+    .dm-connect-approach-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+
+    .dm-connect-collaboration-card,
+
+    .dm-connect-meeting {
+
+        padding: 1.15rem;
+    }
+
+
+    .dm-connect-consulting-item {
+
+        grid-template-columns:
+            24px
+            minmax(0, 1fr);
+
+        gap: 0.65rem;
+    }
+
+
+    .dm-connect-meeting-button {
+
+        gap: 0.75rem;
+
+        padding-inline: 1rem;
+    }
+
+}
+
+
+/* 30.15 — Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-connect-orbits,
+
+    .dm-connect-signal,
+
+    .dm-connect-collaboration-card,
+
+    .dm-connect-channel,
+
+    .dm-connect-meeting-button {
+
+        transition: none !important;
+
+        transform: none !important;
+    }
+
+
+    .dm-connect-signal {
+
+        stroke-dashoffset: 0 !important;
+    }
+
+}
+
+
+/* 30.16 — Forced-colors accessibility */
+
+@media (forced-colors: active) {
+
+    .dm-connect-collaboration-card,
+
+    .dm-connect-meeting,
+
+    .dm-connect-appointment,
+
+    .dm-connect-channel,
+
+    .dm-connect-meeting-button,
+
+    .dm-connect-symbol {
+
+        border: 1px solid CanvasText;
+    }
+
+
+    .dm-connect-meeting-button:focus-visible,
+
+    .dm-connect-channel:focus-visible {
+
+        outline: 2px solid Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — PROFESSIONAL CONNECTION EXPERIENCE
+   ========================================================= */

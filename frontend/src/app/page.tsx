@@ -22,6 +22,9 @@ import AboutSection
 import ResumeSection
   from "@/components/documents/resume-section";
 
+import ConnectSection
+  from "@/components/connect/connect-section";
+
 import { navigationItems }
   from "@/config/navigation";
 
@@ -30,16 +33,24 @@ import { navigationItems }
    THE INTELLIGENCE UNIVERSE
 
    Homepage Architecture
-   Version: 2.7
+   Version: 2.8
    ========================================================= */
 
-const implementedSections = [
-  "universe",
-  "expertise",
-  "work",
-  "research",
-  "industries",
-];
+
+/* =========================================================
+   REMAINING DEVELOPMENT SECTIONS
+   ========================================================= */
+
+const pendingSections = navigationItems.filter(
+  (item) =>
+    item.id === "lab" ||
+    item.id === "perspectives"
+);
+
+
+/* =========================================================
+   MAIN HOMEPAGE
+   ========================================================= */
 
 export default function Home() {
 
@@ -81,103 +92,74 @@ export default function Home() {
       <IndustryExplorer />
 
 
-      {/* 06–09 — Remaining Portfolio Sections */}
+      {/* 06–07 — Lab and Perspectives */}
 
-      {navigationItems
+      {pendingSections.map((item) => (
 
-        .filter(
-          (item) =>
-            !implementedSections.includes(item.id)
-        )
+        <section
+          key={item.id}
+          id={item.id}
+          className="dm-section-preview"
+          aria-labelledby={`${item.id}-heading`}
+        >
 
-        .map((item) => {
+          <p className="dm-eyebrow">
 
-          /* 08 — About & Academic Journey */
+            {item.index} / The Intelligence Universe
 
-          if (item.id === "about") {
+          </p>
 
-            return (
-              <AboutSection key={item.id} />
-            );
+          <h2 id={`${item.id}-heading`}>
 
-          }
+            {item.label}
 
+          </h2>
 
-          /* Remaining section placeholder */
+          <p className="dm-lead">
 
-          const section = (
+            {item.description}
 
-            <section
-              id={item.id}
-              className="dm-section-preview"
-            >
+          </p>
 
-              <p className="dm-eyebrow">
+          <div className="dm-panel mt-8">
 
-                {item.index} / The Intelligence Universe
+            <p className="dm-eyebrow">
+
+              Development in progress
+
+            </p>
+
+            <div className="mt-4">
+
+              <p>
+
+                This section is reserved for the
+                upcoming portfolio experience.
 
               </p>
 
-              <h2>
-                {item.label}
-              </h2>
-
-              <p className="dm-lead">
-                {item.description}
-              </p>
-
-              <div className="dm-panel mt-8">
-
-                <p className="dm-eyebrow">
-                  Development in progress
-                </p>
-
-                <div className="mt-4">
-
-                  <p>
-                    This section is reserved for the
-                    upcoming portfolio experience.
-                  </p>
-
-                </div>
-
-              </div>
-
-            </section>
-
-          );
-
-
-          /* Resume immediately before Connect */
-
-          if (item.id === "connect") {
-
-            return (
-
-              <div key={item.id}>
-
-                <ResumeSection />
-
-                {section}
-
-              </div>
-
-            );
-
-          }
-
-
-          /* Lab and Perspectives placeholders */
-
-          return (
-
-            <div key={item.id}>
-              {section}
             </div>
 
-          );
+          </div>
 
-        })}
+        </section>
+
+      ))}
+
+
+      {/* 08 — About & Academic Journey */}
+
+      <AboutSection />
+
+
+      {/* Professional Resume */}
+
+      <ResumeSection />
+
+
+      {/* 09 — Professional Connection Experience */}
+
+      <ConnectSection />
 
     </main>
 
@@ -185,6 +167,7 @@ export default function Home() {
 
 }
 
+
 /* =========================================================
-   END — HOMEPAGE ARCHITECTURE V2.7
+   END — HOMEPAGE ARCHITECTURE V2.8
    ========================================================= */
