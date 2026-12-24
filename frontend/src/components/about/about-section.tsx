@@ -2,23 +2,38 @@ import Image from "next/image";
 
 import { identity } from "@/config/identity";
 
+import CredentialsSection
+  from "@/components/credentials/credentials-section";
+
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
-   About & Academic Journey v1.0
+   About & Academic Journey
+   Version: 1.1
+   ========================================================= */
+
+/* =========================================================
+   ACADEMIC JOURNEY
    ========================================================= */
 
 const academicJourney = [
   {
     id: "masters",
+
     degree: "Master of Science",
+
     field: "Data Science",
+
     university: "University of North Texas",
+
     location: "Denton, Texas, United States",
+
     period: "2023 – 2025",
+
     description:
       "Advanced interdisciplinary education connecting statistical reasoning, machine learning, artificial intelligence and computational research.",
+
     subjects: [
       "Machine Learning",
       "Artificial Intelligence",
@@ -28,15 +43,23 @@ const academicJourney = [
       "Scientific Research",
     ],
   },
+
   {
     id: "bachelors",
+
     degree: "Bachelor of Engineering",
+
     field: "Information Technology",
+
     university: "Gujarat Technological University",
+
     location: "Gujarat, India",
+
     period: "2018 – 2022",
+
     description:
       "A technical foundation in computing, software engineering, information systems and structured problem-solving.",
+
     subjects: [
       "Programming",
       "Database Systems",
@@ -48,32 +71,51 @@ const academicJourney = [
   },
 ] as const;
 
+/* =========================================================
+   PROFESSIONAL PRINCIPLES
+   ========================================================= */
+
 const principles = [
   {
     number: "01",
+
     title: "Intellectual curiosity",
+
     description:
       "Continuously questioning assumptions, exploring new ideas and understanding the reasoning behind complex systems.",
   },
+
   {
     number: "02",
+
     title: "Evidence before conclusions",
+
     description:
       "Grounding decisions in reliable data, scientific methodology and thoughtful evaluation.",
   },
+
   {
     number: "03",
+
     title: "Interdisciplinary thinking",
+
     description:
       "Connecting technology, science and business strategy to approach problems from multiple perspectives.",
   },
+
   {
     number: "04",
+
     title: "Meaningful impact",
+
     description:
       "Transforming analytical understanding into practical solutions that support better decisions.",
   },
 ] as const;
+
+/* =========================================================
+   MAIN ABOUT SECTION
+   ========================================================= */
 
 export default function AboutSection() {
   return (
@@ -82,7 +124,10 @@ export default function AboutSection() {
       className="dm-about"
       aria-labelledby="about-heading"
     >
-      {/* Section introduction */}
+
+      {/* =================================================
+          SECTION INTRODUCTION
+          ================================================= */}
 
       <div className="dm-about-topline">
 
@@ -91,7 +136,7 @@ export default function AboutSection() {
         </p>
 
         <p className="dm-eyebrow">
-          Identity & Academic Journey
+          Identity &amp; Academic Journey
         </p>
 
       </div>
@@ -112,7 +157,9 @@ export default function AboutSection() {
 
       </div>
 
-      {/* Personal introduction */}
+      {/* =================================================
+          PERSONAL INTRODUCTION
+          ================================================= */}
 
       <div className="dm-about-grid">
 
@@ -159,14 +206,20 @@ export default function AboutSection() {
             continuous learning.
           </p>
 
+          {/* Geographic journey */}
+
           <div className="dm-about-geography">
 
             <div>
+
               <span className="dm-eyebrow">
                 Where it began
               </span>
 
-              <strong>India</strong>
+              <strong>
+                India
+              </strong>
+
             </div>
 
             <span
@@ -175,18 +228,24 @@ export default function AboutSection() {
             />
 
             <div>
+
               <span className="dm-eyebrow">
                 Where it evolved
               </span>
 
-              <strong>United States</strong>
+              <strong>
+                United States
+              </strong>
+
             </div>
 
           </div>
 
         </div>
 
-        {/* Graduation photograph */}
+        {/* =================================================
+            GRADUATION PHOTOGRAPH
+            ================================================= */}
 
         <figure className="dm-about-portrait">
 
@@ -222,7 +281,9 @@ export default function AboutSection() {
 
       </div>
 
-      {/* Academic journey */}
+      {/* =================================================
+          ACADEMIC JOURNEY
+          ================================================= */}
 
       <div className="dm-academic-journey">
 
@@ -261,7 +322,9 @@ export default function AboutSection() {
                 {education.degree}
               </p>
 
-              <h4>{education.field}</h4>
+              <h4>
+                {education.field}
+              </h4>
 
               <strong>
                 {education.university}
@@ -295,7 +358,17 @@ export default function AboutSection() {
 
       </div>
 
-      {/* Personal principles */}
+      {/* =================================================
+          CERTIFICATIONS & PROFESSIONAL CREDENTIALS
+
+          Integrated Credentials Component
+          ================================================= */}
+
+      <CredentialsSection />
+
+      {/* =================================================
+          PROFESSIONAL PRINCIPLES
+          ================================================= */}
 
       <div className="dm-about-principles">
 
@@ -336,7 +409,9 @@ export default function AboutSection() {
 
       </div>
 
-      {/* Closing philosophy */}
+      {/* =================================================
+          CLOSING PROFESSIONAL PHILOSOPHY
+          ================================================= */}
 
       <div className="dm-about-philosophy">
 
@@ -345,11 +420,19 @@ export default function AboutSection() {
         </p>
 
         <p className="dm-about-philosophy-statement">
+
           Understand.
+
           <br />
+
           Analyze.
+
           <br />
-          <span>Activate.</span>
+
+          <span>
+            Activate.
+          </span>
+
         </p>
 
       </div>
@@ -357,3 +440,7 @@ export default function AboutSection() {
     </section>
   );
 }
+
+/* =========================================================
+   END — ABOUT & ACADEMIC JOURNEY V1.1
+   ========================================================= */
