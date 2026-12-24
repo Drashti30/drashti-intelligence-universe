@@ -2,7 +2,10 @@
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
-   Project Knowledge Configuration v1.0
+   Project Knowledge Configuration
+   Version: 2.0
+
+   Project Evidence & Technical Portfolio
    ========================================================= */
 
 export type ProjectCategory =
@@ -17,6 +20,23 @@ export type ProjectVisualType =
   | "forecast"
   | "pipeline"
   | "dashboard";
+
+export type ProjectMetric = {
+  value: string;
+  label: string;
+  context: string;
+};
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
 
 export type Project = {
   id: string;
@@ -35,20 +55,24 @@ export type Project = {
   outcomes: readonly string[];
   limitations: readonly string[];
   technologies: readonly string[];
-  links?: readonly {
-    label: string;
-    href: string;
-  }[];
+  image?: ProjectImage;
+  metrics?: readonly ProjectMetric[];
+  links?: readonly ProjectLink[];
 };
+
+/* =========================================================
+   PROJECT COLLECTION
+   ========================================================= */
 
 export const projects: readonly Project[] = [
 
-  /* =====================================================
+  /* =======================================================
      01 — MEDEVAL
-     ===================================================== */
+     ======================================================= */
 
   {
     id: "medeval",
+
     index: "01",
 
     title: "MedEval",
@@ -68,57 +92,125 @@ export const projects: readonly Project[] = [
     featured: true,
 
     summary:
-      "Investigating the quality, reliability and clinical relevance of large language model-generated medical summaries.",
+      "Investigating the quality, factual consistency, reliability and clinical relevance of large language model-generated medical summaries through multidimensional evaluation.",
 
     problem:
-      "Traditional text-generation metrics alone may not adequately capture factual accuracy, clinical relevance and information preservation in medical summaries.",
+      "Traditional text-generation metrics may not adequately capture clinical correctness, factual grounding and information preservation in medical summaries. A structured evaluation methodology is required to investigate these limitations.",
+
+    image: {
+      src: "/images/projects/medeval.png",
+
+      alt:
+        "MedEval project visual representation",
+
+      caption:
+        "Project artwork from the original portfolio.",
+    },
+
+    metrics: [
+      {
+        value: "20",
+
+        label: "Clinical records",
+
+        context:
+          "Research sample drawn from MIMIC-III clinical documentation.",
+      },
+
+      {
+        value: "4",
+
+        label: "Team members",
+
+        context:
+          "Collaborative graduate research project.",
+      },
+    ],
 
     methodology: [
       "Comparative large language model evaluation.",
-      "Clinical text summarization.",
-      "ROUGE and BLEU evaluation.",
-      "Multidimensional clinical assessment.",
-      "Manual discrepancy analysis.",
+
+      "Clinical text summarization and information extraction.",
+
+      "ROUGE and BLEU-based quantitative evaluation.",
+
+      "G-Eval-inspired multidimensional assessment.",
+
+      "Factual grounding and clinical relevance analysis.",
+
+      "Manual discrepancy investigation.",
+
+      "Qualitative and quantitative evaluation.",
     ],
 
     implementation: [
-      "Worked with a research sample of clinical notes from MIMIC-III.",
+      "Worked with a research sample of 20 clinical records from MIMIC-III.",
+
       "Led the Mistral-7B evaluation pipeline within a four-member project team.",
-      "Compared automated evaluation with manual clinical grounding.",
-      "Investigated inconsistencies between evaluation dimensions.",
+
+      "Investigated generated summaries using conventional and multidimensional evaluation criteria.",
+
+      "Compared automated evaluation outputs with manual assessments.",
+
+      "Investigated inconsistencies in factual grounding and clinical information preservation.",
+
+      "Contributed to experimental documentation and collaborative manuscript development.",
     ],
 
     outcomes: [
-      "Developed a structured framework for evaluating clinical summaries.",
-      "Identified discrepancies between automated scores and manual assessments.",
-      "Explored the importance of factual grounding in medical language generation.",
+      "Developed a structured framework for investigating clinical summary quality.",
+
+      "Identified discrepancies between automated evaluation scores and manual assessments.",
+
+      "Explored the limitations of text similarity metrics in clinical contexts.",
+
+      "Demonstrated the importance of multidimensional evaluation in domain-specific language generation.",
     ],
 
     limitations: [
-      "Evaluation was conducted on a limited research sample.",
-      "Results should not be generalized to clinical deployment without further validation.",
-      "Academic research project, not presented as a clinically validated medical system.",
+      "The experimental evaluation used a limited research sample.",
+
+      "Results are dependent on the chosen models, datasets and evaluation criteria.",
+
+      "The research does not establish clinical deployment readiness.",
+
+      "Restricted clinical records are not included in the public portfolio.",
+
+      "No peer-reviewed publication status is claimed.",
     ],
 
     technologies: [
       "Python",
       "Mistral-7B",
-      "GPT",
-      "FLAN-T5",
+      "GPT-3.5",
+      "GPT-4",
+      "FLAN-T5-XL",
       "Hugging Face",
       "MIMIC-III",
       "ROUGE",
       "BLEU",
-      "NLP",
+      "Clinical NLP",
+      "LLM Evaluation",
+      "G-Eval",
+    ],
+
+    links: [
+      {
+        label: "View GitHub repository",
+
+        href: "https://github.com/Drashti30/Med-Eval",
+      },
     ],
   },
 
-  /* =====================================================
+
+  /* =======================================================
      02 — RETRIEVAL-AUGMENTED INTELLIGENCE
-     ===================================================== */
+     ======================================================= */
 
   {
     id: "retrieval-intelligence",
+
     index: "02",
 
     title: "Retrieval-Augmented Intelligence",
@@ -138,35 +230,57 @@ export const projects: readonly Project[] = [
     featured: true,
 
     summary:
-      "Exploring alternative approaches to adapting language models for specialized knowledge-intensive tasks.",
+      "Exploring alternative strategies for integrating specialized knowledge into large language models through retrieval augmentation, fine-tuning and experimental evaluation.",
 
     problem:
-      "General-purpose language models may struggle to produce reliable outputs when specialized domain knowledge is required.",
+      "General-purpose language models may struggle with specialized knowledge-intensive tasks. Different knowledge integration strategies introduce trade-offs involving retrieval quality, training requirements and factual reliability.",
 
     methodology: [
       "Retrieval-Augmented Generation.",
+
       "Retrieval-Augmented Fine-Tuning.",
-      "Domain-specific model fine-tuning.",
+
+      "Conventional model fine-tuning.",
+
+      "Domain-specific knowledge adaptation.",
+
       "Comparative experimental evaluation.",
-      "Scientific literature review.",
+
+      "Scientific literature investigation.",
     ],
 
     implementation: [
-      "Investigated retrieval-based and fine-tuning-based language model approaches.",
+      "Investigated retrieval-based and training-based language model adaptation approaches.",
+
       "Supported experimental workflows using Python and Hugging Face.",
-      "Examined differences in model performance across adaptation approaches.",
-      "Documented experimental observations and research findings.",
+
+      "Explored domain-specific knowledge integration.",
+
+      "Examined differences in model behavior across adaptation strategies.",
+
+      "Investigated retrieval quality and factual grounding considerations.",
+
+      "Documented experimental observations and methodological limitations.",
     ],
 
     outcomes: [
-      "Developed practical understanding of language model adaptation.",
-      "Compared the strengths and limitations of retrieval and training approaches.",
-      "Contributed to experimental research on domain-specific language generation.",
+      "Developed practical understanding of retrieval and training-based model adaptation.",
+
+      "Investigated strengths and limitations of alternative knowledge integration strategies.",
+
+      "Contributed to graduate research involving specialized language model applications.",
+
+      "Established methodological foundations for further knowledge-grounded AI research.",
     ],
 
     limitations: [
-      "Experimental findings depend on model selection, datasets and evaluation criteria.",
-      "Comparative results should not be interpreted as universal model rankings.",
+      "Experimental findings depend on dataset composition, model selection and evaluation criteria.",
+
+      "No universally superior adaptation strategy is claimed.",
+
+      "Complete comparative benchmark results require supporting documentation.",
+
+      "Research source code is not distributed through a public GitHub repository.",
     ],
 
     technologies: [
@@ -177,15 +291,20 @@ export const projects: readonly Project[] = [
       "RAFT",
       "Fine-Tuning",
       "BigQuery",
+      "Large Language Models",
+      "Knowledge Retrieval",
+      "Model Evaluation",
     ],
   },
 
-  /* =====================================================
+
+  /* =======================================================
      03 — IMDB SENTIMENT INTELLIGENCE
-     ===================================================== */
+     ======================================================= */
 
   {
     id: "sentiment-intelligence",
+
     index: "03",
 
     title: "Sentiment Intelligence",
@@ -205,55 +324,133 @@ export const projects: readonly Project[] = [
     featured: true,
 
     summary:
-      "Developing an interactive sentiment analysis application that transforms unstructured movie reviews into interpretable predictions.",
+      "Developing an interactive natural language processing application that transforms unstructured movie reviews into interpretable sentiment predictions using statistical learning and confidence-based classification.",
 
     problem:
-      "Large volumes of unstructured text make manual identification of sentiment inefficient.",
+      "Large volumes of unstructured textual information make manual sentiment identification inefficient. An automated classification pipeline can help organize text according to predicted sentiment.",
+
+    image: {
+      src:
+        "/images/projects/sentiment-intelligence.png",
+
+      alt:
+        "IMDb sentiment intelligence project visual",
+
+      caption:
+        "Project artwork from the original portfolio.",
+    },
+
+    metrics: [
+      {
+        value: "50K",
+
+        label: "IMDb dataset reviews",
+
+        context:
+          "Dataset size associated with the sentiment classification project.",
+      },
+
+      {
+        value: "1,000+",
+
+        label: "Predictions",
+
+        context:
+          "Reported application prediction activity.",
+      },
+
+      {
+        value: "3",
+
+        label: "Output categories",
+
+        context:
+          "Positive, negative and confidence-based neutral predictions.",
+      },
+    ],
 
     methodology: [
       "Natural language preprocessing.",
+
+      "Text cleaning and normalization.",
+
       "TF-IDF feature extraction.",
+
       "Logistic regression classification.",
-      "Prediction confidence interpretation.",
-      "Threshold-based neutral classification.",
+
+      "Prediction probability interpretation.",
+
+      "Confidence-threshold-based neutral classification.",
     ],
 
     implementation: [
-      "Prepared and transformed textual review data.",
-      "Developed a supervised sentiment classification pipeline.",
-      "Applied a neutral confidence threshold to the binary classifier.",
-      "Built an interactive prediction interface using Gradio.",
+      "Worked with IMDb movie review data for supervised sentiment classification.",
+
+      "Developed text preprocessing workflows using Python and NLTK.",
+
+      "Transformed textual information into numerical TF-IDF representations.",
+
+      "Implemented a logistic regression sentiment classifier.",
+
+      "Introduced confidence thresholds to support neutral output classification.",
+
+      "Developed an interactive prediction interface using Gradio.",
+
+      "Used Hugging Face for application hosting and demonstration.",
     ],
 
     outcomes: [
-      "Created an interactive natural language processing application.",
-      "Combined text preprocessing, feature extraction and model inference.",
-      "Demonstrated sentiment prediction through a user-facing interface.",
+      "Created a user-facing sentiment analysis application.",
+
+      "Integrated preprocessing, feature engineering and model inference.",
+
+      "Supported positive, negative and threshold-based neutral predictions.",
+
+      "Demonstrated practical application of natural language processing and supervised learning.",
+
+      "Recorded more than 1,000 reported predictions.",
     ],
 
     limitations: [
-      "The underlying model is a binary sentiment classifier.",
-      "Neutral predictions are derived from confidence thresholds rather than a separately trained neutral class.",
-      "Sarcasm and unfamiliar language may affect prediction reliability.",
+      "The underlying supervised model is a binary classifier.",
+
+      "Neutral output is derived from prediction confidence rather than a separately trained neutral class.",
+
+      "Sarcasm, irony and out-of-domain language can reduce prediction reliability.",
+
+      "Prediction probabilities should not be interpreted as independently calibrated certainty.",
     ],
 
     technologies: [
       "Python",
       "NLTK",
+      "Pandas",
       "Scikit-learn",
       "TF-IDF",
       "Logistic Regression",
+      "Natural Language Processing",
       "Gradio",
       "Hugging Face",
     ],
+
+    links: [
+      {
+        label: "View GitHub repository",
+
+        href:
+          "https://github.com/Drashti30/imdb-sentiment-analyzer",
+      },
+    ],
   },
 
-  /* =====================================================
+
+  /* =======================================================
      04 — FINANCIAL MARKET INTELLIGENCE
-     ===================================================== */
+     ======================================================= */
 
   {
     id: "financial-intelligence",
+
     index: "04",
 
     title: "Financial Market Intelligence",
@@ -273,52 +470,98 @@ export const projects: readonly Project[] = [
     featured: false,
 
     summary:
-      "Exploring historical financial market behavior through time-series analysis, forecasting and analytical visualization.",
+      "Investigating historical financial market behavior through exploratory data analysis, time-series methodologies, predictive modeling and analytical visualization.",
 
     problem:
-      "Financial datasets contain complex temporal patterns, variability and uncertainty that require systematic analysis.",
+      "Financial datasets contain complex temporal relationships, volatility and uncertainty. Structured analytical methods can help investigate historical patterns and understand forecasting limitations.",
+
+    image: {
+      src:
+        "/images/projects/financial-intelligence.png",
+
+      alt:
+        "Financial analytics project visual",
+
+      caption:
+        "Project artwork from the original portfolio.",
+    },
 
     methodology: [
       "Exploratory data analysis.",
+
+      "Historical financial data investigation.",
+
       "Time-series analysis.",
-      "Trend identification.",
+
+      "Trend and variability identification.",
+
       "Predictive modeling.",
+
       "Analytical visualization.",
     ],
 
     implementation: [
-      "Prepared historical financial datasets for analysis.",
-      "Investigated temporal patterns and market behavior.",
-      "Explored forecasting methodologies.",
-      "Presented findings using analytical visualizations.",
+      "Prepared historical financial datasets for analytical investigation.",
+
+      "Applied Python and SQL to structured data preparation.",
+
+      "Investigated temporal patterns and historical market behavior.",
+
+      "Explored forecasting and predictive modeling methodologies.",
+
+      "Used analytical visualizations to communicate observations.",
+
+      "Developed a structured approach to financial data analysis.",
     ],
 
     outcomes: [
-      "Developed a structured financial analytics workflow.",
-      "Explored relationships between historical observations and forecast behavior.",
-      "Communicated analytical findings through visual reporting.",
+      "Created a financial analytics workflow integrating data preparation and exploratory analysis.",
+
+      "Investigated relationships between historical observations and forecasting behavior.",
+
+      "Communicated financial data patterns through analytical visualization.",
+
+      "Demonstrated applied time-series and predictive analytics capabilities.",
     ],
 
     limitations: [
-      "Historical patterns do not guarantee future market behavior.",
-      "The project is intended for analytical exploration rather than investment recommendations.",
+      "Historical observations do not guarantee future market behavior.",
+
+      "Financial markets are influenced by unpredictable external factors.",
+
+      "No guaranteed financial returns or investment performance are claimed.",
+
+      "This project is intended for analytical exploration rather than investment advice.",
     ],
 
     technologies: [
       "Python",
       "SQL",
       "Pandas",
+      "NumPy",
       "Time-Series Analysis",
+      "Predictive Analytics",
+      "Statistics",
       "Tableau",
+    ],
+
+    links: [
+      {
+        label: "View GitHub repository",
+
+        href: "https://github.com/Drashti30/FinanceApp",
+      },
     ],
   },
 
-  /* =====================================================
+
+  /* =======================================================
      05 — ENTERPRISE DATA ARCHITECTURE
-     ===================================================== */
+     ======================================================= */
 
   {
     id: "enterprise-data-architecture",
+
     index: "05",
 
     title: "Enterprise Data Architecture",
@@ -338,57 +581,83 @@ export const projects: readonly Project[] = [
     featured: false,
 
     summary:
-      "Designing structured data foundations to support reliable information management and analytical workloads.",
+      "Designing structured relational and dimensional data foundations to support reliable information management, analytical querying and business intelligence workflows.",
 
     problem:
-      "Disconnected and inconsistently structured data can reduce reporting reliability and analytical efficiency.",
+      "Disconnected, duplicated and inconsistently structured data can compromise analytical reliability. Well-designed data architectures enable consistent storage, retrieval and reporting.",
 
     methodology: [
-      "Relational data modeling.",
+      "Relational database modeling.",
+
+      "Entity relationship design.",
+
       "Database normalization.",
-      "Dimensional modeling.",
+
+      "Dimensional data modeling.",
+
       "Data warehousing.",
+
       "SQL-based analytical querying.",
     ],
 
     implementation: [
-      "Designed relational database structures.",
-      "Defined relationships between data entities.",
-      "Developed dimensional warehouse structures.",
-      "Explored analytical queries across historical datasets.",
+      "Designed relational database structures based on business information requirements.",
+
+      "Established relationships between entities and data attributes.",
+
+      "Applied database normalization principles.",
+
+      "Developed dimensional data warehouse structures.",
+
+      "Explored relationships between transactional and analytical datasets.",
+
+      "Investigated historical data through structured SQL queries.",
     ],
 
     outcomes: [
-      "Created a structured database and warehouse design.",
-      "Connected transactional information with analytical requirements.",
-      "Demonstrated database modeling and SQL capabilities.",
+      "Developed a structured relational database and data warehouse design.",
+
+      "Connected transactional information with analytical reporting requirements.",
+
+      "Demonstrated database modeling, dimensional design and SQL capabilities.",
+
+      "Established architectural foundations for business intelligence workloads.",
     ],
 
     limitations: [
-      "Academic implementation rather than a publicly benchmarked production-scale system.",
+      "Academic implementation rather than a benchmarked production-scale system.",
+
+      "Performance and scalability depend on deployment architecture and workload characteristics.",
+
+      "Project source code is not distributed through a public GitHub repository.",
     ],
 
     technologies: [
       "SQL",
       "Relational Databases",
-      "Data Modeling",
+      "Entity Relationship Modeling",
+      "Database Normalization",
+      "Dimensional Modeling",
       "Data Warehousing",
       "ETL Concepts",
+      "Data Engineering",
     ],
   },
 
-  /* =====================================================
-     06 — OBESITY AND HEALTH ANALYTICS
-     ===================================================== */
+
+  /* =======================================================
+     06 — OBESITY & HEALTH ANALYTICS
+     ======================================================= */
 
   {
     id: "health-analytics",
+
     index: "06",
 
     title: "Obesity & Health Analytics",
 
     subtitle:
-      "Exploratory Healthcare Data Visualization",
+      "Lifestyle Determinants and Healthcare Data Visualization",
 
     category: "Analytics",
 
@@ -402,53 +671,109 @@ export const projects: readonly Project[] = [
     featured: false,
 
     summary:
-      "Exploring relationships between lifestyle characteristics and obesity categories through statistical and visual analysis.",
+      "Exploring relationships between demographic characteristics, lifestyle behaviors and obesity categories through statistical investigation, exploratory data analysis and visual storytelling.",
 
     problem:
-      "Health-related datasets contain interconnected behavioral and demographic variables that benefit from exploratory analysis.",
+      "Health-related datasets contain interconnected behavioral and demographic variables. Exploratory analysis can help identify patterns that may warrant further scientific investigation.",
+
+    image: {
+      src: "/images/projects/health-analytics.png",
+
+      alt:
+        "Obesity and lifestyle analytics project visual",
+
+      caption:
+        "Project artwork from the original portfolio.",
+    },
+
+    metrics: [
+      {
+        value: "2,111",
+
+        label: "Dataset records",
+
+        context:
+          "Dataset containing lifestyle and demographic observations, including synthetic data.",
+      },
+    ],
 
     methodology: [
       "Exploratory data analysis.",
-      "Descriptive statistics.",
+
+      "Data preprocessing and feature investigation.",
+
+      "Descriptive statistical analysis.",
+
       "Multivariate visualization.",
+
       "Comparative category analysis.",
-      "Data storytelling.",
+
+      "Analytical storytelling.",
     ],
 
     implementation: [
       "Analyzed a dataset containing 2,111 records.",
-      "Investigated lifestyle and demographic variables.",
-      "Created Tableau-based visualizations.",
-      "Explored relationships across obesity categories.",
+
+      "Investigated lifestyle, demographic and health-related variables.",
+
+      "Explored relationships between characteristics and obesity categories.",
+
+      "Applied Python-based data preparation and exploratory analysis.",
+
+      "Created Tableau-based analytical visualizations.",
+
+      "Developed a structured narrative connecting analytical observations with healthcare-related questions.",
     ],
 
     outcomes: [
-      "Developed an interactive visual analytical narrative.",
-      "Explored patterns across lifestyle and health-related characteristics.",
-      "Communicated observations using data visualization.",
+      "Created an analytical workflow for exploring lifestyle determinants.",
+
+      "Investigated patterns across demographic and behavioral characteristics.",
+
+      "Communicated observations through interactive analytical visualization.",
+
+      "Demonstrated healthcare analytics, statistical reasoning and data storytelling capabilities.",
     ],
 
     limitations: [
-      "The dataset includes synthetically generated observations.",
-      "Observed relationships do not establish causation.",
-      "This project is not a medical diagnostic tool.",
+      "The dataset contains synthetically generated observations.",
+
+      "Observed associations do not establish causation.",
+
+      "Results are dependent on dataset composition and methodology.",
+
+      "This project is not a diagnostic or medical recommendation system.",
     ],
 
     technologies: [
+      "Python",
+      "Pandas",
       "Tableau",
       "Exploratory Data Analysis",
-      "Statistics",
+      "Descriptive Statistics",
+      "Feature Engineering",
       "Healthcare Analytics",
       "Data Visualization",
     ],
+
+    links: [
+      {
+        label: "View GitHub repository",
+
+        href:
+          "https://github.com/Drashti30/Lifestyle-Determinants-of-Obesity-A-Detailed-Analysis-Using-Synthetic-Data",
+      },
+    ],
   },
 
-  /* =====================================================
+
+  /* =======================================================
      07 — MANUFACTURING INTELLIGENCE
-     ===================================================== */
+     ======================================================= */
 
   {
     id: "manufacturing-intelligence",
+
     index: "07",
 
     title: "Manufacturing Intelligence",
@@ -468,46 +793,72 @@ export const projects: readonly Project[] = [
     featured: false,
 
     summary:
-      "Supporting operational decision-making through manufacturing KPI frameworks, analytical dashboards and structured reporting.",
+      "Supporting operational decision-making through manufacturing-oriented KPI frameworks, business intelligence dashboards, analytical reporting and stakeholder collaboration.",
 
     problem:
-      "Operational teams need consistent analytical views of performance indicators to identify trends and support decisions.",
+      "Manufacturing organizations require consistent visibility into operational performance indicators to identify patterns, investigate inefficiencies and support business decisions.",
 
     methodology: [
       "Business requirement analysis.",
-      "KPI development.",
-      "Dashboard engineering.",
-      "Data integration.",
+
+      "KPI framework development.",
+
       "Operational performance analysis.",
+
+      "Dashboard engineering.",
+
+      "Structured data integration.",
+
+      "Stakeholder requirement translation.",
     ],
 
     implementation: [
-      "Supported manufacturing-oriented analytical dashboards.",
+      "Supported manufacturing-oriented business intelligence activities.",
+
+      "Contributed to analytical dashboard development for manufacturing stakeholders.",
+
       "Worked with Tableau and Tableau Server reporting workflows.",
-      "Connected analytical requirements with structured data sources.",
-      "Translated stakeholder requirements into reporting capabilities.",
+
+      "Connected analytical requirements with structured SQL Server data sources.",
+
+      "Translated business requirements into performance monitoring capabilities.",
+
+      "Supported reporting reliability and analytical interpretation.",
     ],
 
     outcomes: [
-      "Supported enterprise business intelligence reporting.",
-      "Contributed to improved visibility into operational indicators.",
-      "Connected technical analytics with business requirements.",
+      "Contributed to enterprise business intelligence reporting.",
+
+      "Supported improved visibility into operational performance indicators.",
+
+      "Connected manufacturing business requirements with analytical workflows.",
+
+      "Demonstrated professional dashboard development, KPI design and stakeholder collaboration.",
     ],
 
     limitations: [
-      "Client-specific data and proprietary dashboard details are excluded.",
-      "Public illustrations are conceptual and do not expose confidential information.",
+      "Client-specific datasets are excluded.",
+
+      "Proprietary dashboard screenshots and confidential business information are not published.",
+
+      "Public visualizations are conceptual representations.",
+
+      "Professional implementation is not distributed through a public GitHub repository.",
     ],
 
     technologies: [
       "Tableau",
       "Tableau Server",
-      "SQL Server",
+      "Microsoft SQL Server",
       "Business Intelligence",
       "KPI Development",
+      "Manufacturing Analytics",
+      "Operational Reporting",
+      "Stakeholder Management",
     ],
   },
 ];
+
 
 /* =========================================================
    PROJECT FILTER CONFIGURATION
@@ -524,3 +875,8 @@ export const projectFilters = [
 
 export type ProjectFilter =
   (typeof projectFilters)[number];
+
+
+/* =========================================================
+   END — PROJECT KNOWLEDGE CONFIGURATION V2.0
+   ========================================================= */

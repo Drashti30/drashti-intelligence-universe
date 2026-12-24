@@ -12,16 +12,21 @@ import ResearchWorkflow
 import {
   researchStudies,
   researchPrinciples,
+  type ResearchStudy,
 } from "@/config/research";
 
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
-   Scientific Research Observatory v1.0
+   Scientific Research Observatory
+   Version: 2.0
    ========================================================= */
 
-/* 01 — REUSABLE RESEARCH CONTENT BLOCK */
+
+/* =========================================================
+   01 — REUSABLE RESEARCH CONTENT
+   ========================================================= */
 
 type ResearchContentBlockProps = {
   index: string;
@@ -46,11 +51,14 @@ function ResearchContentBlock({
         {index}
       </p>
 
-      <h4>{title}</h4>
+      <h4>
+        {title}
+      </h4>
 
       <ul className="dm-research-content-list">
 
         {items.map((item) => (
+
           <li key={item}>
 
             <span aria-hidden="true">
@@ -62,6 +70,7 @@ function ResearchContentBlock({
             </span>
 
           </li>
+
         ))}
 
       </ul>
@@ -70,13 +79,147 @@ function ResearchContentBlock({
   );
 }
 
-/* 02 — MAIN RESEARCH OBSERVATORY */
+
+/* =========================================================
+   02 — SCIENTIFIC EVIDENCE METRICS
+   ========================================================= */
+
+function ResearchMetrics({
+  study,
+}: {
+  study: ResearchStudy;
+}) {
+
+  if (
+    !study.metrics ||
+    study.metrics.length === 0
+  ) {
+    return null;
+  }
+
+  return (
+    <section className="dm-research-content-block">
+
+      <p className="dm-research-block-index">
+        EXPERIMENTAL EVIDENCE
+      </p>
+
+      <h4>
+        Research at a glance
+      </h4>
+
+      <div className="dm-research-metrics">
+
+        {study.metrics.map((metric) => (
+
+          <div
+            key={metric.label}
+            className="dm-research-metric"
+          >
+
+            <strong className="dm-research-metric-value">
+              {metric.value}
+            </strong>
+
+            <span className="dm-research-metric-label">
+              {metric.label}
+            </span>
+
+            <p className="dm-research-metric-context">
+              {metric.context}
+            </p>
+
+          </div>
+
+        ))}
+
+      </div>
+
+    </section>
+  );
+}
+
+
+/* =========================================================
+   03 — OPTIONAL RESEARCH RESOURCES
+   ========================================================= */
+
+function ResearchResources({
+  study,
+}: {
+  study: ResearchStudy;
+}) {
+
+  if (
+    !study.resources ||
+    study.resources.length === 0
+  ) {
+    return null;
+  }
+
+  return (
+    <section className="dm-research-content-block">
+
+      <p className="dm-research-block-index">
+        SUPPORTING MATERIALS
+      </p>
+
+      <h4>
+        Explore the research
+      </h4>
+
+      <div className="dm-research-resources">
+
+        {study.resources.map((resource) => {
+
+          const external =
+            resource.href.startsWith("https://") ||
+            resource.href.startsWith("http://");
+
+          return (
+
+            <a
+              key={resource.href}
+              href={resource.href}
+              className="dm-button dm-button-secondary"
+              target={external ? "_blank" : undefined}
+              rel={
+                external
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+            >
+
+              {resource.label}
+
+              <span aria-hidden="true">
+                ↗
+              </span>
+
+            </a>
+
+          );
+
+        })}
+
+      </div>
+
+    </section>
+  );
+}
+
+
+/* =========================================================
+   04 — MAIN RESEARCH OBSERVATORY
+   ========================================================= */
 
 export default function ResearchObservatory() {
+
   const [activeIndex, setActiveIndex] =
     useState(0);
 
   const panelId = useId();
+
   const panelHeadingId = useId();
 
   const active =
@@ -86,13 +229,16 @@ export default function ResearchObservatory() {
     active.status === "Research Interests";
 
   return (
+
     <section
       id="research"
       className="dm-research-section"
       aria-labelledby="research-heading"
     >
 
-      {/* 03 — EDITORIAL INTRODUCTION */}
+      {/* =================================================
+          EDITORIAL INTRODUCTION
+          ================================================= */}
 
       <div className="dm-research-introduction">
 
@@ -101,11 +247,13 @@ export default function ResearchObservatory() {
         </p>
 
         <h2 id="research-heading">
+
           Question everything.
 
           <span className="dm-research-heading-accent">
             Follow the evidence.
           </span>
+
         </h2>
 
         <p className="dm-lead">
@@ -117,7 +265,10 @@ export default function ResearchObservatory() {
 
       </div>
 
-      {/* 04 — RESEARCH AREA SELECTORS */}
+
+      {/* =================================================
+          RESEARCH SELECTORS
+          ================================================= */}
 
       <div
         className="dm-research-selectors"
@@ -126,6 +277,7 @@ export default function ResearchObservatory() {
       >
 
         {researchStudies.map((study, index) => (
+
           <button
             key={study.id}
             type="button"
@@ -169,11 +321,15 @@ export default function ResearchObservatory() {
             </span>
 
           </button>
+
         ))}
 
       </div>
 
-      {/* 05 — RESEARCH DETAIL PANEL */}
+
+      {/* =================================================
+          RESEARCH DETAIL PANEL
+          ================================================= */}
 
       <article
         id={panelId}
@@ -186,7 +342,7 @@ export default function ResearchObservatory() {
         }
       >
 
-        {/* Research identity and status */}
+        {/* Research identity */}
 
         <div
           className="dm-research-panel-header"
@@ -218,14 +374,17 @@ export default function ResearchObservatory() {
           </p>
 
           {active.institution && (
+
             <p className="dm-research-institution">
               {active.institution}
             </p>
+
           )}
 
         </div>
 
-        {/* 06 — CENTRAL RESEARCH QUESTION */}
+
+        {/* Central research question */}
 
         <div className="dm-research-question">
 
@@ -239,17 +398,32 @@ export default function ResearchObservatory() {
 
         </div>
 
-        {/* 07 — SCIENTIFIC ABSTRACT */}
+
+        {/* Scientific overview */}
 
         <section className="dm-research-abstract">
 
-          <h4>Research Overview</h4>
+          <h4>
+            Research Overview
+          </h4>
 
-          <p>{active.abstract}</p>
+          <p>
+            {active.abstract}
+          </p>
 
         </section>
 
-        {/* 08 — RESEARCH WORKFLOW */}
+
+        {/* Research evidence */}
+
+        {!isFutureResearch && (
+
+          <ResearchMetrics study={active} />
+
+        )}
+
+
+        {/* Research architecture */}
 
         <section className="dm-research-workflow-section">
 
@@ -265,7 +439,8 @@ export default function ResearchObservatory() {
 
         </section>
 
-        {/* 09 — OBJECTIVES */}
+
+        {/* Research objectives */}
 
         <ResearchContentBlock
           index="01 / OBJECTIVES"
@@ -273,7 +448,8 @@ export default function ResearchObservatory() {
           items={active.objectives}
         />
 
-        {/* 10 — SCIENTIFIC METHODOLOGIES */}
+
+        {/* Scientific methodology */}
 
         <section className="dm-research-content-block">
 
@@ -281,34 +457,43 @@ export default function ResearchObservatory() {
             02 / METHODOLOGIES
           </p>
 
-          <h4>Scientific & Technical Methods</h4>
+          <h4>
+            Scientific &amp; Technical Methods
+          </h4>
 
           <ul className="dm-research-tags">
 
             {active.methodologies.map((method) => (
+
               <li key={method}>
                 {method}
               </li>
+
             ))}
 
           </ul>
 
         </section>
 
-        {/* 11 — MODEL ECOSYSTEM */}
+
+        {/* Model ecosystem */}
 
         {active.models.length > 0 && (
+
           <section className="dm-research-content-block">
 
             <p className="dm-research-block-index">
               MODEL ECOSYSTEM
             </p>
 
-            <h4>Models & Architectures</h4>
+            <h4>
+              Models &amp; Architectures
+            </h4>
 
             <div className="dm-research-model-grid">
 
               {active.models.map((model) => (
+
                 <div
                   key={model}
                   className="dm-research-model"
@@ -321,17 +506,22 @@ export default function ResearchObservatory() {
                     ◈
                   </span>
 
-                  <span>{model}</span>
+                  <span>
+                    {model}
+                  </span>
 
                 </div>
+
               ))}
 
             </div>
 
           </section>
+
         )}
 
-        {/* 12 — PERSONAL CONTRIBUTIONS */}
+
+        {/* Individual research contributions */}
 
         <ResearchContentBlock
           index="03 / CONTRIBUTIONS"
@@ -339,7 +529,8 @@ export default function ResearchObservatory() {
           items={active.contributions}
         />
 
-        {/* 13 — SCIENTIFIC OBSERVATIONS */}
+
+        {/* Scientific observations */}
 
         <ResearchContentBlock
           index="04 / OBSERVATIONS"
@@ -347,7 +538,8 @@ export default function ResearchObservatory() {
           items={active.findings}
         />
 
-        {/* 14 — RESEARCH LIMITATIONS */}
+
+        {/* Research limitations */}
 
         <ResearchContentBlock
           index="05 / LIMITATIONS"
@@ -355,7 +547,8 @@ export default function ResearchObservatory() {
           items={active.limitations}
         />
 
-        {/* 15 — FUTURE INVESTIGATIONS */}
+
+        {/* Future research */}
 
         <ResearchContentBlock
           index="06 / FUTURE DIRECTIONS"
@@ -363,7 +556,17 @@ export default function ResearchObservatory() {
           items={active.futureDirections}
         />
 
-        {/* 16 — RESEARCH INTEGRITY NOTE */}
+
+        {/* Public research resources */}
+
+        {!isFutureResearch && (
+
+          <ResearchResources study={active} />
+
+        )}
+
+
+        {/* Research integrity disclosure */}
 
         <aside
           className="dm-research-integrity"
@@ -379,7 +582,9 @@ export default function ResearchObservatory() {
 
           <div>
 
-            <h4>Research Integrity</h4>
+            <h4>
+              Research Integrity
+            </h4>
 
             <p>
               {isFutureResearch
@@ -393,7 +598,10 @@ export default function ResearchObservatory() {
 
       </article>
 
-      {/* 17 — SCIENTIFIC RESEARCH PHILOSOPHY */}
+
+      {/* =================================================
+          SCIENTIFIC RESEARCH PHILOSOPHY
+          ================================================= */}
 
       <div className="dm-research-principles">
 
@@ -408,6 +616,7 @@ export default function ResearchObservatory() {
         <div className="dm-research-principles-grid">
 
           {researchPrinciples.map((principle) => (
+
             <div
               key={principle.index}
               className="dm-research-principle"
@@ -417,18 +626,26 @@ export default function ResearchObservatory() {
                 {principle.index}
               </span>
 
-              <h4>{principle.title}</h4>
+              <h4>
+                {principle.title}
+              </h4>
 
-              <p>{principle.description}</p>
+              <p>
+                {principle.description}
+              </p>
 
             </div>
+
           ))}
 
         </div>
 
       </div>
 
-      {/* 18 — RESEARCH COLLABORATION */}
+
+      {/* =================================================
+          RESEARCH COLLABORATION
+          ================================================= */}
 
       <div className="dm-research-footer">
 
@@ -443,16 +660,26 @@ export default function ResearchObservatory() {
             href="#projects"
             className="dm-button dm-button-secondary"
           >
+
             Explore related projects
-            <span aria-hidden="true">↗</span>
+
+            <span aria-hidden="true">
+              ↗
+            </span>
+
           </a>
 
           <a
             href="#connect"
             className="dm-button dm-button-primary"
           >
+
             Research collaboration
-            <span aria-hidden="true">↗</span>
+
+            <span aria-hidden="true">
+              ↗
+            </span>
+
           </a>
 
         </div>
@@ -460,9 +687,11 @@ export default function ResearchObservatory() {
       </div>
 
     </section>
+
   );
 }
 
+
 /* =========================================================
-   END — SCIENTIFIC RESEARCH OBSERVATORY
+   END — SCIENTIFIC RESEARCH OBSERVATORY V2.0
    ========================================================= */
