@@ -1773,3 +1773,3569 @@ html:has(.dm-command-dialog[open]) {
 /* =========================================================
    END — INTELLIGENT COMMAND PALETTE
    ========================================================= */
+   /* =========================================================
+   20 — CINEMATIC HOMEPAGE HERO
+   ========================================================= */
+
+/* 20.1 — Hero architecture */
+
+.dm-hero {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 650px;
+
+  padding-block: clamp(2rem, 5vw, 4rem);
+
+  isolation: isolate;
+}
+
+/* 20.2 — Editorial introduction */
+
+.dm-hero-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.dm-hero-perspective {
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--muted);
+}
+
+/* 20.3 — Main cinematic grid */
+
+.dm-hero-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(1.5rem, 4vw, 5rem);
+
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.dm-hero-copy {
+  position: relative;
+  min-width: 0;
+}
+
+.dm-hero-heading {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 1.5rem;
+
+  font-family: var(--font-editorial);
+
+  font-size: clamp(
+    3rem,
+    5.7vw,
+    6.2rem
+  );
+
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+
+  overflow-wrap: break-word;
+}
+
+.dm-hero-heading-accent {
+  display: block;
+
+  margin-top: 0.25em;
+
+  color: var(--accent);
+
+  font-style: italic;
+}
+
+/* 20.4 — Professional positioning */
+
+.dm-hero-description {
+  max-width: 48ch;
+
+  margin-top: 2rem;
+
+  font-size: clamp(
+    1rem,
+    1.35vw,
+    1.2rem
+  );
+
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+/* 20.5 — Visitor actions */
+
+.dm-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.85rem;
+
+  margin-top: 2rem;
+}
+
+/* 20.6 — Educational credentials */
+
+.dm-hero-credential {
+  display: flex;
+  align-items: center;
+
+  gap: 0.85rem;
+
+  margin-top: 2.5rem;
+}
+
+.dm-hero-credential-line {
+  display: block;
+
+  width: 2px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: var(--accent);
+}
+
+.dm-hero-credential-title {
+  display: block;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  color: var(--foreground);
+}
+
+.dm-hero-credential-university {
+  display: block;
+
+  font-size: 0.75rem;
+
+  color: var(--muted);
+}
+
+/* 20.7 — Mathematical visualization */
+
+.dm-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+.dm-constellation {
+  width: 100%;
+  max-width: 650px;
+
+  margin: 0 auto;
+}
+
+.dm-constellation-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 1;
+}
+
+.dm-constellation-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  gap: 0.5rem;
+
+  padding-block: 0.75rem;
+
+  border-top: 1px solid var(--border);
+
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+
+  color: var(--muted);
+}
+
+.dm-constellation-orbits {
+  transform-box: view-box;
+  transform-origin: center;
+
+  animation:
+    dm-constellation-initialize
+    1.8s
+    var(--ease-cinematic)
+    both;
+}
+
+@keyframes dm-constellation-initialize {
+  from {
+    transform: rotate(-35deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: rotate(0deg);
+    opacity: 0.35;
+  }
+}
+
+/* 20.8 — Signature philosophy */
+
+.dm-hero-bottomline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5rem;
+
+  padding-top: 1.5rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-hero-philosophy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.dm-hero-philosophy-item {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.55rem;
+
+  font-family: var(--font-editorial);
+  font-size: 1.1rem;
+
+  color: var(--foreground);
+}
+
+.dm-hero-philosophy-index {
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+
+  color: var(--accent);
+}
+
+.dm-hero-scroll {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.75rem;
+
+  min-height: 44px;
+
+  font-family: var(--font-technical);
+  font-size: 0.7rem;
+
+  color: var(--accent);
+}
+
+/* 20.9 — Cinematic entrance motion */
+
+.dm-hero-reveal {
+  animation:
+    dm-genesis
+    var(--motion-cinematic)
+    var(--ease-cinematic)
+    both;
+}
+
+.dm-hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.dm-hero-delay-2 {
+  animation-delay: 180ms;
+}
+
+.dm-hero-delay-3 {
+  animation-delay: 280ms;
+}
+
+.dm-hero-delay-4 {
+  animation-delay: 380ms;
+}
+
+.dm-hero-delay-5 {
+  animation-delay: 480ms;
+}
+
+/* 20.10 — Ultrawide display adaptation */
+
+@media (min-width: 1920px) {
+  .dm-hero {
+    min-height: 780px;
+  }
+
+  .dm-constellation {
+    max-width: 700px;
+  }
+}
+
+/* 20.11 — Laptop adaptation */
+
+@media (max-width: 1200px) {
+  .dm-hero {
+    min-height: auto;
+  }
+
+  .dm-hero-grid {
+    gap: 2rem;
+  }
+}
+
+/* 20.12 — Tablet adaptation */
+
+@media (max-width: 900px) {
+  .dm-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 2.5rem;
+  }
+
+  .dm-hero-copy {
+    max-width: 720px;
+  }
+
+  .dm-hero-heading {
+    font-size: clamp(3.4rem, 8vw, 6rem);
+  }
+
+  .dm-constellation {
+    max-width: 560px;
+  }
+}
+
+/* 20.13 — Mobile adaptation */
+
+@media (max-width: 480px) {
+  .dm-hero {
+    padding-block: 1.5rem;
+  }
+
+  .dm-hero-grid {
+    padding-block: 2.5rem;
+
+    gap: 1.5rem;
+  }
+
+  .dm-hero-heading {
+    font-size: clamp(
+      2.5rem,
+      10vw,
+      3.6rem
+    );
+  }
+
+  .dm-hero-description {
+    margin-top: 1.5rem;
+
+    font-size: 0.95rem;
+  }
+
+  .dm-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dm-hero-actions .dm-button {
+    width: 100%;
+  }
+
+  .dm-hero-credential {
+    margin-top: 1.5rem;
+  }
+
+  .dm-constellation-caption {
+    font-size: 0.55rem;
+  }
+
+  .dm-hero-philosophy {
+    gap: 0.85rem;
+  }
+
+  .dm-hero-philosophy-item {
+    font-size: 1rem;
+  }
+
+  .dm-hero-bottomline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 20.14 — Reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-hero-reveal,
+  .dm-constellation-orbits {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   END — CINEMATIC HOMEPAGE HERO
+   ========================================================= */
+
+   /* =========================================================
+   21 — ACADEMIC IDENTITY
+
+   Responsive Educational Credentials
+   ========================================================= */
+
+/* 21.1 — Education container */
+
+.dm-hero-education {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+/* 21.2 — Individual academic credential */
+
+.dm-hero-education .dm-hero-credential {
+  display: flex;
+  align-items: center;
+
+  gap: 0.85rem;
+
+  min-width: 0;
+  margin-top: 0;
+}
+
+.dm-hero-education .dm-hero-credential > div {
+  min-width: 0;
+}
+
+/* 21.3 — Signature academic accent */
+
+.dm-hero-credential-line {
+  display: block;
+
+  width: 2px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: var(--accent);
+}
+
+/* 21.4 — Degree title */
+
+.dm-hero-credential-title {
+  display: block;
+
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: var(--foreground);
+}
+
+/* 21.5 — University information */
+
+.dm-hero-credential-university {
+  display: block;
+
+  margin-top: 0.25rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.6;
+
+  color: var(--muted);
+
+  overflow-wrap: anywhere;
+}
+
+/* 21.6 — Large desktop and ultrawide displays */
+
+@media (min-width: 1600px) {
+  .dm-hero-education {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 1.5rem;
+  }
+}
+
+/* 21.7 — Tablet optimization */
+
+@media (max-width: 900px) {
+  .dm-hero-education {
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+}
+
+/* 21.8 — Mobile optimization */
+
+@media (max-width: 480px) {
+  .dm-hero-education {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .dm-hero-credential-title {
+    font-size: 0.85rem;
+  }
+
+  .dm-hero-credential-university {
+    font-size: 0.75rem;
+  }
+}
+
+/* 21.9 — Compact mobile devices */
+
+@media (max-width: 360px) {
+  .dm-hero-education .dm-hero-credential {
+    gap: 0.65rem;
+  }
+
+  .dm-hero-credential-line {
+    height: 38px;
+  }
+}
+
+/* =========================================================
+   END — ACADEMIC IDENTITY
+   ========================================================= */
+   /* =========================================================
+   22 — INTERACTIVE EXPERTISE UNIVERSE
+   ========================================================= */
+
+.dm-expertise-section {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid var(--border);
+}
+
+.dm-expertise-introduction {
+  max-width: 850px;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.dm-expertise-introduction h2 {
+  margin-block: 1.5rem;
+}
+
+.dm-expertise-heading-accent {
+  display: block;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.dm-expertise-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.dm-expertise-visual {
+  min-width: 0;
+}
+
+.dm-expertise-orbit {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.dm-expertise-node {
+  transition:
+    r var(--motion-normal),
+    fill var(--motion-normal);
+}
+
+.dm-expertise-connection {
+  transition:
+    opacity var(--motion-normal),
+    stroke-width var(--motion-normal);
+}
+
+/* Discipline selectors */
+
+.dm-expertise-selectors {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 0.6rem;
+}
+
+.dm-expertise-selector {
+  display: flex;
+  align-items: center;
+  text-align: left;
+
+  gap: 0.6rem;
+  min-height: 60px;
+  min-width: 0;
+
+  padding: 0.85rem;
+
+  background: var(--surface);
+  color: var(--foreground);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color var(--motion-normal),
+    border-color var(--motion-normal);
+}
+
+.dm-expertise-selector[aria-pressed="true"] {
+  background: var(--surface-raised);
+
+  border-color: var(--discipline-color);
+
+  box-shadow:
+    inset 3px 0 0 var(--discipline-color);
+}
+
+.dm-expertise-selector-dot {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  background: var(--discipline-color);
+}
+
+.dm-expertise-selector-index {
+  flex-shrink: 0;
+
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+
+  color: var(--muted);
+}
+
+.dm-expertise-selector-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Professional knowledge panel */
+
+.dm-expertise-panel {
+  position: relative;
+
+  min-width: 0;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.dm-expertise-panel::before {
+  position: absolute;
+
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+
+  height: 3px;
+
+  background: var(--discipline-color);
+
+  content: "";
+}
+
+.dm-expertise-panel-title {
+  margin-top: 1rem;
+
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  overflow-wrap: break-word;
+}
+
+.dm-expertise-subtitle {
+  margin-top: 0.75rem;
+
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  font-style: italic;
+
+  color: var(--accent);
+}
+
+.dm-expertise-description {
+  margin-top: 1.25rem;
+
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Technologies and methodologies */
+
+.dm-expertise-content-block {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-expertise-content-block h4 {
+  margin-bottom: 1rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dm-expertise-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dm-expertise-tags li {
+  padding: 0.45rem 0.85rem;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  background: var(--background);
+  color: var(--foreground);
+
+  font-size: 0.7rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* Practical applications */
+
+.dm-expertise-applications {
+  display: grid;
+  gap: 0.75rem;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dm-expertise-applications li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 0.75rem;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dm-expertise-applications li span {
+  color: var(--accent);
+}
+
+.dm-expertise-panel .dm-button {
+  margin-top: 2rem;
+}
+
+/* Desktop hover interactions */
+
+@media (hover: hover) and (pointer: fine) {
+  .dm-expertise-selector:hover {
+    border-color: var(--discipline-color);
+    background: var(--surface-raised);
+  }
+}
+
+/* Tablet adaptation */
+
+@media (max-width: 1000px) {
+  .dm-expertise-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .dm-expertise-orbit {
+    max-width: 460px;
+  }
+}
+
+/* Mobile adaptation */
+
+@media (max-width: 480px) {
+  .dm-expertise-section {
+    padding-block: 3rem;
+  }
+
+  .dm-expertise-selectors {
+    gap: 0.5rem;
+  }
+
+  .dm-expertise-selector {
+    min-height: 64px;
+    padding: 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .dm-expertise-selector-index {
+    display: none;
+  }
+
+  .dm-expertise-selector-label {
+    font-size: 0.75rem;
+  }
+
+  .dm-expertise-panel {
+    padding: 1.25rem;
+  }
+
+  .dm-expertise-panel .dm-button {
+    width: 100%;
+  }
+}
+
+/* Compact mobile adaptation */
+
+@media (max-width: 360px) {
+  .dm-expertise-selectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-expertise-selector {
+    min-height: 48px;
+  }
+}
+
+/* Accessible motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-expertise-node,
+  .dm-expertise-connection,
+  .dm-expertise-selector {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   END — INTERACTIVE EXPERTISE UNIVERSE
+   ========================================================= */
+   /* =========================================================
+   23 — PROFESSIONAL EXPERIENCE & IMPACT ARCHIVE
+   ========================================================= */
+
+/* 23.1 — Section foundation */
+
+.dm-experience-section {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid var(--border);
+}
+
+.dm-experience-introduction {
+  max-width: 850px;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.dm-experience-introduction h2 {
+  margin-block: 1.5rem;
+}
+
+.dm-experience-heading-accent {
+  display: block;
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* 23.2 — Category filters */
+
+.dm-experience-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.dm-experience-filter {
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+
+  background: var(--surface);
+  color: var(--muted);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.8rem;
+
+  transition:
+    color var(--motion-fast),
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.dm-experience-filter[aria-pressed="true"] {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dm-experience-filter:hover {
+    border-color: var(--accent);
+  }
+}
+
+.dm-experience-count {
+  margin-bottom: 2rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.7rem;
+
+  color: var(--muted);
+}
+
+/* 23.3 — Archive architecture */
+
+.dm-experience-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.4fr);
+
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* 23.4 — Interactive timeline */
+
+.dm-experience-timeline {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.dm-experience-timeline-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  text-align: left;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 110px;
+
+  gap: 1rem;
+  padding: 1.25rem;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color var(--motion-normal),
+    border-color var(--motion-normal),
+    transform var(--motion-normal);
+}
+
+.dm-experience-timeline-item[aria-pressed="true"] {
+  background: var(--surface-raised);
+
+  border-color: var(--experience-color);
+
+  box-shadow:
+    inset 3px 0 0 var(--experience-color);
+}
+
+.dm-experience-timeline-node {
+  display: block;
+
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+
+  border: 1px solid var(--experience-color);
+  border-radius: 50%;
+
+  background: transparent;
+}
+
+.dm-experience-timeline-item[aria-pressed="true"]
+.dm-experience-timeline-node {
+  background: var(--experience-color);
+}
+
+.dm-experience-timeline-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.dm-experience-period {
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--accent);
+}
+
+.dm-experience-company {
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  line-height: 1.3;
+
+  color: var(--foreground);
+
+  overflow-wrap: break-word;
+}
+
+.dm-experience-role {
+  font-size: 0.75rem;
+  line-height: 1.6;
+
+  color: var(--muted);
+
+  overflow-wrap: anywhere;
+}
+
+.dm-experience-arrow {
+  flex-shrink: 0;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dm-experience-timeline-item:hover {
+    border-color: var(--experience-color);
+    transform: translateY(-2px);
+  }
+}
+
+/* 23.5 — Experience detail panel */
+
+.dm-experience-panel {
+  position: relative;
+
+  min-width: 0;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  padding: clamp(1.5rem, 4vw, 3rem);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.dm-experience-panel::before {
+  position: absolute;
+
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+
+  height: 3px;
+
+  background: var(--experience-color);
+  content: "";
+}
+
+.dm-experience-panel-title {
+  margin-top: 1rem;
+
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+
+  overflow-wrap: break-word;
+}
+
+.dm-experience-panel-company {
+  margin-top: 0.75rem;
+
+  font-size: 1rem;
+  font-weight: 500;
+
+  color: var(--accent);
+}
+
+.dm-experience-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.75rem 1.25rem;
+
+  margin-top: 1rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+  line-height: 1.6;
+
+  color: var(--muted);
+}
+
+.dm-experience-summary {
+  margin-top: 1.5rem;
+
+  color: var(--muted);
+
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+/* 23.6 — Content blocks */
+
+.dm-experience-block {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-experience-block h4 {
+  margin-bottom: 1.25rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  color: var(--foreground);
+}
+
+/* 23.7 — Evidence-based impact metrics */
+
+.dm-experience-metrics {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+
+  gap: 0.75rem;
+}
+
+.dm-experience-metric {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 0.65rem;
+
+  padding: 1.25rem 1rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.dm-experience-metric-value {
+  font-family: var(--font-editorial);
+
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.1;
+
+  color: var(--accent);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-experience-metric-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  color: var(--foreground);
+}
+
+.dm-experience-metric-context {
+  font-size: 0.65rem;
+  line-height: 1.6;
+
+  color: var(--muted);
+
+  overflow-wrap: anywhere;
+}
+
+/* 23.8 — Professional contributions */
+
+.dm-experience-responsibilities {
+  display: grid;
+
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.dm-experience-responsibilities li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 0.85rem;
+
+  font-size: 0.85rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+.dm-experience-responsibilities li
+span:first-child {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* 23.9 — Technologies and capabilities */
+
+.dm-experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+.dm-experience-tags li {
+  padding: 0.45rem 0.85rem;
+
+  background: var(--background);
+  color: var(--foreground);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.7rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.dm-experience-panel .dm-button {
+  margin-top: 2rem;
+}
+
+/* 23.10 — Tablet adaptation */
+
+@media (max-width: 1000px) {
+  .dm-experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .dm-experience-timeline {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 23.11 — Mobile adaptation */
+
+@media (max-width: 600px) {
+  .dm-experience-section {
+    padding-block: 3rem;
+  }
+
+  .dm-experience-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-experience-timeline-item {
+    min-height: 90px;
+    padding: 1rem;
+  }
+
+  .dm-experience-panel {
+    padding: 1.25rem;
+  }
+
+  .dm-experience-filters {
+    gap: 0.5rem;
+  }
+
+  .dm-experience-filter {
+    padding-inline: 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  .dm-experience-panel .dm-button {
+    width: 100%;
+  }
+}
+
+/* 23.12 — Compact mobile adaptation */
+
+@media (max-width: 360px) {
+  .dm-experience-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-experience-timeline-item {
+    gap: 0.65rem;
+  }
+
+  .dm-experience-company {
+    font-size: 1.05rem;
+  }
+}
+
+/* 23.13 — Accessible motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-experience-timeline-item,
+  .dm-experience-filter {
+    transition: none;
+  }
+
+  .dm-experience-timeline-item:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   END — PROFESSIONAL EXPERIENCE & IMPACT ARCHIVE
+   ========================================================= */
+
+   /* =========================================================
+   24 — SELECTED PROJECTS & CASE STUDIES
+   ========================================================= */
+
+/* 24.1 — Section foundation */
+
+.dm-project-section {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid var(--border);
+}
+
+.dm-project-introduction {
+  max-width: 850px;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.dm-project-introduction h2 {
+  margin-block: 1.5rem;
+}
+
+.dm-project-heading-accent {
+  display: block;
+
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* 24.2 — Project category filters */
+
+.dm-project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.dm-project-filter {
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+
+  background: var(--surface);
+  color: var(--muted);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.8rem;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.dm-project-filter[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.dm-project-count {
+  margin-bottom: 2rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* 24.3 — Responsive project architecture */
+
+.dm-project-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+/* 24.4 — Project card foundation */
+
+.dm-project-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-soft);
+
+  transition:
+    border-color var(--motion-normal),
+    box-shadow var(--motion-normal);
+}
+
+.dm-project-card::before {
+  position: absolute;
+
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+
+  height: 2px;
+
+  background: var(--project-color);
+
+  content: "";
+}
+
+/* 24.5 — Project metadata */
+
+.dm-project-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.5rem;
+
+  padding: 1.25rem 1.5rem;
+}
+
+.dm-project-index {
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--muted);
+}
+
+.dm-project-featured {
+  padding: 0.35rem 0.65rem;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+
+  color: var(--accent);
+}
+
+/* 24.6 — Generative visualizations */
+
+.dm-project-visual {
+  margin: 0 1.5rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+}
+
+.dm-project-visual-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 400 / 180;
+}
+
+.dm-project-visual figcaption {
+  padding: 0.5rem 0.75rem;
+
+  border-top: 1px solid var(--border);
+
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+
+  color: var(--muted);
+}
+
+/* 24.7 — Editorial project content */
+
+.dm-project-card-body {
+  padding: clamp(1.25rem, 3vw, 2rem);
+
+  min-width: 0;
+}
+
+.dm-project-title {
+  margin-top: 1rem;
+
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+  line-height: 1.15;
+
+  overflow-wrap: break-word;
+}
+
+.dm-project-subtitle {
+  margin-top: 0.85rem;
+
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-style: italic;
+
+  color: var(--accent);
+}
+
+.dm-project-context {
+  margin-top: 1rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+  line-height: 1.7;
+
+  color: var(--muted);
+}
+
+.dm-project-summary {
+  margin-top: 1.25rem;
+
+  font-size: 0.9rem;
+  line-height: 1.85;
+
+  color: var(--muted);
+}
+
+/* 24.8 — Technology tags */
+
+.dm-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  padding: 0;
+  margin: 1.5rem 0 0;
+
+  list-style: none;
+}
+
+.dm-project-tags li {
+  max-width: 100%;
+
+  padding: 0.45rem 0.8rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.7rem;
+  line-height: 1.5;
+
+  color: var(--foreground);
+
+  overflow-wrap: anywhere;
+}
+
+/* 24.9 — Case study controller */
+
+.dm-project-expand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 52px;
+
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  margin-top: 1.75rem;
+
+  background: var(--background);
+  color: var(--foreground);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.dm-project-expand[aria-expanded="true"] {
+  border-color: var(--project-color);
+}
+
+.dm-project-expand-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+
+  color: var(--accent);
+}
+
+/* 24.10 — Expandable case study content */
+
+.dm-project-details {
+  margin-top: 2rem;
+}
+
+.dm-project-details[hidden] {
+  display: none;
+}
+
+.dm-project-details:not([hidden]) {
+  animation:
+    dm-project-reveal
+    var(--motion-normal)
+    var(--ease-standard)
+    both;
+}
+
+@keyframes dm-project-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 24.11 — Scientific case study blocks */
+
+.dm-project-detail-block {
+  padding-block: 1.5rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-project-detail-index {
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+
+  color: var(--accent);
+}
+
+.dm-project-detail-block h4 {
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.dm-project-detail-block
+p:not(.dm-project-detail-index) {
+  font-size: 0.85rem;
+  line-height: 1.85;
+
+  color: var(--muted);
+}
+
+.dm-project-detail-block ul {
+  display: grid;
+
+  gap: 0.75rem;
+
+  margin: 0;
+  padding-left: 1.25rem;
+
+  list-style: disc;
+}
+
+.dm-project-detail-block li {
+  font-size: 0.85rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+.dm-project-detail-block li::marker {
+  color: var(--accent);
+}
+
+/* 24.12 — External project resources */
+
+.dm-project-links {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* 24.13 — Section closing narrative */
+
+.dm-project-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5rem;
+
+  padding-top: 2rem;
+  margin-top: 3rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-project-footer p {
+  max-width: 42ch;
+
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  font-style: italic;
+
+  color: var(--muted);
+}
+
+/* 24.14 — Desktop interaction */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .dm-project-card:hover {
+    border-color: var(--project-color);
+  }
+
+  .dm-project-filter:hover {
+    border-color: var(--accent);
+  }
+
+  .dm-project-expand:hover {
+    background: var(--surface-raised);
+    border-color: var(--accent);
+  }
+}
+
+/* 24.15 — Ultrawide display adaptation */
+
+@media (min-width: 1600px) {
+
+  .dm-project-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 24.16 — Tablet adaptation */
+
+@media (max-width: 900px) {
+
+  .dm-project-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+  }
+
+  .dm-project-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* 24.17 — Mobile adaptation */
+
+@media (max-width: 640px) {
+
+  .dm-project-section {
+    padding-block: 3rem;
+  }
+
+  .dm-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-project-topline {
+    padding: 1rem 1.25rem;
+  }
+
+  .dm-project-visual {
+    margin-inline: 1.25rem;
+  }
+
+  .dm-project-card-body {
+    padding: 1.25rem;
+  }
+
+  .dm-project-filters {
+    gap: 0.5rem;
+  }
+
+  .dm-project-filter {
+    padding-inline: 0.85rem;
+
+    font-size: 0.75rem;
+  }
+
+  .dm-project-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dm-project-footer .dm-button,
+  .dm-project-links .dm-button {
+    width: 100%;
+  }
+}
+
+/* 24.18 — Compact mobile adaptation */
+
+@media (max-width: 360px) {
+
+  .dm-project-title {
+    font-size: 1.6rem;
+  }
+
+  .dm-project-card-body {
+    padding: 1rem;
+  }
+
+  .dm-project-visual {
+    margin-inline: 1rem;
+  }
+
+  .dm-project-tags li {
+    font-size: 0.65rem;
+  }
+}
+
+/* 24.19 — Accessible motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dm-project-card,
+  .dm-project-filter,
+  .dm-project-expand {
+    transition: none;
+  }
+
+  .dm-project-details:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   END — SELECTED PROJECTS & CASE STUDIES
+   ========================================================= */
+   /* =========================================================
+   25 — SCIENTIFIC RESEARCH OBSERVATORY
+   ========================================================= */
+
+/* 25.1 — Section foundation */
+
+.dm-research-section {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid var(--border);
+}
+
+.dm-research-introduction {
+  max-width: 950px;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.dm-research-introduction h2 {
+  margin-block: 1.5rem;
+}
+
+.dm-research-heading-accent {
+  display: block;
+
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* 25.2 — Research selectors */
+
+.dm-research-selectors {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 1rem;
+
+  margin-bottom: 2rem;
+}
+
+.dm-research-selector {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 160px;
+
+  gap: 0.85rem;
+
+  padding: 1.25rem;
+
+  text-align: left;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  color: var(--foreground);
+
+  cursor: pointer;
+
+  transition:
+    border-color var(--motion-normal),
+    background-color var(--motion-normal),
+    transform var(--motion-normal);
+}
+
+.dm-research-selector[aria-pressed="true"] {
+  border-color: var(--research-color);
+
+  background: var(--surface-raised);
+
+  box-shadow:
+    inset 0 3px 0 var(--research-color);
+}
+
+.dm-research-selector-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.5rem;
+}
+
+.dm-research-selector-index {
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+
+  color: var(--muted);
+}
+
+.dm-research-selector-dot {
+  flex-shrink: 0;
+
+  width: 8px;
+  height: 8px;
+
+  background: var(--research-color);
+
+  border-radius: 50%;
+}
+
+.dm-research-selector-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+.dm-research-selector-status {
+  font-size: 0.7rem;
+  line-height: 1.5;
+
+  color: var(--muted);
+}
+
+.dm-research-selector-arrow {
+  margin-top: auto;
+
+  color: var(--accent);
+
+  font-size: 0.8rem;
+}
+
+/* 25.3 — Research detail panel */
+
+.dm-research-panel {
+  position: relative;
+
+  min-width: 0;
+
+  padding: clamp(1.5rem, 5vw, 4rem);
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.dm-research-panel::before {
+  position: absolute;
+
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+
+  height: 3px;
+
+  background: var(--research-color);
+
+  content: "";
+}
+
+.dm-research-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+}
+
+.dm-research-status {
+  padding: 0.5rem 0.85rem;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--muted);
+}
+
+.dm-research-panel-title {
+  margin-top: 1.75rem;
+
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.15;
+
+  overflow-wrap: break-word;
+}
+
+.dm-research-subtitle {
+  margin-top: 1rem;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+
+  font-style: italic;
+
+  color: var(--accent);
+}
+
+.dm-research-institution {
+  margin-top: 1rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.75rem;
+
+  color: var(--muted);
+}
+
+/* 25.4 — Central research question */
+
+.dm-research-question {
+  position: relative;
+
+  margin-top: 2.5rem;
+
+  padding: clamp(1.5rem, 4vw, 3rem);
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--research-color);
+
+  border-radius: var(--radius-md);
+}
+
+.dm-research-question-text {
+  max-width: 38ch;
+
+  margin-top: 1rem;
+
+  font-family: var(--font-editorial);
+
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  line-height: 1.4;
+
+  color: var(--foreground);
+}
+
+/* 25.5 — Scientific overview */
+
+.dm-research-abstract {
+  margin-top: 2.5rem;
+}
+
+.dm-research-abstract h4,
+.dm-research-workflow-section h4,
+.dm-research-content-block h4 {
+  margin-bottom: 1.25rem;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+
+  color: var(--foreground);
+}
+
+.dm-research-abstract p {
+  max-width: 85ch;
+
+  font-size: 0.95rem;
+  line-height: 1.9;
+
+  color: var(--muted);
+}
+
+/* 25.6 — Methodological workflow */
+
+.dm-research-workflow-section {
+  margin-top: 3rem;
+}
+
+.dm-research-workflow {
+  margin: 0;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+}
+
+.dm-research-workflow-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  gap: 0.75rem;
+
+  padding: 1rem 1.25rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--muted);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.dm-research-workflow-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 0;
+
+  margin: 0;
+  padding: 1.5rem;
+
+  list-style: none;
+}
+
+.dm-research-workflow-step {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 1rem;
+}
+
+.dm-research-workflow-step:not(:last-child)::after {
+  position: absolute;
+
+  top: 48px;
+  left: calc(50% + 36px);
+  width: calc(100% - 72px);
+
+  height: 1px;
+
+  border-top: 1px dashed var(--border);
+
+  content: "";
+
+  pointer-events: none;
+}
+
+.dm-research-workflow-symbol {
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 1rem;
+}
+
+.dm-research-workflow-step h5 {
+  margin-bottom: 0.75rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  text-align: center;
+
+  color: var(--foreground);
+}
+
+.dm-research-workflow-step p {
+  font-size: 0.75rem;
+  line-height: 1.75;
+
+  text-align: center;
+
+  color: var(--muted);
+
+  overflow-wrap: anywhere;
+}
+
+.dm-research-workflow-note {
+  padding: 0.85rem 1.25rem;
+
+  border-top: 1px solid var(--border);
+
+  font-size: 0.65rem;
+  line-height: 1.6;
+
+  color: var(--muted);
+}
+
+/* 25.7 — Scientific content blocks */
+
+.dm-research-content-block {
+  margin-top: 2.5rem;
+
+  padding-top: 2rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-research-block-index {
+  margin-bottom: 0.75rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  letter-spacing: 0.05em;
+
+  color: var(--accent);
+}
+
+.dm-research-content-list {
+  display: grid;
+
+  gap: 1rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.dm-research-content-list li {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 0.85rem;
+
+  max-width: 90ch;
+
+  font-size: 0.9rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+.dm-research-content-list li span:first-child {
+  flex-shrink: 0;
+
+  color: var(--accent);
+}
+
+/* 25.8 — Research methodology tags */
+
+.dm-research-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.65rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.dm-research-tags li {
+  max-width: 100%;
+
+  padding: 0.6rem 0.9rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+
+  color: var(--foreground);
+
+  overflow-wrap: anywhere;
+}
+
+/* 25.9 — Model ecosystem */
+
+.dm-research-model-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+
+  gap: 0.85rem;
+}
+
+.dm-research-model {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  min-height: 70px;
+
+  gap: 0.85rem;
+
+  padding: 1rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  color: var(--foreground);
+
+  overflow-wrap: anywhere;
+}
+
+.dm-research-model-symbol {
+  flex-shrink: 0;
+
+  color: var(--research-color);
+
+  font-size: 1.4rem;
+}
+
+/* 25.10 — Research integrity disclosure */
+
+.dm-research-integrity {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  margin-top: 3rem;
+  padding: 1.25rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.dm-research-integrity-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+
+  font-family: var(--font-editorial);
+
+  color: var(--accent);
+}
+
+.dm-research-integrity h4 {
+  margin-bottom: 0.65rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dm-research-integrity p {
+  font-size: 0.8rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+/* 25.11 — Scientific philosophy */
+
+.dm-research-principles {
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+
+.dm-research-principles h3 {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+.dm-research-principles-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 1rem;
+}
+
+.dm-research-principle {
+  min-width: 0;
+
+  padding: 1.5rem;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.dm-research-principle-index {
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--accent);
+}
+
+.dm-research-principle h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.85rem;
+
+  font-size: 1.5rem;
+
+  overflow-wrap: anywhere;
+}
+
+.dm-research-principle p {
+  font-size: 0.85rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+/* 25.12 — Research collaboration footer */
+
+.dm-research-footer {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 2rem;
+
+  margin-top: 3rem;
+  padding-top: 2rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-research-footer p {
+  max-width: 40ch;
+
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  font-style: italic;
+
+  color: var(--muted);
+}
+
+.dm-research-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.75rem;
+}
+
+/* 25.13 — Desktop interaction */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .dm-research-selector:hover {
+    border-color: var(--research-color);
+
+    transform: translateY(-2px);
+  }
+
+}
+
+/* 25.14 — Tablet adaptation */
+
+@media (max-width: 1000px) {
+
+  .dm-research-selectors,
+  .dm-research-principles-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .dm-research-workflow-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+  }
+
+  .dm-research-workflow-step:nth-child(2n)::after {
+    display: none;
+  }
+
+}
+
+/* 25.15 — Mobile adaptation */
+
+@media (max-width: 600px) {
+
+  .dm-research-section {
+    padding-block: 3rem;
+  }
+
+  .dm-research-selectors {
+    gap: 0.65rem;
+  }
+
+  .dm-research-selector {
+    min-height: 140px;
+
+    padding: 1rem;
+  }
+
+  .dm-research-selector-title {
+    font-size: 1.15rem;
+  }
+
+  .dm-research-panel {
+    padding: 1.25rem;
+  }
+
+  .dm-research-panel-title {
+    font-size: 2rem;
+  }
+
+  .dm-research-question {
+    padding: 1.25rem;
+
+    margin-top: 2rem;
+  }
+
+  .dm-research-workflow-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    padding: 1rem;
+  }
+
+  .dm-research-workflow-step {
+    padding: 1.25rem;
+
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dm-research-workflow-step:last-child {
+    border-bottom: none;
+  }
+
+  .dm-research-workflow-step::after {
+    display: none;
+  }
+
+  .dm-research-principles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-research-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dm-research-footer-actions {
+    flex-direction: column;
+  }
+
+  .dm-research-footer-actions .dm-button {
+    width: 100%;
+  }
+
+}
+
+/* 25.16 — Compact mobile adaptation */
+
+@media (max-width: 360px) {
+
+  .dm-research-selectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-research-selector {
+    min-height: 100px;
+  }
+
+  .dm-research-panel {
+    padding: 1rem;
+  }
+
+  .dm-research-panel-title {
+    font-size: 1.75rem;
+  }
+
+  .dm-research-integrity {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+}
+
+/* 25.17 — Accessible motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dm-research-selector {
+    transition: none;
+  }
+
+  .dm-research-selector:hover {
+    transform: none;
+  }
+
+}
+
+/* =========================================================
+   END — SCIENTIFIC RESEARCH OBSERVATORY
+   ========================================================= */
+
+   /* =========================================================
+   26 — INDUSTRY INTELLIGENCE EXPLORER
+   ========================================================= */
+
+/* 26.1 — Section foundation */
+
+.dm-industry-section {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid var(--border);
+}
+
+.dm-industry-introduction {
+  max-width: 950px;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.dm-industry-introduction h2 {
+  margin-block: 1.5rem;
+}
+
+.dm-industry-heading-accent {
+  display: block;
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* 26.2 — Industry filters */
+
+.dm-industry-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.dm-industry-filter {
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+
+  background: var(--surface);
+  color: var(--muted);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+    color var(--motion-fast),
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.dm-industry-filter[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.dm-industry-count {
+  margin-bottom: 2rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.7rem;
+
+  color: var(--muted);
+}
+
+/* 26.3 — Industry architecture */
+
+.dm-industry-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.3fr);
+
+  align-items: start;
+
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.dm-industry-navigation {
+  min-width: 0;
+}
+
+/* 26.4 — Industry network */
+
+.dm-industry-network {
+  width: 100%;
+  max-width: 600px;
+
+  margin: 0 auto 2rem;
+}
+
+.dm-industry-network-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 1;
+}
+
+.dm-industry-network-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  gap: 0.5rem;
+
+  padding-block: 0.85rem;
+
+  border-top: 1px solid var(--border);
+
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+  line-height: 1.6;
+
+  color: var(--muted);
+}
+
+.dm-industry-node {
+  transition:
+    r var(--motion-normal),
+    fill var(--motion-normal);
+}
+
+.dm-industry-connection {
+  transition:
+    opacity var(--motion-normal),
+    stroke-width var(--motion-normal);
+}
+
+/* 26.5 — Industry selectors */
+
+.dm-industry-selectors {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 0.75rem;
+}
+
+.dm-industry-selector {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 135px;
+
+  gap: 0.75rem;
+  padding: 1.1rem;
+
+  text-align: left;
+
+  background: var(--surface);
+  color: var(--foreground);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--motion-normal),
+    border-color var(--motion-normal),
+    transform var(--motion-normal);
+}
+
+.dm-industry-selector[aria-pressed="true"] {
+  background: var(--surface-raised);
+
+  border-color: var(--industry-color);
+
+  box-shadow:
+    inset 0 3px 0 var(--industry-color);
+}
+
+.dm-industry-selector-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.5rem;
+}
+
+.dm-industry-selector-index {
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--muted);
+}
+
+.dm-industry-selector-dot {
+  flex-shrink: 0;
+
+  width: 9px;
+  height: 9px;
+
+  background: var(--industry-color);
+
+  border-radius: 50%;
+}
+
+.dm-industry-selector-title {
+  font-family: var(--font-editorial);
+
+  font-size: 1.15rem;
+  line-height: 1.35;
+
+  color: var(--foreground);
+
+  overflow-wrap: anywhere;
+}
+
+.dm-industry-selector-status {
+  margin-top: auto;
+
+  font-size: 0.65rem;
+  line-height: 1.5;
+
+  color: var(--muted);
+
+  overflow-wrap: anywhere;
+}
+
+/* 26.6 — Dynamic industry detail panel */
+
+.dm-industry-panel {
+  position: relative;
+
+  min-width: 0;
+
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.dm-industry-panel::before {
+  position: absolute;
+
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+
+  height: 3px;
+
+  background: var(--industry-color);
+
+  content: "";
+}
+
+.dm-industry-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.85rem;
+}
+
+.dm-industry-status {
+  max-width: 100%;
+
+  padding: 0.45rem 0.8rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+  line-height: 1.5;
+
+  color: var(--muted);
+
+  overflow-wrap: anywhere;
+}
+
+.dm-industry-panel-title {
+  margin-top: 1.5rem;
+
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+  line-height: 1.15;
+
+  overflow-wrap: break-word;
+}
+
+.dm-industry-tagline {
+  margin-top: 1rem;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+
+  font-style: italic;
+
+  color: var(--accent);
+}
+
+.dm-industry-description {
+  margin-top: 1.5rem;
+
+  font-size: 0.95rem;
+  line-height: 1.9;
+
+  color: var(--muted);
+}
+
+/* 26.7 — Industry content blocks */
+
+.dm-industry-content-block {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+
+  border-top: 1px solid var(--border);
+}
+
+.dm-industry-block-index {
+  margin-bottom: 0.75rem;
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+
+  color: var(--accent);
+}
+
+.dm-industry-content-block h4 {
+  margin-bottom: 1.25rem;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+
+  color: var(--foreground);
+}
+
+.dm-industry-list {
+  display: grid;
+
+  gap: 0.9rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.dm-industry-list li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 0.85rem;
+
+  font-size: 0.85rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+.dm-industry-list li span:first-child {
+  flex-shrink: 0;
+
+  color: var(--accent);
+}
+
+/* 26.8 — Methodology and technology tags */
+
+.dm-industry-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.55rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.dm-industry-tags li {
+  max-width: 100%;
+
+  padding: 0.5rem 0.85rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+
+  color: var(--foreground);
+
+  overflow-wrap: anywhere;
+}
+
+/* 26.9 — Industry application cards */
+
+.dm-industry-applications {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.dm-industry-application {
+  display: grid;
+
+  grid-template-columns:
+    32px
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 1rem;
+  padding: 1.25rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.dm-industry-application-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid var(--industry-color);
+  border-radius: 50%;
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  color: var(--foreground);
+}
+
+.dm-industry-application h5 {
+  margin-bottom: 0.65rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: var(--foreground);
+}
+
+.dm-industry-application p {
+  font-size: 0.8rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+/* 26.10 — Supporting portfolio evidence */
+
+.dm-industry-evidence {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dm-industry-evidence-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 1rem;
+  min-height: 64px;
+
+  padding: 1rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  color: var(--foreground);
+
+  transition:
+    border-color var(--motion-fast),
+    background-color var(--motion-fast);
+}
+
+.dm-industry-evidence-link > div {
+  min-width: 0;
+}
+
+.dm-industry-evidence-title {
+  display: block;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: var(--foreground);
+}
+
+.dm-industry-evidence-description {
+  display: block;
+
+  margin-top: 0.5rem;
+
+  font-size: 0.75rem;
+  line-height: 1.7;
+
+  color: var(--muted);
+
+  overflow-wrap: anywhere;
+}
+
+.dm-industry-evidence-arrow {
+  flex-shrink: 0;
+
+  font-size: 1rem;
+
+  color: var(--accent);
+}
+
+/* 26.11 — Experience disclosure */
+
+.dm-industry-disclosure {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  margin-top: 2.5rem;
+  padding: 1.25rem;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.dm-industry-disclosure-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+
+  font-family: var(--font-editorial);
+
+  color: var(--accent);
+}
+
+.dm-industry-disclosure h4 {
+  margin-bottom: 0.65rem;
+
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dm-industry-disclosure p {
+  font-size: 0.75rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+/* 26.12 — Global professional positioning */
+
+.dm-industry-global {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 2rem;
+
+  margin-top: clamp(3rem, 6vw, 6rem);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.dm-industry-global > div {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+.dm-industry-global h3 {
+  margin-top: 1rem;
+
+  font-size: clamp(1.75rem, 3vw, 2.8rem);
+  line-height: 1.3;
+}
+
+.dm-industry-global h3 span {
+  display: block;
+
+  color: var(--accent);
+  font-style: italic;
+}
+
+.dm-industry-global-description {
+  max-width: 65ch;
+
+  margin-top: 1.25rem;
+
+  font-size: 0.9rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+/* 26.13 — Desktop interaction */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .dm-industry-filter:hover {
+    border-color: var(--accent);
+  }
+
+  .dm-industry-selector:hover {
+    border-color: var(--industry-color);
+    transform: translateY(-2px);
+  }
+
+  .dm-industry-evidence-link:hover {
+    border-color: var(--accent);
+    background: var(--surface-raised);
+  }
+}
+
+/* 26.14 — Tablet adaptation */
+
+@media (max-width: 1050px) {
+
+  .dm-industry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .dm-industry-network {
+    max-width: 520px;
+  }
+
+  .dm-industry-selectors {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 26.15 — Small tablet adaptation */
+
+@media (max-width: 768px) {
+
+  .dm-industry-selectors {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .dm-industry-selector {
+    min-height: 120px;
+  }
+}
+
+/* 26.16 — Mobile adaptation */
+
+@media (max-width: 600px) {
+
+  .dm-industry-section {
+    padding-block: 3rem;
+  }
+
+  .dm-industry-filters {
+    gap: 0.5rem;
+  }
+
+  .dm-industry-filter {
+    padding-inline: 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  .dm-industry-selectors {
+    gap: 0.6rem;
+  }
+
+  .dm-industry-selector {
+    min-height: 125px;
+    padding: 0.85rem;
+  }
+
+  .dm-industry-selector-title {
+    font-size: 1rem;
+  }
+
+  .dm-industry-panel {
+    padding: 1.25rem;
+  }
+
+  .dm-industry-panel-title {
+    font-size: 2rem;
+  }
+
+  .dm-industry-application {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .dm-industry-global {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dm-industry-global > div {
+    flex: 0 1 auto;
+  }
+
+  .dm-industry-global .dm-button {
+    width: 100%;
+  }
+
+  .dm-industry-network-caption {
+    font-size: 0.55rem;
+  }
+}
+
+/* 26.17 — Compact mobile adaptation */
+
+@media (max-width: 360px) {
+
+  .dm-industry-selectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-industry-selector {
+    min-height: 100px;
+  }
+
+  .dm-industry-panel {
+    padding: 1rem;
+  }
+
+  .dm-industry-panel-title {
+    font-size: 1.75rem;
+  }
+
+  .dm-industry-application {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dm-industry-disclosure {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+}
+
+/* 26.18 — Accessible motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dm-industry-node,
+  .dm-industry-connection,
+  .dm-industry-filter,
+  .dm-industry-selector,
+  .dm-industry-evidence-link {
+    transition: none;
+  }
+
+  .dm-industry-selector:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   END — INDUSTRY INTELLIGENCE EXPLORER
+   ========================================================= */
+   /* =========================================================
+   ACCESSIBLE COMMAND PALETTE LABEL
+   ========================================================= */
+
+@media (max-width: 1099px) {
+    .dm-command-trigger .dm-command-trigger-label {
+        display: block;
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        padding: 0;
+        margin: -1px;
+
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+
+        white-space: nowrap;
+        border: 0;
+    }
+}

@@ -1,11 +1,37 @@
+import HeroSection
+  from "@/components/home/hero-section";
+
+import ExpertiseUniverse
+  from "@/components/expertise/expertise-universe";
+
+import ExperienceArchive
+  from "@/components/work/experience-archive";
+
+import ProjectArchive
+  from "@/components/work/project-archive";
+
+import ResearchObservatory
+  from "@/components/research/research-observatory";
+
+import IndustryExplorer
+  from "@/components/industries/industry-explorer";
+
 import { navigationItems } from "@/config/navigation";
 
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
-   Navigation Architecture Validation
+   Homepage Architecture v2.5
    ========================================================= */
+
+const implementedSections = [
+  "universe",
+  "expertise",
+  "work",
+  "research",
+  "industries",
+];
 
 export default function Home() {
   return (
@@ -14,94 +40,81 @@ export default function Home() {
       tabIndex={-1}
       className="dm-container"
     >
-      {/* 01 — Intelligence Universe */}
 
-      <section
-        id="universe"
-        className="dm-section dm-genesis"
-      >
-        <p className="dm-eyebrow">
-          Drashti Mehta / Data Scientist
-        </p>
+      {/* 01 — Cinematic hero */}
 
-        <h1 className="mt-6">
-          Intelligence
-          <br />
-          <span className="dm-accent">
-            without boundaries.
-          </span>
-        </h1>
+      <HeroSection />
 
-        <div className="mt-8">
-          <p className="dm-lead">
-            Exploring the intersection of data science,
-            artificial intelligence, scientific research,
-            engineering, business analytics, and strategy.
-          </p>
-        </div>
+      {/* 02 — Interactive expertise universe */}
 
-        <div className="dm-divider my-12" />
+      <ExpertiseUniverse />
 
-        <p className="dm-technical dm-accent">
-          Understand. Analyze. Activate.
-        </p>
+      {/* 03.1 — Professional experience archive */}
 
-        <div className="flex flex-wrap gap-4 mt-10">
-          <a
-            href="#expertise"
-            className="dm-button dm-button-primary"
-          >
-            Explore my expertise
-            <span aria-hidden="true">↗</span>
-          </a>
+      <ExperienceArchive />
 
-          <a
-            href="#work"
-            className="dm-button dm-button-secondary"
-          >
-            Selected work
-          </a>
-        </div>
-      </section>
+      {/* 03.2 — Selected projects and case studies */}
 
-      {/* 02 — Section navigation validation */}
+      <ProjectArchive />
+
+      {/* 04 — Scientific research observatory */}
+
+      <ResearchObservatory />
+
+      {/* 05 — Industry intelligence explorer */}
+
+      <IndustryExplorer />
+
+      {/* 06–09 — Upcoming portfolio sections */}
 
       {navigationItems
-        .filter((item) => item.id !== "universe")
+        .filter(
+          (item) =>
+            !implementedSections.includes(item.id)
+        )
         .map((item) => (
           <section
             key={item.id}
             id={item.id}
             className="dm-section-preview"
           >
+
             <p className="dm-eyebrow">
               {item.index} / The Intelligence Universe
             </p>
 
-            <h2>{item.label}</h2>
+            <h2>
+              {item.label}
+            </h2>
 
             <p className="dm-lead">
               {item.description}
             </p>
 
             <div className="dm-panel mt-8">
+
               <p className="dm-eyebrow">
                 Development in progress
               </p>
 
               <div className="mt-4">
+
                 <p>
                   This section is reserved for the
                   upcoming portfolio experience.
                 </p>
+
               </div>
+
             </div>
+
           </section>
         ))}
+
     </main>
   );
 }
 
 /* =========================================================
-   END — NAVIGATION ARCHITECTURE VALIDATION
+   END — HOMEPAGE ARCHITECTURE v2.5
    ========================================================= */

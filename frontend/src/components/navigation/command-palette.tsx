@@ -15,61 +15,87 @@ import { navigationItems } from "@/config/navigation";
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
-   Intelligent Command Palette v1.0
+   Component: Command Palette
+   Version: 1.1
+
+   Features:
+   - Intelligent keyword navigation
+   - Ctrl / Command + K shortcut
+   - Keyboard navigation
+   - Real-time search filtering
+   - Accessible native dialog
+   - Focus management
+   - Responsive interaction
+   - WCAG Label in Name correction
    ========================================================= */
 
-/* 01 — SEMANTIC SEARCH VOCABULARY */
+
+/* =========================================================
+   01 — SEARCH KNOWLEDGE INDEX
+   ========================================================= */
 
 const searchKeywords: Record<string, string> = {
   universe:
-    "home intelligence ecosystem explore",
+    "home identity intelligence introduction philosophy data scientist education university",
 
   expertise:
-    "skills python sql statistics machine learning AI NLP engineering analytics",
+    "skills python sql r java javascript statistics mathematics machine learning artificial intelligence ai ml engineering analytics visualization tableau power bi cloud algorithms programming",
 
   work:
-    "experience career employment projects resume dashboard portfolio",
+    "experience employment career resume professional projects portfolio spacebar kgs bit infotech consulting leadership dashboards forecasting",
 
   research:
-    "science publications LLM RAG RAFT experiments academic evaluation",
+    "science academic phd university unt medeval rag raft llm nlp clinical healthcare medical imaging mri research papers experiments evaluation",
 
   industries:
-    "healthcare finance retail technology consulting business",
+    "healthcare finance technology retail manufacturing consulting education media energy innovation business industries",
 
   lab:
-    "artificial intelligence machine learning models experiments code demos",
+    "experiments playground simulation statistics machine learning neural network forecasting artificial intelligence demonstrations",
 
   perspectives:
-    "articles blog insights opinions innovation",
+    "articles writing blog opinions insights knowledge thought leadership publications",
 
   about:
-    "education university biography background data scientist",
+    "biography personal background education qualifications university certifications values interests",
 
   connect:
-    "contact email linkedin github recruiter collaboration opportunities",
+    "contact email linkedin github collaboration opportunities hiring recruiter networking",
 };
 
-/* 02 — COMMAND PALETTE COMPONENT */
+
+/* =========================================================
+   02 — COMMAND PALETTE COMPONENT
+   ========================================================= */
 
 export default function CommandPalette() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  const resultRefs = useRef<
-    (HTMLAnchorElement | null)[]
-  >([]);
-
   const dialogId = useId();
+
   const titleId = useId();
+
+  const inputId = useId();
+
+  const dialogRef =
+    useRef<HTMLDialogElement>(null);
+
+  const inputRef =
+    useRef<HTMLInputElement>(null);
+
+  const triggerRef =
+    useRef<HTMLButtonElement>(null);
+
+  const resultsRef =
+    useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState("");
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] =
+    useState(0);
 
-  /* 03 — SEARCH ENGINE */
+
+  /* =======================================================
+     03 — SEARCH PROCESSING
+     ======================================================= */
 
   const searchTerms = query
     .toLowerCase()
@@ -77,34 +103,40 @@ export default function CommandPalette() {
     .split(/\s+/)
     .filter(Boolean);
 
-  const results = navigationItems.filter((item) => {
-    const searchableText = [
-      item.label,
-      item.description,
-      searchKeywords[item.id] ?? "",
-    ]
-      .join(" ")
-      .toLowerCase();
+  const filteredItems = navigationItems.filter(
+    (item) => {
+      if (searchTerms.length === 0) {
+        return true;
+      }
 
-    return searchTerms.every((term) =>
-      searchableText.includes(term)
-    );
-  });
+      const searchableContent = [
+        item.label,
+        item.description,
+        searchKeywords[item.id] ?? "",
+      ]
+        .join(" ")
+        .toLowerCase();
 
-  const selectedIndex = Math.min(
-    activeIndex,
-    Math.max(0, results.length - 1)
+      return searchTerms.every((term) =>
+        searchableContent.includes(term)
+      );
+    }
   );
 
-  /* 04 — DIALOG MANAGEMENT */
+
+  /* =======================================================
+     04 — DIALOG CONTROLS
+     ======================================================= */
 
   function openPalette() {
     const dialog = dialogRef.current;
 
-    if (!dialog || dialog.open) return;
+    if (!dialog || dialog.open) {
+      return;
+    }
 
     setQuery("");
-    setActiveIndex(0);
+    setSelectedIndex(0);
 
     dialog.showModal();
 
@@ -112,155 +144,183 @@ export default function CommandPalette() {
   }
 
   function closePalette() {
-    dialogRef.current?.close();
+    const dialog = dialogRef.current;
+
+    if (dialog?.open) {
+      dialog.close();
+    }
   }
 
-  /* 05 — GLOBAL KEYBOARD SHORTCUT */
+  function handleDialogClose() {
+    setQuery("");
+    setSelectedIndex(0);
+
+    triggerRef.current?.focus({
+      preventScroll: true,
+    });
+  }
+
+
+  /* =======================================================
+     05 — GLOBAL KEYBOARD SHORTCUT
+     ======================================================= */
 
   useEffect(() => {
-    function handleShortcut(event: KeyboardEvent) {
-      const isShortcut =
+    function handleGlobalKeyDown(
+      event: KeyboardEvent
+    ) {
+      const isSearchShortcut =
         (event.ctrlKey || event.metaKey) &&
         event.key.toLowerCase() === "k";
 
-      if (!isShortcut) return;
+      if (!isSearchShortcut) {
+        return;
+      }
 
       event.preventDefault();
 
       const dialog = dialogRef.current;
 
-      if (dialog?.open) {
-        dialog.close();
-      } else {
-        openPalette();
+      if (!dialog) {
+        return;
       }
+
+      if (dialog.open) {
+        dialog.close();
+        return;
+      }
+
+      setQuery("");
+      setSelectedIndex(0);
+
+      dialog.showModal();
+
+      inputRef.current?.focus();
     }
 
     window.addEventListener(
       "keydown",
-      handleShortcut
+      handleGlobalKeyDown
     );
 
     return () => {
       window.removeEventListener(
         "keydown",
-        handleShortcut
+        handleGlobalKeyDown
       );
     };
   }, []);
 
-  /* 06 — RESULT KEYBOARD NAVIGATION */
 
-  function handleNavigation(
-    event: React.KeyboardEvent<HTMLInputElement>
-  ) {
-    if (results.length === 0) return;
+  /* =======================================================
+     06 — RESULT SCROLL MANAGEMENT
+     ======================================================= */
 
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-
-      const nextIndex =
-        (selectedIndex + 1) % results.length;
-
-      setActiveIndex(nextIndex);
-
-      resultRefs.current[nextIndex]?.scrollIntoView({
-        block: "nearest",
-      });
+  useEffect(() => {
+    if (!dialogRef.current?.open) {
+      return;
     }
 
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
+    const selectedResult =
+      resultsRef.current?.querySelector(
+        `[data-command-index="${selectedIndex}"]`
+      );
 
-      const nextIndex =
-        (selectedIndex - 1 + results.length) %
-        results.length;
+    selectedResult?.scrollIntoView({
+      block: "nearest",
+      behavior: "instant",
+    });
+  }, [selectedIndex]);
 
-      setActiveIndex(nextIndex);
 
-      resultRefs.current[nextIndex]?.scrollIntoView({
-        block: "nearest",
-      });
-    }
-
-    if (event.key === "Enter") {
-      event.preventDefault();
-
-      resultRefs.current[selectedIndex]?.click();
-    }
-  }
-
-  /* 07 — COMMAND PALETTE INTERFACE */
+  /* =======================================================
+     07 — COMPONENT RENDERING
+     ======================================================= */
 
   return (
     <>
+
+      {/* ==================================================
+          COMMAND PALETTE TRIGGER
+          ================================================== */}
+
       <button
         ref={triggerRef}
         type="button"
         className="dm-command-trigger"
-        aria-label="Open portfolio search"
         aria-haspopup="dialog"
         aria-controls={dialogId}
+        aria-keyshortcuts="Control+K Meta+K"
         onClick={openPalette}
       >
         <svg
-          width="19"
-          height="19"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.6"
+          strokeWidth="1.5"
           strokeLinecap="round"
+          strokeLinejoin="round"
           aria-hidden="true"
+          focusable="false"
         >
           <circle cx="11" cy="11" r="7" />
-          <path d="m16 16 4 4" />
+          <path d="m20 20-4-4" />
         </svg>
 
         <span className="dm-command-trigger-label">
           Explore
         </span>
 
-        <kbd className="dm-command-shortcut">
-          Ctrl / ⌘ K
+        <kbd
+          className="dm-command-shortcut"
+          aria-hidden="true"
+        >
+          Ctrl K
         </kbd>
       </button>
+
+
+      {/* ==================================================
+          NATIVE ACCESSIBLE DIALOG
+          ================================================== */}
 
       <dialog
         ref={dialogRef}
         id={dialogId}
         className="dm-command-dialog"
         aria-labelledby={titleId}
-        onClose={() => {
-          setQuery("");
-          setActiveIndex(0);
-          triggerRef.current?.focus();
-        }}
+        onClose={handleDialogClose}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             closePalette();
           }
         }}
       >
+
         <div className="dm-command-shell">
 
-          {/* Command palette header */}
+          {/* ==============================================
+              DIALOG HEADER
+              ============================================== */}
 
           <div className="dm-command-header">
+
             <div>
               <p className="dm-eyebrow">
-                DM Intelligence
+                The Intelligence Universe
               </p>
 
-              <h3 id={titleId}>
-                Explore the universe
-              </h3>
+              <h2 id={titleId}>
+                Explore the Universe
+              </h2>
             </div>
 
             <button
               type="button"
               className="dm-command-close"
-              aria-label="Close search"
+              aria-label="Close portfolio search"
               onClick={closePalette}
             >
               <svg
@@ -269,150 +329,294 @@ export default function CommandPalette() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.6"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 aria-hidden="true"
+                focusable="false"
               >
-                <path d="m6 6 12 12M18 6 6 18" />
+                <path d="M6 6l12 12" />
+
+                <path d="M18 6 6 18" />
               </svg>
             </button>
+
           </div>
 
-          {/* Live search input */}
+
+          {/* ==============================================
+              SEARCH INPUT
+              ============================================== */}
 
           <div className="dm-command-search">
+
             <svg
               width="22"
               height="22"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.6"
+              strokeWidth="1.5"
               strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden="true"
+              focusable="false"
             >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m16 16 4 4" />
+              <circle
+                cx="11"
+                cy="11"
+                r="7"
+              />
+
+              <path d="m20 20-4-4" />
             </svg>
 
             <input
               ref={inputRef}
+              id={inputId}
               type="search"
               value={query}
-              placeholder="Search the portfolio..."
-              aria-label="Search portfolio sections"
               autoComplete="off"
               spellCheck={false}
+              aria-label="Search portfolio"
+              placeholder="Search expertise, projects, research..."
               onChange={(event) => {
                 setQuery(event.target.value);
-                setActiveIndex(0);
+                setSelectedIndex(0);
               }}
-              onKeyDown={handleNavigation}
+              onKeyDown={(event) => {
+
+                /* Navigate Down */
+
+                if (event.key === "ArrowDown") {
+                  event.preventDefault();
+
+                  if (filteredItems.length === 0) {
+                    return;
+                  }
+
+                  setSelectedIndex((current) =>
+                    Math.min(
+                      current + 1,
+                      filteredItems.length - 1
+                    )
+                  );
+                }
+
+                /* Navigate Up */
+
+                if (event.key === "ArrowUp") {
+                  event.preventDefault();
+
+                  setSelectedIndex((current) =>
+                    Math.max(current - 1, 0)
+                  );
+                }
+
+                /* Activate Selected Result */
+
+                if (event.key === "Enter") {
+                  event.preventDefault();
+
+                  if (filteredItems.length === 0) {
+                    return;
+                  }
+
+                  const selectedLink =
+                    resultsRef.current?.querySelector<
+                      HTMLAnchorElement
+                    >(
+                      `[data-command-index="${selectedIndex}"]`
+                    );
+
+                  selectedLink?.click();
+                }
+              }}
             />
+
           </div>
 
-          {/* Search results */}
 
-          <div className="dm-command-results">
+          {/* ==============================================
+              SEARCH RESULTS
+              ============================================== */}
 
-            <p
-              className="dm-command-result-count"
+          <div
+            ref={resultsRef}
+            className="dm-command-results"
+          >
+
+            <div
+              className="dm-command-results-meta"
               role="status"
               aria-live="polite"
+              aria-atomic="true"
             >
-              {results.length} destinations available
-            </p>
+              {filteredItems.length}{" "}
+              {filteredItems.length === 1
+                ? "destination"
+                : "destinations"}{" "}
+              available
+            </div>
 
-            {results.length === 0 ? (
+
+            {/* Matching Destinations */}
+
+            {filteredItems.length > 0 ? (
+
+              <div className="dm-command-list">
+
+                {filteredItems.map((item, index) => (
+
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className={
+                      selectedIndex === index
+                        ? "dm-command-result is-active"
+                        : "dm-command-result"
+                    }
+                    data-command-index={index}
+                    data-active={
+                      selectedIndex === index
+                    }
+                    onMouseEnter={() => {
+                      setSelectedIndex(index);
+                    }}
+                    onFocus={() => {
+                      setSelectedIndex(index);
+                    }}
+                    onClick={closePalette}
+                  >
+
+                    {/* Destination Index */}
+
+                    <span
+                      className="dm-command-result-index"
+                      aria-hidden="true"
+                    >
+                      {item.index}
+                    </span>
+
+
+                    {/* Destination Information */}
+
+                    <span className="dm-command-result-content">
+
+                      <span className="dm-command-result-title">
+                        {item.label}
+                      </span>
+
+                      <span className="dm-command-result-description">
+                        {item.description}
+                      </span>
+
+                    </span>
+
+
+                    {/* Navigation Indicator */}
+
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M7 17 17 7" />
+
+                      <path d="M7 7h10v10" />
+                    </svg>
+
+                  </Link>
+
+                ))}
+
+              </div>
+
+            ) : (
+
+              /* Empty Search State */
+
               <div className="dm-command-empty">
-                <h3>No matching destinations</h3>
+
+                <p className="dm-eyebrow">
+                  No matching destinations
+                </p>
 
                 <p>
-                  Try searching for research, AI,
-                  experience, analytics, or contact.
+                  Try searching for Python,
+                  research, projects, industries
+                  or professional experience.
                 </p>
+
+                <button
+                  type="button"
+                  className="dm-button dm-button-secondary"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedIndex(0);
+
+                    inputRef.current?.focus();
+                  }}
+                >
+                  Clear search
+                </button>
+
               </div>
-            ) : (
-              <ul className="dm-command-list">
-                {results.map((item, index) => (
-                  <li key={item.id}>
-                    <Link
-                      ref={(element) => {
-                        resultRefs.current[index] =
-                          element;
-                      }}
-                      href={item.href}
-                      className="dm-command-result"
-                      data-active={
-                        index === selectedIndex
-                      }
-                      onMouseEnter={() =>
-                        setActiveIndex(index)
-                      }
-                      onFocus={() =>
-                        setActiveIndex(index)
-                      }
-                      onClick={closePalette}
-                    >
-                      <span
-                        className="dm-command-index"
-                        aria-hidden="true"
-                      >
-                        {item.index}
-                      </span>
 
-                      <span className="dm-command-result-text">
-                        <span className="dm-command-result-title">
-                          {item.label}
-                        </span>
-
-                        <span className="dm-command-result-description">
-                          {item.description}
-                        </span>
-                      </span>
-
-                      <span aria-hidden="true">
-                        ↗
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             )}
+
           </div>
 
-          {/* Keyboard interaction guide */}
+
+          {/* ==============================================
+              DIALOG FOOTER
+              ============================================== */}
 
           <div className="dm-command-footer">
-            <div className="dm-command-keyboard-guide">
+
+            <div
+              className="dm-command-keyboard-hints"
+              aria-hidden="true"
+            >
+
               <span>
-                <kbd>↑</kbd>
-                <kbd>↓</kbd>
+                <kbd>↑</kbd>{" "}
+                <kbd>↓</kbd>{" "}
                 Navigate
               </span>
 
               <span>
-                <kbd>Enter</kbd>
-                Select
+                <kbd>Enter</kbd>{" "}
+                Open
               </span>
 
               <span>
-                <kbd>Esc</kbd>
+                <kbd>Esc</kbd>{" "}
                 Close
               </span>
+
             </div>
 
             <span className="dm-command-signature">
-              Understand. Analyze. Activate.
+              dm. Intelligence
             </span>
+
           </div>
 
         </div>
+
       </dialog>
+
     </>
   );
 }
 
 /* =========================================================
-   END — INTELLIGENT COMMAND PALETTE
+   END — COMMAND PALETTE
    ========================================================= */

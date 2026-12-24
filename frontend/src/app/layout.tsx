@@ -9,7 +9,7 @@ import {
 import { themeScript } from "@/components/theme/theme-script";
 
 import "./globals.css";
-import SiteHeader from "@/components/navigation/site-header";
+import SiteHeader from "@/components/layout/site-header";
 
 import SiteFooter from "@/components/layout/site-footer";
 
