@@ -5339,3 +5339,700 @@ p:not(.dm-project-detail-index) {
         border: 0;
     }
 }
+/* =========================================================
+   PROFESSIONAL IDENTITY — HOMEPAGE V2.0
+   ========================================================= */
+
+.dm-hero-name {
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+}
+
+.dm-hero-signature {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+    font-style: italic;
+    line-height: 1.25;
+    color: var(--accent);
+    margin-block: 1.5rem;
+}
+
+.dm-hero-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block: 1.5rem;
+}
+
+.dm-hero-role {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid currentColor;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+/* Professional portrait */
+
+.dm-hero-portrait-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+}
+
+.dm-hero-portrait {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+    isolation: isolate;
+}
+
+.dm-hero-portrait-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 48% 48% 12px 12px;
+    border: 1px solid var(--accent);
+}
+
+.dm-hero-portrait-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.dm-hero-portrait-orbit {
+    position: absolute;
+    inset: -12px -12px auto;
+    aspect-ratio: 1 / 1;
+    border: 1px dashed var(--accent);
+    border-radius: 50%;
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.dm-hero-portrait-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    margin-top: 1.75rem;
+}
+
+.dm-hero-portrait-caption strong {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.dm-hero-portrait-caption > span:last-child {
+    font-size: 0.85rem;
+}
+
+/* Intelligence constellation presentation */
+
+.dm-hero-universe-panel {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.8fr)
+        minmax(0, 1.2fr);
+
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+
+    padding-block: clamp(3rem, 7vw, 6rem);
+    margin-top: 3rem;
+
+    border-top: 1px solid
+        color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.dm-hero-universe-introduction {
+    min-width: 0;
+}
+
+.dm-hero-universe-introduction h2 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin-block: 1.25rem;
+}
+
+.dm-hero-universe-introduction > p:last-child {
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 45ch;
+}
+
+.dm-hero-universe-panel .dm-hero-visual {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1000px) {
+
+    .dm-hero-portrait-panel {
+        padding: 1.5rem;
+    }
+
+    .dm-hero-universe-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dm-hero-universe-introduction {
+        text-align: center;
+    }
+
+    .dm-hero-universe-introduction > p:last-child {
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dm-hero-name {
+        font-size: clamp(3.5rem, 14vw, 5rem);
+    }
+
+    .dm-hero-portrait-panel {
+        padding: 1rem;
+        margin-block: 1.5rem;
+    }
+
+    .dm-hero-portrait {
+        max-width: 340px;
+    }
+
+    .dm-hero-roles {
+        gap: 0.5rem;
+    }
+
+    .dm-hero-role {
+        font-size: 0.7rem;
+    }
+
+    .dm-hero-universe-panel {
+        margin-top: 1.5rem;
+        padding-block: 2.5rem;
+    }
+}
+/* =========================================================
+   ABOUT & ACADEMIC JOURNEY V1.0
+   ========================================================= */
+
+.dm-about {
+    padding-block: clamp(4rem, 9vw, 9rem);
+    border-top: 1px solid
+        color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.dm-about-topline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.dm-about-heading-group {
+    max-width: 850px;
+    margin-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+.dm-about-heading-group h2 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    margin-bottom: 1.5rem;
+}
+
+.dm-about-heading-group h2 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+/* Personal identity */
+
+.dm-about-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 0.8fr);
+
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+}
+
+.dm-about-story {
+    min-width: 0;
+}
+
+.dm-about-story h3 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-block: 1.5rem;
+}
+
+.dm-about-story > p:not(.dm-eyebrow) {
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+}
+
+/* India to United States */
+
+.dm-about-geography {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-block: 1.5rem;
+
+    border-top: 1px solid
+        color-mix(in srgb, currentColor 15%, transparent);
+
+    border-bottom: 1px solid
+        color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.dm-about-geography > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.dm-about-geography strong {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 400;
+}
+
+.dm-about-geography-line {
+    flex: 1;
+    min-width: 20px;
+    height: 1px;
+    background: var(--accent);
+    position: relative;
+}
+
+.dm-about-geography-line::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+/* Graduation photograph */
+
+.dm-about-portrait {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+}
+
+.dm-about-portrait-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 220px 220px 12px 12px;
+    border: 1px solid var(--accent);
+}
+
+.dm-about-portrait-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.dm-about-portrait figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: center;
+    padding-block: 1.75rem;
+}
+
+.dm-about-portrait figcaption strong {
+    font-size: 1.2rem;
+}
+
+.dm-about-portrait figcaption > span {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Academic journey */
+
+.dm-academic-journey,
+.dm-about-principles {
+    margin-top: clamp(4rem, 9vw, 9rem);
+}
+
+.dm-about-subheading {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin-block: 1.25rem 2.5rem;
+}
+
+.dm-academic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.dm-academic-card {
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 16px;
+    border: 1px solid
+        color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.dm-academic-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dm-academic-indicator {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.dm-academic-degree {
+    font-size: 0.85rem;
+}
+
+.dm-academic-card h4 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.15;
+    font-weight: 400;
+    margin-block: 0.75rem 1rem;
+}
+
+.dm-academic-location {
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+}
+
+.dm-academic-description {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-block: 1.5rem;
+}
+
+.dm-academic-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.dm-academic-subjects span {
+    border: 1px solid
+        color-mix(in srgb, currentColor 20%, transparent);
+
+    border-radius: 100px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+/* Professional principles */
+
+.dm-principles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.dm-principle-card {
+    padding-block: 2rem;
+    min-width: 0;
+    border-top: 1px solid var(--accent);
+}
+
+.dm-principle-card h4 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-block: 1.25rem;
+}
+
+.dm-principle-card > p:last-child {
+    font-size: 0.9rem;
+    line-height: 1.85;
+}
+
+/* Signature closing statement */
+
+.dm-about-philosophy {
+    margin-top: clamp(4rem, 8vw, 8rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+    text-align: center;
+
+    border-top: 1px solid
+        color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.dm-about-philosophy-statement {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    margin-top: 2rem;
+}
+
+.dm-about-philosophy-statement span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+
+    .dm-about-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dm-principles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dm-about-portrait {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dm-academic-grid,
+    .dm-principles-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dm-about-topline {
+        flex-direction: column;
+    }
+
+    .dm-about-portrait {
+        max-width: 340px;
+    }
+
+    .dm-about-geography {
+        gap: 0.75rem;
+    }
+
+    .dm-about-geography .dm-eyebrow {
+        font-size: 0.6rem;
+    }
+}
+
+/* =========================================================
+   RESUME SECTION — EDITORIAL EDITION
+   Version: 2.0
+   ========================================================= */
+
+.dm-resume-section {
+    position: relative;
+
+    width: 100%;
+
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+
+    margin-block: clamp(2rem, 5vw, 4rem);
+
+    scroll-margin-top: 120px;
+
+    border-top: 1px solid
+        color-mix(
+            in srgb,
+            var(--accent) 45%,
+            transparent
+        );
+
+    border-bottom: 1px solid
+        color-mix(
+            in srgb,
+            var(--accent) 45%,
+            transparent
+        );
+}
+
+
+/* =========================================================
+   EDITORIAL LAYOUT
+   ========================================================= */
+
+.dm-resume-section-content {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: clamp(1.5rem, 4vw, 4rem);
+
+    width: 100%;
+
+    padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.dm-resume-section-heading {
+    font-family:
+        var(--font-newsreader, Georgia),
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.035em;
+
+    color: var(--accent);
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   DOWNLOAD BUTTON
+   ========================================================= */
+
+.dm-resume-section .dm-resume-download {
+    display: inline-flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-resume-section .dm-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    min-height: 48px;
+
+    padding: 0.85rem 1.75rem;
+
+    white-space: nowrap;
+
+    transition:
+        transform 250ms ease,
+        box-shadow 250ms ease;
+}
+
+
+/* Subtle hover interaction */
+
+@media (hover: hover) {
+
+    .dm-resume-section .dm-button:hover {
+        transform: translateY(-2px);
+    }
+
+}
+
+
+/* =========================================================
+   TABLET AND MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .dm-resume-section {
+        padding-block: 2.5rem;
+        margin-block: 2rem;
+    }
+
+    .dm-resume-section-content {
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 1.5rem;
+
+        text-align: center;
+
+        padding-inline: 0;
+    }
+
+    .dm-resume-section-heading {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    .dm-resume-section .dm-button {
+        padding: 0.85rem 1.5rem;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-resume-section .dm-button,
+    .dm-resume-section .dm-button:hover {
+        transition: none;
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   END — RESUME SECTION V2.0
+   ========================================================= */
