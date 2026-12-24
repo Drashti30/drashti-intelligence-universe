@@ -16,6 +16,9 @@ import ResearchObservatory
 import IndustryExplorer
   from "@/components/industries/industry-explorer";
 
+import IntelligenceLaboratory
+  from "@/components/lab/intelligence-laboratory";
+
 import AboutSection
   from "@/components/about/about-section";
 
@@ -25,26 +28,20 @@ import ResumeSection
 import ConnectSection
   from "@/components/connect/connect-section";
 
-import { navigationItems }
-  from "@/config/navigation";
+import {
+  navigationItems,
+} from "@/config/navigation";
 
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
    Homepage Architecture
-   Version: 2.8
+   Version: 2.9
    ========================================================= */
 
-
-/* =========================================================
-   REMAINING DEVELOPMENT SECTIONS
-   ========================================================= */
-
-const pendingSections = navigationItems.filter(
-  (item) =>
-    item.id === "lab" ||
-    item.id === "perspectives"
+const perspectives = navigationItems.find(
+  (item) => item.id === "perspectives"
 );
 
 
@@ -92,32 +89,37 @@ export default function Home() {
       <IndustryExplorer />
 
 
-      {/* 06–07 — Lab and Perspectives */}
+      {/* 06 — Interactive Intelligence Laboratory */}
 
-      {pendingSections.map((item) => (
+      <IntelligenceLaboratory />
+
+
+      {/* 07 — Perspectives & Insights */}
+
+      {perspectives && (
 
         <section
-          key={item.id}
-          id={item.id}
+          id="perspectives"
           className="dm-section-preview"
-          aria-labelledby={`${item.id}-heading`}
+          aria-labelledby="perspectives-heading"
         >
 
           <p className="dm-eyebrow">
 
-            {item.index} / The Intelligence Universe
+            {perspectives.index}
+            {" / The Intelligence Universe"}
 
           </p>
 
-          <h2 id={`${item.id}-heading`}>
+          <h2 id="perspectives-heading">
 
-            {item.label}
+            {perspectives.label}
 
           </h2>
 
           <p className="dm-lead">
 
-            {item.description}
+            {perspectives.description}
 
           </p>
 
@@ -133,8 +135,8 @@ export default function Home() {
 
               <p>
 
-                This section is reserved for the
-                upcoming portfolio experience.
+                This section is reserved for
+                the upcoming portfolio experience.
 
               </p>
 
@@ -144,7 +146,7 @@ export default function Home() {
 
         </section>
 
-      ))}
+      )}
 
 
       {/* 08 — About & Academic Journey */}
@@ -152,7 +154,7 @@ export default function Home() {
       <AboutSection />
 
 
-      {/* Professional Resume */}
+      {/* Professional Résumé */}
 
       <ResumeSection />
 
@@ -169,5 +171,5 @@ export default function Home() {
 
 
 /* =========================================================
-   END — HOMEPAGE ARCHITECTURE V2.8
+   END — HOMEPAGE ARCHITECTURE V2.9
    ========================================================= */

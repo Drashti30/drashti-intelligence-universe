@@ -9710,3 +9710,1486 @@ p:not(.dm-project-detail-index) {
 /* =========================================================
    END — PROFESSIONAL CONNECTION EXPERIENCE
    ========================================================= */
+   /* =========================================================
+   31 — INTERACTIVE INTELLIGENCE LABORATORY
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Version: 1.0
+   ========================================================= */
+
+
+/* 31.1 — Laboratory foundation */
+
+.dm-laboratory {
+
+    min-width: 0;
+
+    padding-block: clamp(4rem, 9vw, 8rem);
+
+    border-top: 1px solid var(--border);
+}
+
+
+.dm-lab-introduction {
+
+    max-width: 1000px;
+}
+
+
+.dm-lab-introduction h2 {
+
+    margin-top: 1.4rem;
+
+    font-family: var(--font-editorial);
+
+    font-weight: 400;
+
+    font-size: clamp(3.5rem, 8vw, 7rem);
+
+    line-height: 1;
+
+    letter-spacing: -0.045em;
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-lab-introduction h2 span {
+
+    display: block;
+
+    font-style: italic;
+
+    color: var(--accent);
+}
+
+
+.dm-lab-introduction .dm-lead {
+
+    max-width: 720px;
+
+    margin-top: 1.8rem;
+
+    line-height: 1.85;
+}
+
+
+/* 31.2 — Laboratory principles */
+
+.dm-lab-principles {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: clamp(1rem, 3vw, 2rem);
+
+    margin-top: 3rem;
+}
+
+
+.dm-lab-principles > div {
+
+    min-width: 0;
+
+    padding-top: 1.25rem;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.dm-lab-principle-index {
+
+    font-family: var(--font-technical);
+
+    font-size: 0.75rem;
+
+    color: var(--accent);
+}
+
+
+.dm-lab-principles h3 {
+
+    margin-top: 0.85rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.7rem;
+
+    font-weight: 400;
+}
+
+
+.dm-lab-principles p {
+
+    margin-top: 0.65rem;
+
+    font-size: 0.85rem;
+
+    line-height: 1.75;
+
+    color: var(--muted);
+}
+
+
+/* 31.3 — Experiment directory */
+
+.dm-lab-directory {
+
+    margin-top: clamp(4rem, 7vw, 7rem);
+}
+
+
+.dm-lab-directory > h3 {
+
+    margin-top: 1rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2rem, 4vw, 3.5rem);
+
+    line-height: 1.15;
+
+    font-weight: 400;
+}
+
+
+.dm-lab-directory-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+}
+
+
+.dm-lab-experiment-card {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+
+    transition:
+        border-color 300ms ease,
+        transform 300ms ease;
+}
+
+
+.dm-lab-experiment-card[data-status="available"] {
+
+    border-color: var(--accent);
+}
+
+
+.dm-lab-experiment-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+}
+
+
+.dm-lab-experiment-symbol {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 52px;
+
+    height: 52px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    color: var(--experiment-color);
+
+    background: var(--background);
+}
+
+
+.dm-lab-experiment-index {
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.06em;
+}
+
+
+.dm-lab-experiment-card h4 {
+
+    margin-top: 1.4rem;
+
+    font-family: var(--font-editorial);
+
+    font-weight: 400;
+
+    font-size: 1.65rem;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-lab-experiment-subtitle {
+
+    margin-top: 0.6rem;
+
+    font-size: 0.8rem;
+
+    color: var(--accent);
+
+    line-height: 1.5;
+}
+
+
+.dm-lab-experiment-description {
+
+    margin-top: 0.8rem;
+
+    font-size: 0.8rem;
+
+    color: var(--muted);
+
+    line-height: 1.75;
+}
+
+
+.dm-lab-concepts {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.4rem;
+
+    margin: 1.25rem 0;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+
+.dm-lab-concepts li {
+
+    max-width: 100%;
+
+    padding: 0.3rem 0.6rem;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.65rem;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+.dm-lab-launch {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 0.75rem;
+
+    min-height: 48px;
+
+    margin-top: auto;
+
+    padding: 0.75rem 0.85rem;
+
+    background: var(--accent);
+
+    color: var(--background);
+
+    border: 1px solid var(--accent);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.dm-lab-planned-status {
+
+    margin-top: auto;
+
+    padding-top: 0.85rem;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.7rem;
+}
+
+
+/* 31.4 — Experimental workspace */
+
+.dm-lab-playground {
+
+    min-width: 0;
+
+    margin-top: clamp(3rem, 6vw, 6rem);
+
+    padding: clamp(1.25rem, 4vw, 3rem);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+
+    box-shadow: var(--shadow-soft);
+
+    scroll-margin-top:
+        calc(var(--navigation-height, 100px) + 24px);
+}
+
+
+.dm-lab-playground-header {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 1.5rem;
+}
+
+
+.dm-lab-playground-header > div {
+
+    flex: 1 1 400px;
+
+    min-width: 0;
+}
+
+
+.dm-lab-playground-header h3 {
+
+    margin-top: 1rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+}
+
+
+.dm-lab-playground-header h3 span {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-style: italic;
+}
+
+
+.dm-lab-playground-header > div > p:last-child {
+
+    max-width: 620px;
+
+    margin-top: 1.2rem;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+}
+
+
+.dm-lab-live-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    padding: 0.5rem 0.75rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+
+    color: var(--foreground);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.65rem;
+}
+
+
+.dm-lab-live-status > span {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--dm-jade);
+}
+
+
+/* 31.5 — Distribution selector */
+
+.dm-lab-distribution-selector {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.6rem;
+
+    margin-top: 2rem;
+}
+
+
+.dm-lab-distribution-button {
+
+    min-height: 44px;
+
+    padding: 0.7rem 1rem;
+
+    background: var(--background);
+
+    color: var(--foreground);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.8rem;
+
+    cursor: pointer;
+
+    transition:
+        background-color 250ms ease,
+        border-color 250ms ease;
+}
+
+
+.dm-lab-distribution-button[aria-pressed="true"] {
+
+    background: var(--accent);
+
+    color: var(--background);
+
+    border-color: var(--accent);
+
+    font-weight: 600;
+}
+
+
+.dm-lab-distribution-description {
+
+    margin-top: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+
+    line-height: 1.7;
+}
+
+
+/* 31.6 — Main workspace layout */
+
+.dm-lab-workspace {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: clamp(1rem, 3vw, 2rem);
+
+    margin-top: 2rem;
+}
+
+
+.dm-lab-visualization,
+
+.dm-lab-controls {
+
+    min-width: 0;
+
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+}
+
+
+.dm-lab-visualization-heading {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 1rem;
+}
+
+
+.dm-lab-visualization-heading h4,
+
+.dm-lab-controls h4 {
+
+    margin-top: 0.6rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.65rem;
+
+    font-weight: 400;
+
+    line-height: 1.2;
+}
+
+
+.dm-lab-visualization-heading > span {
+
+    font-family: var(--font-technical);
+
+    color: var(--muted);
+
+    font-size: 0.75rem;
+}
+
+
+/* 31.7 — Histogram visualization */
+
+.dm-lab-histogram {
+
+    margin: 1.25rem 0 0;
+}
+
+
+.dm-lab-histogram-svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    overflow: visible;
+
+    font-family: var(--font-technical);
+}
+
+
+.dm-lab-chart-gridline {
+
+    stroke: var(--border);
+
+    stroke-width: 0.8;
+
+    stroke-dasharray: 4 4;
+}
+
+
+.dm-lab-chart-axis {
+
+    stroke: var(--muted);
+
+    stroke-width: 1;
+}
+
+
+.dm-lab-chart-tick {
+
+    fill: var(--muted);
+
+    font-size: 12px;
+}
+
+
+.dm-lab-chart-label {
+
+    fill: var(--foreground);
+
+    font-size: 12px;
+}
+
+
+.dm-lab-histogram-bar {
+
+    fill: var(--dm-jade);
+
+    opacity: 0.75;
+
+    stroke: var(--dm-jade);
+
+    stroke-width: 0.6;
+
+    transition:
+        opacity 150ms ease;
+}
+
+
+.dm-lab-histogram-bar:hover {
+
+    opacity: 1;
+}
+
+
+.dm-lab-sample-mean {
+
+    stroke: var(--accent);
+
+    stroke-width: 2;
+
+    stroke-dasharray: 5 4;
+}
+
+
+.dm-lab-population-mean {
+
+    stroke: var(--dm-data-blue);
+
+    stroke-width: 1.8;
+}
+
+
+.dm-lab-chart-legend {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.75rem 1.25rem;
+
+    margin-top: 0.85rem;
+}
+
+
+.dm-lab-chart-legend > span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.45rem;
+
+    font-size: 0.7rem;
+
+    color: var(--muted);
+}
+
+
+.dm-lab-legend-frequency {
+
+    width: 12px;
+
+    height: 12px;
+
+    background: var(--dm-jade);
+
+    border-radius: 2px;
+}
+
+
+.dm-lab-legend-sample {
+
+    width: 16px;
+
+    border-top: 2px dashed var(--accent);
+}
+
+
+.dm-lab-legend-population {
+
+    width: 16px;
+
+    border-top: 2px solid var(--dm-data-blue);
+}
+
+
+/* 31.8 — Calculated statistical metrics */
+
+.dm-lab-statistics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 0.65rem;
+
+    margin-top: 1.75rem;
+}
+
+
+.dm-lab-statistic {
+
+    min-width: 0;
+
+    padding: 0.9rem;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+}
+
+
+.dm-lab-statistic dt {
+
+    font-size: 0.7rem;
+
+    line-height: 1.4;
+
+    color: var(--muted);
+}
+
+
+.dm-lab-statistic dd {
+
+    margin: 0.4rem 0 0;
+
+    color: var(--accent);
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.4rem, 3vw, 2rem);
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 31.9 — Range controls */
+
+.dm-lab-range-control {
+
+    margin-top: 1.6rem;
+}
+
+
+.dm-lab-range-label {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 0.75rem;
+}
+
+
+.dm-lab-range-label label {
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+
+.dm-lab-range-label output {
+
+    flex-shrink: 0;
+
+    color: var(--accent);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.85rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.dm-lab-range-control input[type="range"] {
+
+    display: block;
+
+    width: 100%;
+
+    height: 44px;
+
+    margin: 0;
+
+    padding: 0;
+
+    accent-color: var(--accent);
+
+    cursor: pointer;
+}
+
+
+.dm-lab-range-limits {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    font-family: var(--font-technical);
+
+    color: var(--muted);
+
+    font-size: 0.65rem;
+}
+
+
+/* 31.10 — Reproducibility and control buttons */
+
+.dm-lab-seed {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    margin-top: 1.6rem;
+
+    padding-top: 1rem;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 0.8rem;
+}
+
+
+.dm-lab-seed strong {
+
+    color: var(--accent);
+
+    font-family: var(--font-technical);
+
+    font-weight: 500;
+}
+
+
+.dm-lab-control-actions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.6rem;
+
+    margin-top: 1.25rem;
+}
+
+
+.dm-lab-primary-button,
+
+.dm-lab-secondary-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 0.75rem;
+
+    min-height: 48px;
+
+    width: 100%;
+
+    padding: 0.8rem 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        border-color 250ms ease,
+        background-color 250ms ease;
+}
+
+
+.dm-lab-primary-button {
+
+    background: var(--accent);
+
+    color: var(--background);
+
+    border-color: var(--accent);
+}
+
+
+.dm-lab-secondary-button {
+
+    justify-content: center;
+
+    background: var(--surface);
+
+    color: var(--foreground);
+}
+
+
+/* 31.11 — Experimental interpretation */
+
+.dm-lab-interpretation {
+
+    margin-top: 2rem;
+
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.dm-lab-interpretation h4 {
+
+    margin-top: 0.8rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+
+    font-weight: 400;
+}
+
+
+.dm-lab-interpretation-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+}
+
+
+.dm-lab-interpretation-grid > div {
+
+    min-width: 0;
+
+    padding: 1.25rem;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+}
+
+
+.dm-lab-interpretation-grid span {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 0.75rem;
+}
+
+
+.dm-lab-interpretation-grid strong {
+
+    display: block;
+
+    margin-top: 0.6rem;
+
+    font-family: var(--font-editorial);
+
+    color: var(--accent);
+
+    font-size: 2rem;
+
+    font-weight: 400;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.dm-lab-interpretation-grid p,
+
+.dm-lab-explanation {
+
+    margin-top: 0.75rem;
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+
+    line-height: 1.8;
+}
+
+
+/* 31.12 — Accessible frequency data */
+
+.dm-lab-frequency-details {
+
+    margin-top: 1.75rem;
+
+    padding: 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--background);
+}
+
+
+.dm-lab-frequency-details summary {
+
+    min-height: 44px;
+
+    padding: 0.65rem 0.25rem;
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+}
+
+
+.dm-lab-table-wrapper {
+
+    max-width: 100%;
+
+    margin-top: 1rem;
+
+    overflow-x: auto;
+}
+
+
+.dm-lab-frequency-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 0.75rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.dm-lab-frequency-table caption {
+
+    padding-bottom: 0.8rem;
+
+    color: var(--muted);
+
+    text-align: left;
+}
+
+
+.dm-lab-frequency-table th,
+
+.dm-lab-frequency-table td {
+
+    padding: 0.7rem 0.5rem;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: right;
+}
+
+
+.dm-lab-frequency-table th:first-child {
+
+    text-align: left;
+
+    font-weight: 500;
+}
+
+
+.dm-lab-small-note {
+
+    margin-top: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.72rem;
+
+    line-height: 1.65;
+}
+
+
+/* 31.13 — Scientific transparency */
+
+.dm-lab-integrity {
+
+    margin-top: 1.75rem;
+
+    padding: 1.25rem;
+
+    border-left: 2px solid var(--accent);
+
+    background: var(--background);
+}
+
+
+.dm-lab-integrity > p:last-child {
+
+    margin-top: 0.65rem;
+
+    color: var(--muted);
+
+    font-size: 0.8rem;
+
+    line-height: 1.8;
+}
+
+
+/* 31.14 — Laboratory closing section */
+
+.dm-lab-footer {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    margin-top: 3rem;
+
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.dm-lab-footer p {
+
+    max-width: 650px;
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.4rem;
+
+    line-height: 1.5;
+
+    color: var(--muted);
+}
+
+
+/* 31.15 — Keyboard accessibility */
+
+.dm-laboratory :is(
+    button,
+    a,
+    input,
+    summary,
+    [tabindex="0"]
+):focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+
+    outline-offset: 4px;
+}
+
+
+/* 31.16 — Hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-lab-experiment-card:hover {
+
+        border-color: var(--experiment-color);
+
+        transform: translateY(-3px);
+    }
+
+    .dm-lab-distribution-button:hover,
+
+    .dm-lab-secondary-button:hover {
+
+        border-color: var(--accent);
+    }
+
+}
+
+
+/* 31.17 — Desktop and tablet adaptation */
+
+@media (max-width: 1200px) {
+
+    .dm-lab-directory-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 1000px) {
+
+    .dm-lab-workspace {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-lab-controls {
+
+        order: -1;
+    }
+
+}
+
+
+/* 31.18 — Mobile adaptation */
+
+@media (max-width: 640px) {
+
+    .dm-laboratory {
+
+        padding-block: 3rem;
+    }
+
+    .dm-lab-introduction h2 {
+
+        font-size:
+            clamp(2.8rem, 12vw, 4rem);
+    }
+
+    .dm-lab-principles,
+
+    .dm-lab-directory-grid,
+
+    .dm-lab-interpretation-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .dm-lab-playground {
+
+        padding: 1rem;
+    }
+
+    .dm-lab-visualization,
+
+    .dm-lab-controls {
+
+        padding: 0.85rem;
+    }
+
+    .dm-lab-statistics-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dm-lab-distribution-selector {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 0.35rem;
+    }
+
+    .dm-lab-distribution-button {
+
+        padding-inline: 0.45rem;
+
+        font-size: 0.75rem;
+    }
+
+    .dm-lab-chart-tick,
+
+    .dm-lab-chart-label {
+
+        font-size: 16px;
+    }
+
+    .dm-lab-footer .dm-button {
+
+        width: 100%;
+
+        justify-content: center;
+    }
+
+}
+
+
+/* 31.19 — Compact devices */
+
+@media (max-width: 380px) {
+
+    .dm-lab-playground {
+
+        padding: 0.75rem;
+    }
+
+    .dm-lab-statistic {
+
+        padding: 0.65rem;
+    }
+
+    .dm-lab-statistic dd {
+
+        font-size: 1.5rem;
+    }
+
+    .dm-lab-distribution-selector {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+}
+
+
+/* 31.20 — Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-laboratory,
+
+    .dm-laboratory * {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+    .dm-lab-experiment-card:hover {
+
+        transform: none;
+    }
+
+}
+
+
+/* 31.21 — Forced colors */
+
+@media (forced-colors: active) {
+
+    .dm-lab-histogram-bar {
+
+        fill: CanvasText;
+
+        stroke: CanvasText;
+
+        opacity: 0.65;
+    }
+
+    .dm-lab-sample-mean,
+
+    .dm-lab-population-mean {
+
+        stroke: Highlight;
+    }
+
+    .dm-lab-chart-gridline,
+
+    .dm-lab-chart-axis {
+
+        stroke: CanvasText;
+    }
+
+    .dm-lab-chart-label,
+
+    .dm-lab-chart-tick {
+
+        fill: CanvasText;
+    }
+
+    .dm-laboratory :focus-visible {
+
+        outline-color: Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — INTERACTIVE INTELLIGENCE LABORATORY
+   ========================================================= */
