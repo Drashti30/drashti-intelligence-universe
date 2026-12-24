@@ -1,10 +1,10 @@
-import ThemeSwitcher from "@/components/theme/theme-switcher";
+import { navigationItems } from "@/config/navigation";
 
 /* =========================================================
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
 
-   Design System Validation Page
+   Navigation Architecture Validation
    ========================================================= */
 
 export default function Home() {
@@ -12,22 +12,19 @@ export default function Home() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="dm-container dm-section"
+      className="dm-container"
     >
-      {/* Appearance controls */}
+      {/* 01 — Intelligence Universe */}
 
-      <div className="flex justify-end">
-        <ThemeSwitcher />
-      </div>
-
-      {/* Professional identity */}
-
-      <section className="dm-genesis mt-24">
-        <p className="dm-eyebrow mb-6">
+      <section
+        id="universe"
+        className="dm-section dm-genesis"
+      >
+        <p className="dm-eyebrow">
           Drashti Mehta / Data Scientist
         </p>
 
-        <h1>
+        <h1 className="mt-6">
           Intelligence
           <br />
           <span className="dm-accent">
@@ -35,35 +32,76 @@ export default function Home() {
           </span>
         </h1>
 
-        <p className="dm-lead mt-8">
-          Exploring the intersection of data science,
-          artificial intelligence, scientific research,
-          engineering, business analytics, and strategy.
-        </p>
+        <div className="mt-8">
+          <p className="dm-lead">
+            Exploring the intersection of data science,
+            artificial intelligence, scientific research,
+            engineering, business analytics, and strategy.
+          </p>
+        </div>
 
         <div className="dm-divider my-12" />
-
-        {/* Signature philosophy */}
 
         <p className="dm-technical dm-accent">
           Understand. Analyze. Activate.
         </p>
 
-        {/* Design system validation */}
+        <div className="flex flex-wrap gap-4 mt-10">
+          <a
+            href="#expertise"
+            className="dm-button dm-button-primary"
+          >
+            Explore my expertise
+            <span aria-hidden="true">↗</span>
+          </a>
 
-        <div className="dm-panel mt-12">
-          <p className="dm-eyebrow mb-4">
-            Design System v1.1
-          </p>
-
-          <h3>The Intelligence Universe</h3>
-
-          <p className="dm-lead mt-4">
-            An interconnected ecosystem of knowledge,
-            innovation, experimentation, and impact.
-          </p>
+          <a
+            href="#work"
+            className="dm-button dm-button-secondary"
+          >
+            Selected work
+          </a>
         </div>
       </section>
+
+      {/* 02 — Section navigation validation */}
+
+      {navigationItems
+        .filter((item) => item.id !== "universe")
+        .map((item) => (
+          <section
+            key={item.id}
+            id={item.id}
+            className="dm-section-preview"
+          >
+            <p className="dm-eyebrow">
+              {item.index} / The Intelligence Universe
+            </p>
+
+            <h2>{item.label}</h2>
+
+            <p className="dm-lead">
+              {item.description}
+            </p>
+
+            <div className="dm-panel mt-8">
+              <p className="dm-eyebrow">
+                Development in progress
+              </p>
+
+              <div className="mt-4">
+                <p>
+                  This section is reserved for the
+                  upcoming portfolio experience.
+                </p>
+              </div>
+            </div>
+          </section>
+        ))}
     </main>
   );
 }
+
+/* =========================================================
+   END — NAVIGATION ARCHITECTURE VALIDATION
+   ========================================================= */

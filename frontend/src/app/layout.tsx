@@ -9,6 +9,9 @@ import {
 import { themeScript } from "@/components/theme/theme-script";
 
 import "./globals.css";
+import SiteHeader from "@/components/navigation/site-header";
+
+import SiteFooter from "@/components/layout/site-footer";
 
 /* =========================================================
    DRASHTI MEHTA
@@ -248,7 +251,11 @@ export default function RootLayout({
 
         {/* Application content */}
 
+        <SiteHeader />
+
         {children}
+
+        <SiteFooter />
 
       </body>
     </html>

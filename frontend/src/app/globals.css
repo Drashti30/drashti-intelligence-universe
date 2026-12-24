@@ -588,6 +588,23 @@ p {
 
   h1 {
     font-size: clamp(2.5rem, 10vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .dm-genesis {
+    padding-block: 3.25rem;
+  }
+
+  .dm-genesis .dm-lead {
+    line-height: 1.65;
+  }
+
+  .dm-genesis > .flex {
+    flex-direction: column;
+  }
+
+  .dm-genesis .dm-button {
+    width: 100%;
   }
 
   .dm-panel {
@@ -609,7 +626,1150 @@ p {
     scroll-behavior: auto !important;
   }
 }
+/* =========================================================
+   15 — ORIGINAL DM BRAND IDENTITY
+
+   The Intelligence Universe
+   Brand Component v1.0
+   ========================================================= */
+
+/* 15.1 — Brand container */
+
+.dm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+
+  max-width: 100%;
+  min-width: 0;
+
+  user-select: none;
+}
+
+/* 15.2 — Signature SVG symbol */
+
+.dm-brand-symbol {
+  display: block;
+  flex-shrink: 0;
+
+  max-width: 100%;
+  height: auto;
+
+  overflow: visible;
+}
+
+/* 15.3 — Professional wordmark */
+
+.dm-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+/* 15.4 — Brand name */
+
+.dm-brand-name {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.1;
+
+  letter-spacing: -0.035em;
+
+  color: var(--foreground);
+
+  transition:
+    color var(--motion-normal);
+}
+
+/* 15.5 — Signature tagline */
+
+.dm-brand-tagline {
+  font-family: var(--font-technical);
+  font-size: 0.58rem;
+  font-weight: 500;
+  line-height: 1.4;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: var(--accent);
+
+  overflow-wrap: anywhere;
+
+  transition:
+    color var(--motion-normal);
+}
+
+/* 15.6 — Signature orbital movement */
+
+.dm-brand-orbits {
+  transform-box: view-box;
+  transform-origin: center;
+
+  animation: dm-orbit 45s linear infinite;
+}
+
+/* 15.7 — Interactive brand links */
+
+.dm-brand-link {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  border-radius: var(--radius-md);
+
+  transition:
+    transform var(--motion-normal)
+    var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dm-brand-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .dm-brand-link:hover .dm-brand-orbits {
+    animation-play-state: paused;
+  }
+}
+
+.dm-brand-link:active {
+  transform: scale(0.98);
+}
+
+/* 15.8 — Tablet optimization */
+
+@media (max-width: 1024px) {
+  .dm-brand {
+    gap: 0.75rem;
+  }
+
+  .dm-brand-name {
+    font-size: 1.4rem;
+  }
+
+  .dm-brand-tagline {
+    font-size: 0.55rem;
+  }
+}
+
+/* 15.9 — Mobile optimization */
+
+@media (max-width: 480px) {
+  .dm-brand {
+    gap: 0.6rem;
+  }
+
+  .dm-brand-symbol {
+    width: 44px;
+  }
+
+  .dm-brand-name {
+    font-size: 1.2rem;
+  }
+
+  .dm-brand-tagline {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* 15.10 — Compact mobile devices */
+
+@media (max-width: 360px) {
+  .dm-brand {
+    gap: 0.5rem;
+  }
+
+  .dm-brand-symbol {
+    width: 38px;
+  }
+
+  .dm-brand-name {
+    font-size: 1.1rem;
+  }
+
+  .dm-brand-tagline {
+    font-size: 0.48rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* 15.11 — Accessible motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-brand-orbits {
+    animation: none;
+  }
+
+  .dm-brand-link {
+    transition: none;
+  }
+
+  .dm-brand-link:hover,
+  .dm-brand-link:active {
+    transform: none;
+  }
+}
+
 
 /* =========================================================
    END — DM INTELLIGENCE DESIGN SYSTEM v1.1
+   ========================================================= */
+   /* =========================================================
+   16 — GLOBAL NAVIGATION ARCHITECTURE
+   ========================================================= */
+
+/* 16.1 — Global header */
+
+.dm-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+
+  transition:
+    background-color var(--motion-normal),
+    border-color var(--motion-normal);
+}
+
+.dm-header-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5rem;
+  min-height: 88px;
+  padding-block: 0.75rem;
+}
+
+/* 16.2 — Desktop appearance controls */
+
+.dm-header-desktop-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.dm-header-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  color: var(--muted);
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+}
+
+.dm-header-status-dot {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--dm-jade);
+}
+
+/* 16.3 — Desktop navigation */
+
+.dm-desktop-navigation {
+  border-top: 1px solid var(--border);
+}
+
+.dm-desktop-navigation-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.dm-navigation-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  min-height: 56px;
+
+  color: var(--muted);
+
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--motion-fast);
+}
+
+.dm-navigation-index {
+  font-family: var(--font-technical);
+  font-size: 0.55rem;
+  color: var(--accent);
+}
+
+.dm-navigation-link::after {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 2px;
+
+  content: "";
+
+  background: var(--accent);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition:
+    transform var(--motion-normal)
+    var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .dm-navigation-link:hover {
+    color: var(--foreground);
+  }
+
+  .dm-navigation-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.dm-navigation-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* 16.4 — Mobile navigation trigger */
+
+.dm-mobile-navigation {
+  display: none;
+}
+
+.dm-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.dm-menu-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 20px;
+  gap: 5px;
+}
+
+.dm-menu-icon span {
+  display: block;
+
+  width: 100%;
+  height: 1.5px;
+
+  background: currentColor;
+
+  transition:
+    transform var(--motion-normal),
+    opacity var(--motion-fast);
+}
+
+.dm-menu-icon[data-open="true"] span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.dm-menu-icon[data-open="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.dm-menu-icon[data-open="true"] span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* 16.5 — Mobile menu panel */
+
+.dm-mobile-menu {
+  position: absolute;
+
+  top: 100%;
+  right: 0;
+  left: 0;
+
+  max-height: calc(100vh - 76px);
+  max-height: calc(100dvh - 76px);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--background);
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  box-shadow: var(--shadow-elevated);
+}
+
+.dm-mobile-menu[hidden] {
+  display: none;
+}
+
+@keyframes dm-menu-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dm-mobile-menu-content {
+  width: min(calc(100% - 2rem), 720px);
+
+  margin-inline: auto;
+  padding-block: 1.5rem;
+
+  animation:
+    dm-menu-reveal
+    var(--motion-normal)
+    var(--ease-standard)
+    both;
+}
+
+.dm-mobile-navigation-list {
+  list-style: none;
+
+  margin: 1.25rem 0;
+  padding: 0;
+}
+
+.dm-mobile-navigation-link {
+  display: flex;
+  align-items: center;
+
+  gap: 1rem;
+  padding-block: 1rem;
+
+  min-height: 64px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.dm-mobile-navigation-index {
+  font-family: var(--font-technical);
+  font-size: 0.7rem;
+
+  color: var(--accent);
+}
+
+.dm-mobile-navigation-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.dm-mobile-navigation-label {
+  font-family: var(--font-editorial);
+  font-size: 1.5rem;
+  line-height: 1.2;
+
+  color: var(--foreground);
+}
+
+.dm-mobile-navigation-description {
+  font-size: 0.75rem;
+  line-height: 1.5;
+
+  color: var(--muted);
+}
+
+.dm-mobile-theme-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+/* 16.6 — Sticky header scroll offsets */
+
+:root {
+  --navigation-height: 145px;
+}
+
+/* 16.7 — Tablet and mobile navigation */
+
+@media (max-width: 1099.98px) {
+  :root {
+    --navigation-height: 76px;
+  }
+
+  .dm-desktop-navigation,
+  .dm-header-desktop-actions {
+    display: none;
+  }
+
+  .dm-mobile-navigation {
+    display: block;
+  }
+
+  .dm-header-primary {
+    min-height: 76px;
+    gap: 0.75rem;
+  }
+
+  .dm-site-header .dm-brand-link {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --navigation-height: 64px;
+  }
+
+  .dm-header-primary {
+    min-height: 64px;
+  }
+
+  .dm-menu-trigger {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dm-mobile-menu {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+  }
+
+  .dm-mobile-navigation-label {
+    font-size: 1.35rem;
+  }
+
+  .dm-mobile-navigation-link {
+    gap: 0.75rem;
+  }
+}
+
+/* =========================================================
+   17 — GLOBAL FOOTER ARCHITECTURE
+   ========================================================= */
+
+.dm-site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+
+  margin-top: auto;
+}
+
+.dm-footer-main {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.3fr)
+    minmax(0, 1fr);
+
+  gap: 4rem;
+  padding-block: 4rem;
+}
+
+.dm-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 1.5rem;
+}
+
+.dm-footer-description {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dm-footer-navigation {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 0.75rem 1.5rem;
+
+  list-style: none;
+
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.dm-footer-navigation a {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+
+  transition:
+    color var(--motion-fast);
+}
+
+.dm-footer-navigation a:hover {
+  color: var(--accent);
+}
+
+.dm-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding-block: 1.5rem;
+
+  border-top: 1px solid var(--border);
+
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.dm-footer-bottom a {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .dm-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 2.5rem;
+    padding-block: 3rem;
+  }
+
+  .dm-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================================================
+   18 — TEMPORARY SECTION VALIDATION
+   ========================================================= */
+
+.dm-section-preview {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid var(--border);
+}
+
+.dm-section-preview h2 {
+  margin-block: 1rem;
+}
+
+.dm-section-preview p {
+  max-width: 64ch;
+}
+
+/* =========================================================
+   END — GLOBAL NAVIGATION AND FOOTER
+   ========================================================= *//* =========================================================
+   19 — INTELLIGENT COMMAND PALETTE
+   ========================================================= */
+
+/* 19.1 — Search trigger */
+
+.dm-command-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+
+  background: var(--surface);
+  color: var(--foreground);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 0.8rem;
+
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.dm-command-trigger svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.dm-command-shortcut {
+  padding: 3px 6px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+
+  color: var(--muted);
+
+  font-family: var(--font-technical);
+  font-size: 0.6rem;
+
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .dm-command-trigger:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* 19.2 — Native modal dialog */
+
+.dm-command-dialog {
+  position: fixed;
+  inset: 0;
+
+  width: min(680px, calc(100% - 2rem));
+
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+
+  margin: auto;
+  padding: 0;
+
+  overflow: auto;
+
+  background: var(--background);
+  color: var(--foreground);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-elevated);
+}
+
+.dm-command-dialog::backdrop {
+  background: rgb(11 17 32 / 65%);
+  backdrop-filter: blur(6px);
+}
+
+.dm-command-dialog[open] {
+  animation:
+    dm-command-reveal
+    var(--motion-normal)
+    var(--ease-cinematic)
+    both;
+}
+
+@keyframes dm-command-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html:has(.dm-command-dialog[open]) {
+  overflow: hidden;
+}
+
+/* 19.3 — Dialog architecture */
+
+.dm-command-shell {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.dm-command-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.dm-command-header h3 {
+  margin-top: 0.5rem;
+
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.dm-command-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+/* 19.4 — Search input */
+
+.dm-command-search {
+  display: flex;
+  align-items: center;
+
+  gap: 0.85rem;
+
+  margin-inline: 1.5rem;
+  padding: 0.85rem 1rem;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.dm-command-search svg {
+  flex-shrink: 0;
+
+  color: var(--accent);
+}
+
+.dm-command-search:focus-within {
+  border-color: var(--accent);
+}
+
+.dm-command-search input {
+  width: 100%;
+  min-width: 0;
+
+  min-height: 32px;
+
+  padding: 0;
+
+  background: transparent;
+  color: var(--foreground);
+
+  border: none;
+
+  font-family: var(--font-interface);
+  font-size: 1rem;
+}
+
+.dm-command-search input::placeholder {
+  color: var(--muted);
+}
+
+.dm-command-search input:focus {
+  outline: none;
+}
+
+/* 19.5 — Search results */
+
+.dm-command-results {
+  padding: 1.5rem;
+
+  max-height: 45vh;
+  max-height: 45dvh;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dm-command-result-count {
+  color: var(--muted);
+
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+
+  margin-bottom: 0.85rem;
+}
+
+.dm-command-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.4rem;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+.dm-command-result {
+  display: flex;
+  align-items: center;
+
+  gap: 1rem;
+
+  min-height: 72px;
+  padding: 0.85rem 1rem;
+
+  background: var(--surface);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.dm-command-result[data-active="true"],
+.dm-command-result:focus-visible {
+  background: var(--surface-raised);
+  border-color: var(--accent);
+}
+
+.dm-command-index {
+  flex-shrink: 0;
+
+  color: var(--accent);
+
+  font-family: var(--font-technical);
+  font-size: 0.7rem;
+}
+
+.dm-command-result-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 0.3rem;
+}
+
+.dm-command-result-title {
+  color: var(--foreground);
+
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.dm-command-result-description {
+  color: var(--muted);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* 19.6 — Empty result state */
+
+.dm-command-empty {
+  padding: 2rem 1rem;
+
+  text-align: center;
+}
+
+.dm-command-empty h3 {
+  font-size: 1.4rem;
+}
+
+.dm-command-empty p {
+  margin-top: 0.75rem;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* 19.7 — Interaction guide */
+
+.dm-command-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.dm-command-keyboard-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.85rem;
+}
+
+.dm-command-keyboard-guide span {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.3rem;
+}
+
+.dm-command-keyboard-guide kbd {
+  padding: 2px 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 4px;
+
+  background: var(--surface);
+
+  font-family: var(--font-technical);
+}
+
+.dm-command-signature {
+  color: var(--accent);
+  font-family: var(--font-technical);
+}
+
+/* 19.8 — Responsive header integration */
+
+.dm-header-controls {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 0.75rem;
+}
+
+@media (max-width: 1350px) {
+  .dm-header-status {
+    display: none;
+  }
+}
+
+@media (max-width: 1099.98px) {
+  .dm-command-trigger {
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+  }
+
+  .dm-command-trigger-label,
+  .dm-command-shortcut {
+    display: none;
+  }
+}
+
+/* 19.9 — Mobile optimization */
+
+@media (max-width: 480px) {
+  .dm-header-controls {
+    gap: 0.4rem;
+  }
+
+  .dm-command-trigger {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .dm-command-dialog {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+
+    border-radius: 18px;
+  }
+
+  .dm-command-header {
+    padding: 1rem;
+  }
+
+  .dm-command-search {
+    margin-inline: 1rem;
+  }
+
+  .dm-command-results {
+    padding: 1rem;
+  }
+
+  .dm-command-result {
+    gap: 0.65rem;
+    padding: 0.75rem;
+  }
+
+  .dm-command-footer {
+    padding: 1rem;
+  }
+
+  .dm-command-keyboard-guide {
+    display: none;
+  }
+}
+
+/* 19.10 — Small mobile optimization */
+
+@media (max-width: 360px) {
+  .dm-header-primary .dm-brand-tagline {
+    display: none;
+  }
+
+  .dm-header-primary {
+    gap: 0.5rem;
+  }
+}
+
+/* 19.11 — Accessible motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-command-dialog[open] {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   END — INTELLIGENT COMMAND PALETTE
    ========================================================= */
