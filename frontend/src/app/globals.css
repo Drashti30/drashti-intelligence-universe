@@ -13885,3 +13885,711 @@ p:not(.dm-project-detail-index) {
 
    COMPLETE CORE PORTFOLIO SECTIONS
    ========================================================= */
+
+   /* =========================================================
+   34 — PROFESSIONAL DISCOVERY & NAVIGATION
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Version: 1.1
+
+   Professional exploration paths.
+   Recruiter-focused navigation.
+   Direct resume accessibility.
+   Scroll-aware navigation controls.
+   ========================================================= */
+
+
+/* =========================================================
+   34.1 — EXPLORATION FOUNDATION
+   ========================================================= */
+
+.dm-exploration {
+
+    min-width: 0;
+
+    padding-block: clamp(3rem, 6vw, 5rem);
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dm-exploration-header {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 0.65fr);
+
+    align-items: end;
+
+    gap: 2rem;
+}
+
+.dm-exploration-header h2 {
+
+    margin-top: 1rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.035em;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-exploration-header h2 span {
+
+    color: var(--accent);
+
+    font-style: italic;
+}
+
+.dm-exploration-introduction {
+
+    max-width: 480px;
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   34.2 — PROFESSIONAL PATH GRID
+   ========================================================= */
+
+.dm-exploration-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 2rem;
+}
+
+.dm-exploration-card {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: clamp(1.1rem, 2vw, 1.75rem);
+
+    color: var(--foreground);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    text-decoration: none;
+
+    transition:
+        transform 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.dm-exploration-card-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+}
+
+.dm-exploration-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 52px;
+
+    height: 52px;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+}
+
+.dm-exploration-index {
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.75rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.dm-exploration-card h3 {
+
+    margin-top: 1.4rem;
+
+    font-family: var(--font-editorial);
+
+    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-exploration-card p {
+
+    margin-top: 0.8rem;
+
+    margin-bottom: 1.5rem;
+
+    color: var(--muted);
+
+    font-size: 0.84rem;
+
+    line-height: 1.75;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-exploration-card-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 0.75rem;
+
+    margin-top: auto;
+
+    padding-top: 1rem;
+
+    border-top: 1px solid var(--border);
+}
+
+.dm-exploration-card-footer span {
+
+    min-width: 0;
+
+    color: var(--muted);
+
+    font-size: 0.68rem;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-exploration-card-footer svg {
+
+    flex-shrink: 0;
+
+    color: var(--accent);
+
+    transition: transform 250ms ease;
+}
+
+
+/* =========================================================
+   34.3 — DIRECT RECRUITER ACTIONS
+   ========================================================= */
+
+.dm-exploration-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 1.5rem;
+
+    margin-top: 1.5rem;
+
+    padding: 1.5rem;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+}
+
+.dm-exploration-resume {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    min-width: 0;
+}
+
+.dm-exploration-resume-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+
+    height: 48px;
+
+    color: var(--accent);
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+}
+
+.dm-exploration-resume > div {
+
+    min-width: 0;
+}
+
+.dm-exploration-resume strong {
+
+    font-size: 0.92rem;
+
+    font-weight: 600;
+}
+
+.dm-exploration-resume p {
+
+    margin-top: 0.35rem;
+
+    color: var(--muted);
+
+    font-size: 0.78rem;
+
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+}
+
+.dm-exploration-action-links {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+}
+
+.dm-exploration-action-links .dm-button {
+
+    min-height: 48px;
+}
+
+.dm-exploration-action-links
+.dm-button svg {
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   34.4 — BACK-TO-TOP NAVIGATION
+   ========================================================= */
+
+.dm-back-to-top {
+
+    position: fixed;
+
+    right: max(
+        1.25rem,
+        env(safe-area-inset-right, 0px)
+    );
+
+    bottom: max(
+        1.25rem,
+        env(safe-area-inset-bottom, 0px)
+    );
+
+    z-index: 30;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    padding: 0;
+
+    color: var(--foreground);
+
+    background: var(--surface-raised);
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    box-shadow: var(--shadow-soft);
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity 250ms ease,
+        visibility 250ms ease,
+        transform 250ms ease,
+        border-color 250ms ease;
+}
+
+.dm-back-to-top[data-visible="true"] {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.dm-back-to-top > svg {
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   34.5 — DESKTOP INTERACTION
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-exploration-card:hover {
+
+        transform: translateY(-4px);
+
+        border-color: var(--accent);
+
+        box-shadow: var(--shadow-soft);
+    }
+
+    .dm-exploration-card:hover
+    .dm-exploration-card-footer svg {
+
+        transform: translate(2px, -2px);
+    }
+
+    .dm-back-to-top:hover {
+
+        border-color: var(--accent);
+
+        color: var(--accent);
+    }
+
+}
+
+
+/* =========================================================
+   34.6 — KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+.dm-exploration-card:focus-visible,
+
+.dm-exploration-action-links a:focus-visible,
+
+.dm-back-to-top:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   34.7 — LARGE SCREEN ADAPTATION
+   ========================================================= */
+
+@media (min-width: 1700px) {
+
+    .dm-exploration-grid {
+
+        gap: 1.5rem;
+    }
+
+    .dm-exploration-card {
+
+        padding: 2rem;
+    }
+
+}
+
+
+/* =========================================================
+   34.8 — TABLET ADAPTATION
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .dm-exploration-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dm-exploration-header {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 1rem;
+    }
+
+    .dm-exploration-introduction {
+
+        max-width: 700px;
+    }
+
+}
+
+
+/* =========================================================
+   34.9 — MOBILE ADAPTATION
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .dm-exploration {
+
+        padding-block: 3rem;
+    }
+
+    .dm-exploration-header h2 {
+
+        font-size:
+            clamp(2.5rem, 10vw, 3.8rem);
+    }
+
+    .dm-exploration-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 0.8rem;
+    }
+
+    .dm-exploration-card {
+
+        padding: 1.1rem;
+    }
+
+    .dm-exploration-card h3 {
+
+        margin-top: 1rem;
+    }
+
+    .dm-exploration-card p {
+
+        margin-bottom: 1rem;
+    }
+
+    .dm-exploration-actions {
+
+        padding: 1.1rem;
+    }
+
+    .dm-exploration-action-links {
+
+        width: 100%;
+
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .dm-exploration-action-links .dm-button,
+
+    .dm-exploration-action-links
+    .dm-resume-download {
+
+        width: 100%;
+    }
+
+    .dm-exploration-action-links .dm-button {
+
+        justify-content: center;
+    }
+
+    .dm-back-to-top {
+
+        right: max(
+            0.85rem,
+            env(safe-area-inset-right, 0px)
+        );
+
+        bottom: max(
+            0.85rem,
+            env(safe-area-inset-bottom, 0px)
+        );
+    }
+
+}
+
+
+/* =========================================================
+   34.10 — COMPACT MOBILE ADAPTATION
+
+   Supports narrow screens from 320px.
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .dm-exploration-card {
+
+        padding: 1rem;
+    }
+
+    .dm-exploration-icon {
+
+        width: 46px;
+
+        height: 46px;
+    }
+
+    .dm-exploration-resume {
+
+        gap: 0.75rem;
+    }
+
+    .dm-exploration-resume-icon {
+
+        width: 44px;
+
+        height: 44px;
+    }
+
+    .dm-exploration-actions {
+
+        padding: 1rem;
+    }
+
+}
+
+
+/* =========================================================
+   34.11 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-exploration-card,
+
+    .dm-exploration-card-footer svg,
+
+    .dm-back-to-top {
+
+        transition: none !important;
+
+        animation: none !important;
+
+        transform: none !important;
+    }
+
+    .dm-exploration-card:hover,
+
+    .dm-exploration-card:hover
+    .dm-exploration-card-footer svg {
+
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   34.12 — FORCED COLORS & HIGH CONTRAST
+   ========================================================= */
+
+@media (forced-colors: active) {
+
+    .dm-exploration-card,
+
+    .dm-exploration-actions,
+
+    .dm-exploration-icon,
+
+    .dm-exploration-resume-icon,
+
+    .dm-back-to-top {
+
+        border-color: CanvasText;
+    }
+
+    .dm-exploration-card:focus-visible,
+
+    .dm-exploration-action-links a:focus-visible,
+
+    .dm-back-to-top:focus-visible {
+
+        outline-color: Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — PROFESSIONAL DISCOVERY & NAVIGATION V1.1
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Understand. Analyze. Activate.
+   ========================================================= */

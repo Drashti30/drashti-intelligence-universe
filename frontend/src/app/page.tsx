@@ -1,4 +1,6 @@
 import HeroSection from "@/components/home/hero-section";
+import ExplorationPaths from "@/components/home/exploration-paths";
+import BackToTop from "@/components/home/back-to-top";
 import ExpertiseUniverse from "@/components/expertise/expertise-universe";
 import ExperienceArchive from "@/components/work/experience-archive";
 import ProjectArchive from "@/components/work/project-archive";
@@ -16,9 +18,12 @@ import ConnectSection from "@/components/connect/connect-section";
    THE INTELLIGENCE UNIVERSE
 
    Complete Homepage Architecture
-   Version: 3.0
+   Version: 3.1
+
+   Professional Discovery & Navigation Refinement
 
    Architecture:
+
    01 — Universe
    02 — Expertise
    03 — Work
@@ -28,6 +33,11 @@ import ConnectSection from "@/components/connect/connect-section";
    07 — Perspectives
    08 — About
    09 — Connect
+
+   Supporting components:
+   - Professional Exploration Paths
+   - Professional Resume
+   - Back-to-Top Navigation
 
    Understand. Analyze. Activate.
    ========================================================= */
@@ -49,15 +59,36 @@ export default function Home() {
 
       {/* =================================================
           01 — PROFESSIONAL UNIVERSE
-          Cinematic homepage and professional introduction
+
+          Cinematic professional introduction.
+          Personal identity and intellectual positioning.
           ================================================= */}
 
       <HeroSection />
 
 
       {/* =================================================
+          PROFESSIONAL DISCOVERY
+
+          Audience-focused exploration paths:
+
+          - Career & Experience
+          - Technical Portfolio
+          - Scientific Research
+          - Interactive Intelligence
+
+          Includes direct resume access and
+          professional contact navigation.
+          ================================================= */}
+
+      <ExplorationPaths />
+
+
+      {/* =================================================
           02 — EXPERTISE UNIVERSE
-          Interactive multidisciplinary intelligence
+
+          Eight interconnected professional disciplines.
+          Interactive expertise exploration.
           ================================================= */}
 
       <ExpertiseUniverse />
@@ -65,23 +96,45 @@ export default function Home() {
 
       {/* =================================================
           03.1 — PROFESSIONAL EXPERIENCE
-          Career journey and measurable achievements
+
+          Career journey.
+          Professional responsibilities.
+          Technical contributions.
+          Measurable achievements.
           ================================================= */}
 
       <ExperienceArchive />
 
 
       {/* =================================================
-          03.2 — SELECTED PROJECTS
-          Animated project artwork and detailed case studies
+          03.2 — PROJECT ARCHIVE
+
+          Eight interdisciplinary projects:
+
+          01 — MedEval
+          02 — Retrieval-Augmented Intelligence
+          03 — Sentiment Intelligence
+          04 — Financial Market Intelligence
+          05 — Enterprise Data Architecture
+          06 — Obesity & Health Analytics
+          07 — Manufacturing Intelligence
+          08 — Dynamic Pricing Framework
+
+          Animated project illustrations.
+          Detailed case studies.
+          Source-grounded scientific evidence.
           ================================================= */}
 
       <ProjectArchive />
 
 
       {/* =================================================
-          04 — RESEARCH OBSERVATORY
-          Scientific investigations and research evidence
+          04 — SCIENTIFIC RESEARCH OBSERVATORY
+
+          Clinical AI.
+          Knowledge-grounded language models.
+          Computational medical imaging.
+          Future research directions.
           ================================================= */}
 
       <ResearchObservatory />
@@ -89,14 +142,17 @@ export default function Home() {
 
       {/* =================================================
           05 — INDUSTRY INTELLIGENCE
-          Cross-industry expertise and applications
+
+          Ten industry domains.
+          Interdisciplinary applications.
+          Professional and research experience.
           ================================================= */}
 
       <IndustryExplorer />
 
 
       {/* =================================================
-          06 — INTELLIGENCE LABORATORY
+          06 — COMPUTATIONAL INTELLIGENCE LABORATORY
 
           Eight interactive computational experiments:
 
@@ -117,12 +173,13 @@ export default function Home() {
           07 — PERSPECTIVES & INSIGHTS
 
           Editorial publication experience:
+
           - Featured essays
-          - Generative editorial artwork
+          - Mathematical editorial artwork
           - Category filtering
           - Article search
           - Interactive article reader
-          - Reading progress
+          - Reading position indicator
           - Shareable article URLs
           ================================================= */}
 
@@ -132,9 +189,10 @@ export default function Home() {
       {/* =================================================
           08 — ABOUT & PROFESSIONAL IDENTITY
 
-          Academic journey
-          Professional philosophy
-          Certifications and credentials
+          Academic journey.
+          Personal philosophy.
+          Education.
+          Certifications and credentials.
           ================================================= */}
 
       <AboutSection />
@@ -153,15 +211,25 @@ export default function Home() {
       {/* =================================================
           09 — PROFESSIONAL COLLABORATION & CONNECT
 
-          Professional opportunities
-          Strategic and analytical consulting
-          Scientific collaboration
-          Innovation and entrepreneurship
-          Meeting scheduling
-          Communication channels
+          Professional opportunities.
+          Strategic and analytical consulting.
+          Scientific collaboration.
+          Innovation and entrepreneurship.
+          Meeting scheduling.
+          Communication channels.
           ================================================= */}
 
       <ConnectSection />
+
+
+      {/* =================================================
+          GLOBAL HOMEPAGE NAVIGATION
+
+          Scroll-aware return-to-top control.
+          Keyboard and reduced-motion support.
+          ================================================= */}
+
+      <BackToTop />
 
     </main>
 
@@ -171,9 +239,10 @@ export default function Home() {
 
 
 /* =========================================================
-   END — COMPLETE HOMEPAGE ARCHITECTURE V3.0
+   END — COMPLETE HOMEPAGE ARCHITECTURE V3.1
 
-   All nine core portfolio sections integrated.
+   All nine core portfolio sections preserved.
+   Professional discovery navigation integrated.
 
    DRASHTI MEHTA
    THE INTELLIGENCE UNIVERSE
