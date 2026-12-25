@@ -210,23 +210,42 @@ test("Experience filter selection works", async ({ page }) => {
    06 — PROJECT ARCHIVE
    ========================================================= */
 
-test("Seven selected projects are displayed", async ({ page }) => {
+test("Eight selected projects are displayed", async ({ page }) => {
   await expect(
     page.locator(".dm-project-card")
-  ).toHaveCount(7);
+  ).toHaveCount(8);
 });
 
 test("Project case studies expand and collapse", async ({ page }) => {
   const cards = page.locator(".dm-project-card");
 
+  await expect(cards).toHaveCount(8);
+
   const count = await cards.count();
 
   for (let index = 0; index < count; index++) {
+
     const card = cards.nth(index);
 
     const button = card
       .locator("button[aria-expanded]")
       .first();
+
+    await expect(button).toBeVisible();
+
+    const expanded =
+      await button.getAttribute("aria-expanded");
+
+    if (expanded === "true") {
+
+      await button.click();
+
+      await expect(button).toHaveAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+    }
 
     await button.click();
 
@@ -241,6 +260,7 @@ test("Project case studies expand and collapse", async ({ page }) => {
       "aria-expanded",
       "false"
     );
+
   }
 });
 

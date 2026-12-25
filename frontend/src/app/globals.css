@@ -19099,3 +19099,34 @@ div > p:last-child {
 /* =========================================================
    END — PROFESSIONAL PAGE GATEWAY
    ========================================================= */
+
+   /* =========================================================
+   45 — PRODUCTION ACCESSIBILITY REFINEMENTS
+
+   WCAG 2.2 AA — Model Comparison Arena
+   Preserve theme-specific visual identity while ensuring
+   readable foreground and background contrast.
+   ========================================================= */
+
+html[data-theme="light"]
+  .dm-arena-response[data-model-slot="B"]
+  > .dm-arena-response-header
+  > .dm-eyebrow {
+  color: #365c8d;
+}
+
+
+/* =========================================================
+   END — PRODUCTION ACCESSIBILITY REFINEMENTS
+   ========================================================= */
+
+   /* =========================================================
+   45 — PRODUCTION ACCESSIBILITY REFINEMENTS
+   ========================================================= */
+
+html[data-theme="light"]
+  .dm-arena-response[data-model-slot="B"]
+  > .dm-arena-response-header
+  > .dm-eyebrow {
+  color: #365c8d;
+}
