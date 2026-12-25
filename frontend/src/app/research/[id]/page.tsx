@@ -1,3 +1,5 @@
+import { createPageMetadata, createNotFoundMetadata } from "@/lib/seo/metadata";
+
 import { Suspense } from "react";
 
 import type { Metadata } from "next";
@@ -36,6 +38,7 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: ResearchPageProps): Promise<Metadata> {
+
   const { id } = await params;
 
   const study = researchStudies.find(
@@ -43,30 +46,30 @@ export async function generateMetadata({
   );
 
   if (!study) {
-    return {
-      title: "Research study not found",
-    };
+    return createNotFoundMetadata(
+      "Research study not found"
+    );
   }
 
-  return {
+  return createPageMetadata({
+
     title: study.title,
 
     description: study.abstract,
 
+    path: `/research/${study.id}`,
+
     keywords: [
-      "Drashti Mehta",
-      "Artificial Intelligence Research",
+      "Scientific Research",
+      study.title,
+      study.status,
       ...study.methodologies,
     ],
 
-    openGraph: {
-      title: `${study.title} — Drashti Mehta`,
+    type: "article",
 
-      description: study.abstract,
+  });
 
-      type: "article",
-    },
-  };
 }
 
 
@@ -118,6 +121,7 @@ async function ResearchContent({
 
   return (
     <DetailPage
+      canonicalPath={`/research/${study.id}`}
       title={study.title}
       subtitle={study.subtitle}
       eyebrow={`RESEARCH ${study.index} / ${study.status}`}

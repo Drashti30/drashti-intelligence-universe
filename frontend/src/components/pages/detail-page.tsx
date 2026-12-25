@@ -1,3 +1,5 @@
+import { BreadcrumbStructuredData } from "@/components/pages/structured-data";
+
 import Link from "next/link";
 
 import type {
@@ -102,6 +104,7 @@ export function DetailPage({
   eyebrow,
   breadcrumbs = [],
   breadcrumbLabel,
+  canonicalPath,
   color = "var(--accent)",
   children,
 }: {
@@ -111,6 +114,7 @@ export function DetailPage({
   eyebrow: string;
   breadcrumbs?: readonly PageBreadcrumb[];
   breadcrumbLabel?: string;
+  canonicalPath?: string;
   color?: string;
   children: ReactNode;
 }) {
@@ -123,6 +127,24 @@ export function DetailPage({
         "--page-accent": color,
       } as CSSProperties}
     >
+      {canonicalPath && (
+        <BreadcrumbStructuredData
+          items={[
+            {
+              label: "Universe",
+              href: "/",
+            },
+
+            ...breadcrumbs,
+
+            {
+              label: breadcrumbLabel ?? title,
+              href: canonicalPath,
+            },
+          ]}
+        />
+      )}
+
       <Breadcrumbs
         items={breadcrumbs}
         current={breadcrumbLabel ?? title}

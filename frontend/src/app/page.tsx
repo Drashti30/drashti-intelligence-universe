@@ -1,3 +1,7 @@
+import { createPageMetadata } from "@/lib/seo/metadata";
+import type { Metadata } from "next";
+import { ProfessionalStructuredData } from "@/components/pages/structured-data";
+
 import PageGateway from "@/components/pages/page-gateway";
 import ModelComparisonArena from "@/components/ai/model-comparison-arena";
 import ProfessionalInquiry from "@/components/contact/professional-inquiry";
@@ -51,6 +55,75 @@ import ConnectSection from "@/components/connect/connect-section";
    MAIN HOMEPAGE
    ========================================================= */
 
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Intelligence without boundaries",
+
+    description:
+      "Explore Drashti Mehta's professional Intelligence Universe across data science, artificial intelligence, machine learning, engineering, analytics, scientific research, business strategy and interactive computational laboratories.",
+
+    path: "/",
+
+    keywords: [
+      "Drashti Mehta",
+      "Data Scientist Portfolio",
+      "Artificial Intelligence Portfolio",
+      "Data Science Projects",
+      "Scientific Research Portfolio",
+      "Interactive Machine Learning",
+      "Clinical AI Research",
+      "Decision Intelligence",
+      "The Intelligence Universe",
+    ],
+  }),
+
+  title: {
+    absolute:
+      "Drashti Mehta | Data Scientist, AI & Research",
+  },
+
+  openGraph: {
+    title:
+      "Drashti Mehta | Data Scientist, AI & Research",
+
+    description:
+      "Intelligence without boundaries. Explore the intersection of data science, artificial intelligence, scientific research, engineering and business strategy.",
+
+    url:
+      "https://drashti-mehta-portfolio.netlify.app/",
+
+    siteName: "The Intelligence Universe",
+
+    locale: "en_US",
+
+    type: "website",
+
+    images: [
+      {
+        url: "/opengraph-image",
+
+        width: 1200,
+
+        height: 630,
+
+        alt: "Drashti Mehta - The Intelligence Universe",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title:
+      "Drashti Mehta | Data Scientist, AI & Research",
+
+    description:
+      "Intelligence without boundaries. Explore data science, AI, engineering and scientific research.",
+
+    images: ["/opengraph-image"],
+  },
+};
+
 export default function Home() {
 
   return (
@@ -67,6 +140,8 @@ export default function Home() {
           Cinematic professional introduction.
           Personal identity and intellectual positioning.
           ================================================= */}
+
+      <ProfessionalStructuredData />
 
       <HeroSection />
 

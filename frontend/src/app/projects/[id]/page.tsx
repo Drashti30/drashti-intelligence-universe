@@ -1,3 +1,5 @@
+import { createPageMetadata, createNotFoundMetadata } from "@/lib/seo/metadata";
+
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
@@ -45,6 +47,7 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
+
   const { id } = await params;
 
   const project = projects.find(
@@ -52,42 +55,33 @@ export async function generateMetadata({
   );
 
   if (!project) {
-    return {
-      title: "Project not found",
-    };
+    return createNotFoundMetadata(
+      "Project not found"
+    );
   }
 
-  return {
+  return createPageMetadata({
+
     title: project.title,
 
     description: project.summary,
+
+    path: `/projects/${project.id}`,
 
     keywords: [
       project.title,
       project.category,
       ...project.technologies,
-      "Drashti Mehta",
     ],
 
-    openGraph: {
-      title: `${project.title} — Drashti Mehta`,
+    image: project.image?.src,
 
-      description: project.summary,
+    imageAlt: project.image?.alt,
 
-      type: "article",
+    type: "article",
 
-      ...(project.image
-        ? {
-            images: [
-              {
-                url: project.image.src,
-                alt: project.image.alt,
-              },
-            ],
-          }
-        : {}),
-    },
-  };
+  });
+
 }
 
 
@@ -148,6 +142,7 @@ async function ProjectContent({
 
   return (
     <DetailPage
+      canonicalPath={`/projects/${project.id}`}
       title={project.title}
       subtitle={project.subtitle}
       description={project.summary}

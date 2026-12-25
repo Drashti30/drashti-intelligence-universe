@@ -1,3 +1,7 @@
+import { BreadcrumbStructuredData } from "@/components/pages/structured-data";
+
+import { createPageMetadata } from "@/lib/seo/metadata";
+
 import type { Metadata } from "next";
 
 import IndustryExplorer
@@ -8,12 +12,13 @@ import {
 } from "@/components/pages/detail-page";
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Industry Intelligence",
 
-  description:
-    "Explore interdisciplinary applications of data science, artificial intelligence and business analytics across industries.",
-};
+  description: "Explore interdisciplinary applications of data science, artificial intelligence and business analytics across industries.",
+
+  path: "/industries",
+});
 
 
 export default function IndustriesPage() {
@@ -23,6 +28,19 @@ export default function IndustriesPage() {
       tabIndex={-1}
       className="dm-container dm-detail-page"
     >
+      <BreadcrumbStructuredData
+        items={[
+          {
+            label: "Universe",
+            href: "/",
+          },
+          {
+            label: "Industries",
+            href: "/industries",
+          },
+        ]}
+      />
+
       <Breadcrumbs
         items={[]}
         current="Industries"

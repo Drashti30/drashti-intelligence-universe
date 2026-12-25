@@ -1,3 +1,5 @@
+import { createPageMetadata, createNotFoundMetadata } from "@/lib/seo/metadata";
+
 import { Suspense } from "react";
 
 import type { Metadata } from "next";
@@ -35,6 +37,7 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PerspectivePageProps): Promise<Metadata> {
+
   const { id } = await params;
 
   const article = perspectiveArticles.find(
@@ -42,29 +45,28 @@ export async function generateMetadata({
   );
 
   if (!article) {
-    return {
-      title: "Perspective not found",
-    };
+    return createNotFoundMetadata(
+      "Perspective not found"
+    );
   }
 
-  return {
+  return createPageMetadata({
+
     title: article.title,
 
     description: article.excerpt,
 
+    path: `/perspectives/${article.id}`,
+
     keywords: [
+      article.category,
       ...article.tags,
-      "Drashti Mehta",
     ],
 
-    openGraph: {
-      title: article.title,
+    type: "article",
 
-      description: article.excerpt,
+  });
 
-      type: "article",
-    },
-  };
 }
 
 
@@ -142,6 +144,7 @@ async function PerspectiveContent({
 
   return (
     <DetailPage
+      canonicalPath={`/perspectives/${article.id}`}
       title={article.title}
       subtitle={article.subtitle}
       description={article.excerpt}

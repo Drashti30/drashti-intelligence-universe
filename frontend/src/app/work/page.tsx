@@ -1,3 +1,7 @@
+import { BreadcrumbStructuredData } from "@/components/pages/structured-data";
+
+import { createPageMetadata } from "@/lib/seo/metadata";
+
 import type { Metadata } from "next";
 
 import Link from "next/link";
@@ -13,12 +17,13 @@ import {
 } from "@/components/pages/detail-page";
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Professional Work",
 
-  description:
-    "Explore Drashti Mehta's professional experience, technical contributions, analytical achievements and project case studies.",
-};
+  description: "Explore Drashti Mehta's professional experience, technical contributions, analytical achievements and project case studies.",
+
+  path: "/work",
+});
 
 
 export default function WorkPage() {
@@ -28,6 +33,19 @@ export default function WorkPage() {
       tabIndex={-1}
       className="dm-container dm-detail-page"
     >
+      <BreadcrumbStructuredData
+        items={[
+          {
+            label: "Universe",
+            href: "/",
+          },
+          {
+            label: "Work",
+            href: "/work",
+          },
+        ]}
+      />
+
       <Breadcrumbs
         items={[]}
         current="Work"

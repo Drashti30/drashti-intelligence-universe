@@ -1,3 +1,5 @@
+import { createPageMetadata } from "@/lib/seo/metadata";
+
 import type { Metadata } from "next";
 
 import {
@@ -11,17 +13,19 @@ import {
 } from "@/components/pages/detail-page";
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Scientific Research",
 
-  description:
-    "Explore Drashti Mehta's research in clinical AI, language model evaluation, knowledge-grounded intelligence and computational medical imaging.",
-};
+  description: "Explore Drashti Mehta's research in clinical AI, language model evaluation, knowledge-grounded intelligence and computational medical imaging.",
+
+  path: "/research",
+});
 
 
 export default function ResearchDirectoryPage() {
   return (
     <DetailPage
+      canonicalPath="/research"
       title="Beyond the known."
       subtitle="Scientific Research Observatory"
       breadcrumbLabel="Research"

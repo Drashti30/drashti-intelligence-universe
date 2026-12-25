@@ -1,3 +1,5 @@
+import { createPageMetadata } from "@/lib/seo/metadata";
+
 import type { Metadata } from "next";
 
 import {
@@ -11,17 +13,19 @@ import {
 } from "@/components/pages/detail-page";
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Perspectives",
 
-  description:
-    "Essays by Drashti Mehta exploring artificial intelligence, data science, business strategy, research, innovation and human curiosity.",
-};
+  description: "Essays by Drashti Mehta exploring artificial intelligence, data science, business strategy, research, innovation and human curiosity.",
+
+  path: "/perspectives",
+});
 
 
 export default function PerspectivesPage() {
   return (
     <DetailPage
+      canonicalPath="/perspectives"
       title="Beyond the Algorithm."
       subtitle="Perspectives & Insights"
       breadcrumbLabel="Perspectives"

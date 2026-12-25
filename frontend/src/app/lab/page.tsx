@@ -1,3 +1,5 @@
+import { createPageMetadata } from "@/lib/seo/metadata";
+
 import type { Metadata } from "next";
 
 import {
@@ -11,17 +13,19 @@ import {
 } from "@/components/pages/detail-page";
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Intelligence Laboratory",
 
-  description:
-    "Interactive experiments in mathematics, machine learning, statistics, natural language processing and live browser-based artificial intelligence.",
-};
+  description: "Interactive experiments in mathematics, machine learning, statistics, natural language processing and live browser-based artificial intelligence.",
+
+  path: "/lab",
+});
 
 
 export default function LaboratoryDirectoryPage() {
   return (
     <DetailPage
+      canonicalPath="/lab"
       title="Intelligence in motion."
       subtitle="The Computational Intelligence Laboratory"
       breadcrumbLabel="Laboratory"

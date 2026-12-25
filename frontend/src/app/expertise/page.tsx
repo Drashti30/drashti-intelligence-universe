@@ -1,3 +1,7 @@
+import { BreadcrumbStructuredData } from "@/components/pages/structured-data";
+
+import { createPageMetadata } from "@/lib/seo/metadata";
+
 import type { Metadata } from "next";
 
 import ExpertiseUniverse
@@ -8,12 +12,13 @@ import {
 } from "@/components/pages/detail-page";
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Professional Expertise",
 
-  description:
-    "Explore Drashti Mehta's expertise in data science, artificial intelligence, engineering, analytics, visualization, research, strategy and innovation.",
-};
+  description: "Explore Drashti Mehta's expertise in data science, artificial intelligence, engineering, analytics, visualization, research, strategy and innovation.",
+
+  path: "/expertise",
+});
 
 
 export default function ExpertisePage() {
@@ -23,6 +28,19 @@ export default function ExpertisePage() {
       tabIndex={-1}
       className="dm-container dm-detail-page"
     >
+      <BreadcrumbStructuredData
+        items={[
+          {
+            label: "Universe",
+            href: "/",
+          },
+          {
+            label: "Expertise",
+            href: "/expertise",
+          },
+        ]}
+      />
+
       <Breadcrumbs
         items={[]}
         current="Expertise"
