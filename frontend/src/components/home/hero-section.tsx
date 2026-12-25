@@ -2,8 +2,7 @@ import Image from "next/image";
 
 import { identity } from "@/config/identity";
 
-import IntelligenceConstellation
-  from "@/components/visualizations/intelligence-constellation";
+import UniverseExperience from "@/components/universe/universe-experience";
 
 /* =========================================================
    DRASHTI MEHTA
@@ -373,7 +372,7 @@ export default function HeroSection() {
 
         <div className="dm-hero-visual">
 
-          <IntelligenceConstellation />
+          <UniverseExperience />
 
         </div>
 

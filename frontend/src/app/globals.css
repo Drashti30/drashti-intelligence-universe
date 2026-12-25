@@ -14593,3 +14593,742 @@ p:not(.dm-project-detail-index) {
 
    Understand. Analyze. Activate.
    ========================================================= */
+
+   /* =========================================================
+   35 — IMMERSIVE INTELLIGENCE UNIVERSE
+
+   DRASHTI MEHTA
+   THE INTELLIGENCE UNIVERSE
+
+   Version: 1.0
+   ========================================================= */
+
+
+/* =========================================================
+   35.1 — EXPERIENCE FOUNDATION
+   ========================================================= */
+
+.dm-universe-experience {
+
+    width: 100%;
+
+    min-width: 0;
+}
+
+.dm-universe-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+
+    margin-bottom: 1rem;
+}
+
+.dm-universe-label {
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.68rem;
+
+    letter-spacing: 0.045em;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   35.2 — VISUALIZATION MODE SWITCH
+   ========================================================= */
+
+.dm-universe-mode-switch {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.25rem;
+
+    padding: 0.25rem;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+}
+
+.dm-universe-mode-switch button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    min-height: 44px;
+
+    padding: 0.5rem 0.9rem;
+
+    color: var(--muted);
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.75rem;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+
+        color 180ms ease,
+
+        background 180ms ease;
+}
+
+.dm-universe-mode-switch
+button[aria-pressed="true"] {
+
+    color: var(--surface);
+
+    background: var(--foreground);
+}
+
+
+/* =========================================================
+   35.3 — WEBGL STAGE
+   ========================================================= */
+
+.dm-universe-3d {
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+}
+
+.dm-universe-stage {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 360px;
+
+    height: clamp(360px, 43vw, 540px);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at center,
+
+            color-mix(
+                in srgb,
+                var(--accent) 9%,
+                transparent
+            ),
+
+            transparent 70%
+
+        ),
+
+        var(--surface);
+}
+
+.dm-universe-canvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    min-width: 0;
+}
+
+.dm-universe-canvas canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    outline: none;
+
+    cursor: grab;
+
+    touch-action: none;
+}
+
+.dm-universe-canvas canvas:active {
+
+    cursor: grabbing;
+}
+
+.dm-universe-stage-label {
+
+    position: absolute;
+
+    top: 1rem;
+
+    left: 1rem;
+
+    right: 1rem;
+
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 0.75rem;
+
+    color: var(--muted);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.04em;
+
+    text-transform: uppercase;
+
+    pointer-events: none;
+}
+
+.dm-universe-core-label {
+
+    position: absolute;
+
+    bottom: 1rem;
+
+    left: 50%;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 0.15rem;
+
+    color: var(--foreground);
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+}
+
+.dm-universe-core-label strong {
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.8rem;
+
+    font-weight: 400;
+
+    line-height: 1;
+}
+
+.dm-universe-core-label span {
+
+    color: var(--accent);
+
+    font-family: var(--font-technical);
+
+    font-size: 0.6rem;
+
+    letter-spacing: 0.1em;
+}
+
+
+/* =========================================================
+   35.4 — CAMERA CONTROLS
+   ========================================================= */
+
+.dm-universe-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 0.4rem;
+
+    padding: 1rem;
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dm-universe-controls button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    min-width: 44px;
+
+    min-height: 44px;
+
+    padding: 0.5rem 0.7rem;
+
+    color: var(--foreground);
+
+    background: var(--surface-raised);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.72rem;
+
+    cursor: pointer;
+
+    transition:
+
+        color 180ms ease,
+
+        border-color 180ms ease,
+
+        background 180ms ease;
+}
+
+.dm-universe-controls
+button[aria-pressed="true"] {
+
+    color: var(--accent);
+
+    border-color: var(--accent);
+}
+
+.dm-universe-controls button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+.dm-universe-instructions {
+
+    padding: 0.75rem 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.72rem;
+
+    text-align: center;
+
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   35.5 — DISCIPLINE NAVIGATION
+   ========================================================= */
+
+.dm-universe-disciplines {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(4, minmax(0, 1fr));
+
+    gap: 0.5rem;
+
+    padding: 0.5rem 1rem 1rem;
+}
+
+.dm-universe-disciplines button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    min-width: 0;
+
+    min-height: 44px;
+
+    gap: 0.5rem;
+
+    padding: 0.6rem;
+
+    color: var(--foreground);
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.72rem;
+
+    text-align: left;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition:
+
+        background 180ms ease,
+
+        border-color 180ms ease;
+}
+
+.dm-universe-disciplines
+button[aria-pressed="true"] {
+
+    background: var(--surface-raised);
+
+    border-color: var(--accent);
+
+    box-shadow:
+
+        inset 0 0 0 1px var(--accent);
+}
+
+.dm-universe-discipline-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   35.6 — DISCIPLINE DETAILS
+   ========================================================= */
+
+.dm-universe-detail {
+
+    min-height: 150px;
+
+    padding: 1.25rem;
+
+    border-top: 1px solid var(--border);
+}
+
+.dm-universe-detail h3 {
+
+    margin-top: 0.5rem;
+
+    color: var(--foreground);
+
+    font-family: var(--font-editorial);
+
+    font-size: 1.7rem;
+
+    font-weight: 400;
+
+    line-height: 1.2;
+}
+
+.dm-universe-detail > p:not(.dm-eyebrow) {
+
+    margin-top: 0.6rem;
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+
+    line-height: 1.7;
+}
+
+.dm-universe-detail a {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    min-height: 44px;
+
+    margin-top: 0.6rem;
+
+    color: var(--accent);
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   35.7 — LOADING AND FALLBACK
+   ========================================================= */
+
+.dm-universe-loading {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 1rem;
+
+    color: var(--muted);
+
+    font-size: 0.82rem;
+}
+
+.dm-universe-loading-orbit {
+
+    width: 56px;
+
+    height: 56px;
+
+    border: 1px solid var(--border);
+
+    border-top-color: var(--accent);
+
+    border-radius: 50%;
+
+    animation:
+
+        dm-universe-loading-spin
+
+        1.2s linear infinite;
+}
+
+@keyframes dm-universe-loading-spin {
+
+    to {
+
+        transform: rotate(360deg);
+    }
+
+}
+
+.dm-universe-notice {
+
+    margin-bottom: 1rem;
+
+    padding: 0.85rem 1rem;
+
+    color: var(--muted);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    font-size: 0.8rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   35.8 — HOVER & KEYBOARD INTERACTION
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .dm-universe-controls
+    button:not(:disabled):hover,
+
+    .dm-universe-disciplines button:hover {
+
+        color: var(--accent);
+
+        border-color: var(--accent);
+    }
+
+}
+
+.dm-universe-experience button:focus-visible,
+
+.dm-universe-experience a:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   35.9 — TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dm-universe-stage {
+
+        height: clamp(350px, 60vw, 500px);
+    }
+
+    .dm-universe-disciplines {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   35.10 — MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .dm-universe-toolbar {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .dm-universe-stage {
+
+        height: 380px;
+
+        min-height: 320px;
+    }
+
+    .dm-universe-stage-label {
+
+        font-size: 0.55rem;
+    }
+
+    .dm-universe-controls {
+
+        padding: 0.7rem;
+
+        gap: 0.35rem;
+    }
+
+    .dm-universe-disciplines {
+
+        padding-inline: 0.75rem;
+    }
+
+    .dm-universe-detail {
+
+        padding: 1rem;
+    }
+
+}
+
+
+/* =========================================================
+   35.11 — NARROW SCREEN SUPPORT
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .dm-universe-stage {
+
+        height: 340px;
+    }
+
+    .dm-universe-disciplines button {
+
+        font-size: 0.68rem;
+
+        padding: 0.5rem;
+    }
+
+}
+
+
+/* =========================================================
+   35.12 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-universe-experience button {
+
+        transition: none !important;
+    }
+
+    .dm-universe-loading-orbit {
+
+        animation: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   35.13 — FORCED COLORS
+   ========================================================= */
+
+@media (forced-colors: active) {
+
+    .dm-universe-3d,
+
+    .dm-universe-mode-switch,
+
+    .dm-universe-controls button,
+
+    .dm-universe-disciplines button {
+
+        border-color: CanvasText;
+    }
+
+    .dm-universe-experience button:focus-visible {
+
+        outline-color: Highlight;
+    }
+
+}
+
+
+/* =========================================================
+   END — IMMERSIVE INTELLIGENCE UNIVERSE V1.0
+   ========================================================= */
