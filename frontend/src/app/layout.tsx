@@ -1,3 +1,4 @@
+import PortfolioAssistant from "@/components/assistant/portfolio-assistant";
 import type { Metadata, Viewport } from "next";
 
 import {
@@ -257,6 +258,8 @@ export default function RootLayout({
         {children}
 
         <SiteFooter />
+
+        <PortfolioAssistant />
 
       </body>
     </html>

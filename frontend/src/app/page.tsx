@@ -1,3 +1,7 @@
+import PageGateway from "@/components/pages/page-gateway";
+import ModelComparisonArena from "@/components/ai/model-comparison-arena";
+import ProfessionalInquiry from "@/components/contact/professional-inquiry";
+import LiveAILaboratory from "@/components/ai/live-ai-laboratory";
 import HeroSection from "@/components/home/hero-section";
 import ExplorationPaths from "@/components/home/exploration-paths";
 import BackToTop from "@/components/home/back-to-top";
@@ -82,6 +86,8 @@ export default function Home() {
           ================================================= */}
 
       <ExplorationPaths />
+
+      <PageGateway />
 
 
       {/* =================================================
@@ -168,6 +174,10 @@ export default function Home() {
 
       <IntelligenceLaboratory />
 
+      <LiveAILaboratory />
+
+      <ModelComparisonArena />
+
 
       {/* =================================================
           07 — PERSPECTIVES & INSIGHTS
@@ -220,6 +230,8 @@ export default function Home() {
           ================================================= */}
 
       <ConnectSection />
+
+      <ProfessionalInquiry />
 
 
       {/* =================================================
